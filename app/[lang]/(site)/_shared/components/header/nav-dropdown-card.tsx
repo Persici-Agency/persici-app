@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { NavLink } from '@shared/types';
 import type { Dictionary } from '@dictionaries';
+import { localizeNavHref, resolveNavLabel } from '@/lib/navigation-utils';
 import { HiArrowNarrowRight, HiArrowNarrowLeft } from 'react-icons/hi';
 import {
   TbDeviceLaptop,
@@ -140,11 +141,9 @@ export function NavDropdownCard({
     return null;
   }
 
-  const parentKey = activeLink.key;
-  const parentTitle = dict.nav[parentKey as keyof typeof dict.nav] || activeLink.key;
-  const parentHref = activeLink.href.startsWith(`/${lang}`)
-    ? activeLink.href
-    : `/${lang}${activeLink.href.startsWith('/') ? activeLink.href : `/${activeLink.href}`}`;
+  const dictNav = dict.nav as Record<string, string>;
+  const parentTitle = resolveNavLabel(activeLink, lang, dictNav);
+  const parentHref = localizeNavHref(activeLink.href, lang);
   const subItems = activeLink.subItems;
 
   // Split all items across two balanced columns
@@ -195,11 +194,9 @@ export function NavDropdownCard({
             {/* Sub-Items: Column 1 */}
             <div className="space-y-3.5">
               {col1Items.map((item) => {
-                const rawLabel = dict.nav[item.key as keyof typeof dict.nav] || item.key;
+                const rawLabel = resolveNavLabel(item, lang, dictNav);
                 const label = truncate(rawLabel, 30);
-                const href = item.href.startsWith(`/${lang}`)
-                  ? item.href
-                  : `/${lang}${item.href.startsWith('/') ? item.href : `/${item.href}`}`;
+                const href = localizeNavHref(item.href, lang);
                 const solutionIcon = solutionIconMap[item.key];
                 const ItemIcon = iconMap[item.key] || TbCirclesRelation;
 
@@ -249,11 +246,9 @@ export function NavDropdownCard({
 
             <div className="space-y-3.5">
               {col2Items.map((item) => {
-                const rawLabel = dict.nav[item.key as keyof typeof dict.nav] || item.key;
+                const rawLabel = resolveNavLabel(item, lang, dictNav);
                 const label = truncate(rawLabel, 30);
-                const href = item.href.startsWith(`/${lang}`)
-                  ? item.href
-                  : `/${lang}${item.href.startsWith('/') ? item.href : `/${item.href}`}`;
+                const href = localizeNavHref(item.href, lang);
                 const solutionIcon = solutionIconMap[item.key];
                 const ItemIcon = iconMap[item.key] || TbCirclesRelation;
 

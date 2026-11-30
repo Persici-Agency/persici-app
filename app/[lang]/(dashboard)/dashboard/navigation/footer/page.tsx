@@ -17,6 +17,7 @@ import {
   DEFAULT_COMMUNICATION_CONFIG,
   type CommunicationSocialConfig,
 } from '@/lib/communication-types';
+import { normalizeFooterNavConfig } from '@/lib/navigation-utils';
 
 interface OfficeHub {
   city: { en: string; ar: string };
@@ -82,13 +83,13 @@ export default function FooterBuilderPage() {
           : null;
       try {
         const [navRes, commRes] = await Promise.all([
-          fetch('/api/navigation'),
+          fetch('/api/navigation', { cache: 'no-store' }),
           fetch('/api/communication', { cache: 'no-store' }),
         ]);
         if (pk) setPasskeySuffix(`?passkey=${encodeURIComponent(pk)}`);
         const data = await navRes.json();
         if (data.success && data.footer) {
-          setConfig((prev) => ({ ...prev, ...data.footer }));
+          setConfig(normalizeFooterNavConfig(data.footer));
         }
         if (commRes.ok) {
           const commData = await commRes.json();

@@ -30,6 +30,10 @@ export type FooterProps = {
 export type NavSubItem = {
   key: string;
   href: string;
+  label?: {
+    en: string;
+    ar: string;
+  };
   labelKey?: string;
   icon?: string;
   description?: string;
@@ -38,6 +42,10 @@ export type NavSubItem = {
 export type NavLink = {
   key: string;
   href: string;
+  label?: {
+    en: string;
+    ar: string;
+  };
   labelKey?: string;
   isExternal?: boolean;
   hasDropdown?: boolean;

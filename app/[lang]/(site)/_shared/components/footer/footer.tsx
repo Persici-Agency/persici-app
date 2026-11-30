@@ -217,7 +217,11 @@ export function Footer({ lang, dict, footerData, communicationConfig }: FooterPr
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-xs text-white/40">
-            © {currentYear} Persici. {dict.footer.rights}
+            {footerData?.copyrightText?.[lang as 'en' | 'ar']?.trim() ||
+              (isRtl
+                ? footerData?.copyrightText?.ar?.trim()
+                : footerData?.copyrightText?.en?.trim()) ||
+              `© ${currentYear} Persici. ${dict.footer.rights}`}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <span className="text-xs text-white/40">
