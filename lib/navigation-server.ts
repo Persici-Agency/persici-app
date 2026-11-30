@@ -1,21 +1,15 @@
 import 'server-only';
 import { getDb, COLLECTIONS } from '@/lib/mongodb';
-import { siteNavLinks } from '@shared/data';
+import {
+  normalizeFooterNavConfig,
+  normalizeHeaderNavConfig,
+  type FooterNavConfig,
+  type HeaderNavConfig,
+} from '@/lib/navigation-utils';
 
-export interface HeaderNavData {
-  links?: any[];
-  ctaButton?: {
-    text: { en: string; ar: string };
-    href: string;
-    enabled: boolean;
-  };
-}
+export type HeaderNavData = HeaderNavConfig;
 
-export interface FooterNavData {
-  tagline?: { en: string; ar: string };
-  hubs?: any[];
-  socialLinks?: any[];
-}
+export type FooterNavData = FooterNavConfig;
 
 export async function getHeaderNavigationFromDb(): Promise<HeaderNavData | null> {
   try {
@@ -25,10 +19,7 @@ export async function getHeaderNavigationFromDb(): Promise<HeaderNavData | null>
     const doc = await db.collection(COLLECTIONS.NAVIGATION).findOne({ type: 'header' });
     if (!doc) return null;
 
-    return {
-      links: doc.links || siteNavLinks,
-      ctaButton: doc.ctaButton,
-    };
+    return normalizeHeaderNavConfig(doc);
   } catch {
     return null;
   }
@@ -42,11 +33,7 @@ export async function getFooterNavigationFromDb(): Promise<FooterNavData | null>
     const doc = await db.collection(COLLECTIONS.NAVIGATION).findOne({ type: 'footer' });
     if (!doc) return null;
 
-    return {
-      tagline: doc.tagline,
-      hubs: doc.hubs,
-      socialLinks: doc.socialLinks,
-    };
+    return normalizeFooterNavConfig(doc);
   } catch {
     return null;
   }
