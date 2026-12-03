@@ -257,8 +257,8 @@ export function HomeTeamCarouselSection({
                 onDragStart={(e) => e.preventDefault()}
                 className="group snap-start shrink-0 w-[76%] sm:w-[46%] md:w-[31%] lg:w-[23.5%] rounded-3xl bg-white border border-slate-200/80 shadow-xs overflow-hidden flex flex-col select-none transition-all duration-300 hover:border-persici-crimson/35 hover:shadow-xl hover:shadow-slate-900/5"
               >
-                {/* Portrait Container */}
-                <div className="relative w-full aspect-[4/5] bg-slate-100 overflow-hidden">
+                {/* Portrait Container (1:1 Square Aspect Ratio) */}
+                <div className="relative w-full aspect-square bg-slate-100 overflow-hidden">
                   {member.avatar ? (
                     <Image
                       src={member.avatar}
@@ -267,7 +267,7 @@ export function HomeTeamCarouselSection({
                       draggable={false}
                       sizes="(max-width: 640px) 76vw, (max-width: 1024px) 46vw, 24vw"
                       unoptimized
-                      className="object-cover object-top pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-center pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-slate-300">
