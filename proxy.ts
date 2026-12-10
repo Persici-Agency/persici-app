@@ -268,15 +268,30 @@ export async function proxy(request: NextRequest) {
     // =========================================================================
     // CASE 2: No valid passkey in the query parameter!
     // =========================================================================
-    // If the operator is already authenticated AND holds a valid ephemeral session gate cookie
-    // in this browser tab, allow RSC data fetches and automatically restore ?passkey= on document navigation
-    if (isGateCookieValid && sessionUser) {
+    // If the operator is already authenticated with a valid signed session JWT,
+    // restore/refresh the ephemeral gate cookie, allow RSC/prefetch requests, and
+    // automatically attach ?passkey= on document navigation.
+    if (sessionUser) {
+      const gateToken = isGateCookieValid ? null : await signGateToken();
+
+      if (isLoginPage) {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = `/${currentLocale}/dashboard`;
+        redirectUrl.searchParams.set('passkey', effectivePasskey);
+        const response = NextResponse.redirect(redirectUrl);
+        if (gateToken) attachSessionGateCookie(response, gateToken);
+        return response;
+      }
+
       const isRscOrPrefetch = Boolean(
         request.headers.get('rsc') === '1' ||
-          request.headers.get('next-router-prefetch')
+          request.headers.get('next-router-prefetch') ||
+          request.headers.get('next-router-segment-prefetch')
       );
       if (isRscOrPrefetch) {
-        return NextResponse.next();
+        const response = NextResponse.next();
+        if (gateToken) attachSessionGateCookie(response, gateToken);
+        return response;
       }
 
       const redirectWithPasskey = request.nextUrl.clone();
@@ -284,7 +299,9 @@ export async function proxy(request: NextRequest) {
         ? pathname
         : `/${currentLocale}${pathWithoutLocale}`;
       redirectWithPasskey.searchParams.set('passkey', effectivePasskey);
-      return NextResponse.redirect(redirectWithPasskey);
+      const response = NextResponse.redirect(redirectWithPasskey);
+      if (gateToken) attachSessionGateCookie(response, gateToken);
+      return response;
     }
 
     // External or direct visit without ?passkey=... must be completely hidden!

@@ -153,15 +153,16 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
 
             {/* Central Floating Brand Badge */}
             <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-20 sm:w-20 md:h-22 md:w-22 items-center justify-center rounded-full border-[6px] sm:border-[8px] border-white bg-persici-crimson transition-transform duration-500 hover:scale-110"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-20 sm:w-20 md:h-22 md:w-22 items-center justify-center overflow-hidden rounded-full border-[6px] sm:border-[8px] border-white bg-white p-0.5 shadow-md transition-transform duration-500 hover:scale-110"
               aria-hidden="true"
             >
-              <div className="relative h-8 w-8 sm:h-10 sm:w-10">
-                <svg viewBox="0 0 100 100" fill="none" className="h-full w-full">
-                  <circle cx="38" cy="52" r="32" fill="#EF8C7D" />
-                  <circle cx="58" cy="46" r="34" fill="#FFFFFF" />
-                </svg>
-              </div>
+              <Image
+                src="/persici-icon.webp"
+                alt=""
+                width={88}
+                height={88}
+                className="h-full w-full object-contain select-none"
+              />
             </div>
           </div>
         </FadeUp>
