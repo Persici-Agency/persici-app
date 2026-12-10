@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site-url';
 
-const baseUrl = 'https://persici.com';
 const locales = ['en', 'ar'];
 
 const staticRoutes = [
@@ -8,6 +8,7 @@ const staticRoutes = [
   '/about',
   '/solutions',
   '/industries',
+  '/how-we-do-it',
   '/client-stories',
   '/work',
   '/insights',
@@ -21,14 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of locales) {
     for (const route of staticRoutes) {
       entries.push({
-        url: `${baseUrl}/${locale}${route}`,
-        lastModified: new Date(),
+        url: `${SITE_URL}/${locale}${route}`,
         changeFrequency: route === '' ? 'weekly' : 'monthly',
         priority: route === '' ? 1 : 0.8,
         alternates: {
           languages: {
-            en: `${baseUrl}/en${route}`,
-            ar: `${baseUrl}/ar${route}`,
+            en: `${SITE_URL}/en${route}`,
+            ar: `${SITE_URL}/ar${route}`,
           },
         },
       });

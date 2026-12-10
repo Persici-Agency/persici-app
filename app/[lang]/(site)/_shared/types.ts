@@ -1,4 +1,5 @@
 import type { Dictionary } from "@dictionaries";
+import type { CommunicationSocialConfig } from "@/lib/communication-types";
 
 // ============================================================================
 // MongoDB Base Document & API Contracts
@@ -23,11 +24,16 @@ export type FooterProps = {
   lang: string;
   dict: Dictionary;
   footerData?: any;
+  communicationConfig?: CommunicationSocialConfig;
 };
 
 export type NavSubItem = {
   key: string;
   href: string;
+  label?: {
+    en: string;
+    ar: string;
+  };
   labelKey?: string;
   icon?: string;
   description?: string;
@@ -36,6 +42,10 @@ export type NavSubItem = {
 export type NavLink = {
   key: string;
   href: string;
+  label?: {
+    en: string;
+    ar: string;
+  };
   labelKey?: string;
   isExternal?: boolean;
   hasDropdown?: boolean;
@@ -511,6 +521,7 @@ export interface HeroSectionContent {
   ratingScore: string;
   ratingLabel: LocalizedString;
   trustedByTitle: LocalizedString;
+  clientLogos?: ClientLogo[];
 }
 
 export interface PartnerShowcaseSectionContent {
@@ -582,6 +593,7 @@ export interface HomeContactSectionContent {
   trustedBy: LocalizedString;
   title: LocalizedString;
   subtitle: LocalizedString;
+  clientLogos?: ClientLogo[];
 }
 
 export interface DiscoverySectionContent {
@@ -593,6 +605,13 @@ export interface DiscoverySectionContent {
   revenueOptions: DiscoveryRevenueOption[];
 }
 
+export interface HomeTeamSectionContent {
+  enabled?: boolean;
+  badge?: LocalizedString;
+  title?: LocalizedString;
+  subtitle?: LocalizedString;
+}
+
 export interface HomePageContent extends BaseMongoDocument {
   page: 'home';
   hero: HeroSectionContent;
@@ -601,6 +620,7 @@ export interface HomePageContent extends BaseMongoDocument {
   growthServices: GrowthServicesSectionContent;
   clientVideos: ClientVideosSectionContent;
   approach: ApproachSectionContent;
+  teamSection?: HomeTeamSectionContent;
   reviews: ReviewsSectionContent;
   homeContact: HomeContactSectionContent;
   discovery: DiscoverySectionContent;
@@ -796,7 +816,8 @@ export interface FeaturedClientStoryItem {
   ctaText?: string | LocalizedString;
   ctaHref?: string;
   tags?: string[];
-  client?: string;
+  partner?: string | LocalizedString;
+  client?: string | LocalizedString;
   category?: string | LocalizedString;
   subtitle?: string | LocalizedString;
   summary?: string | LocalizedString;
@@ -838,6 +859,7 @@ export interface SolutionsPageContent extends BaseMongoDocument {
   spotlightCtaText: LocalizedString;
   spotlightCtaHref: string;
   spotlightStories?: FeaturedClientStoryItem[];
+  quoteReviewId?: string;
   quoteText: LocalizedString;
   quoteAuthor: string;
   quoteRole: LocalizedString;
@@ -936,6 +958,7 @@ export interface IndustriesPageContent extends BaseMongoDocument {
   deliveryImage: string;
   deliveryPillars: SolutionExecutionPillar[];
   spotlightStories?: FeaturedClientStoryItem[];
+  quoteReviewId?: string;
   quoteText: LocalizedString;
   quoteAuthor: string;
   quoteRole: LocalizedString;
@@ -977,6 +1000,7 @@ export interface HowWeDoItPageContent extends BaseMongoDocument {
   deliverySubtitle: LocalizedString;
   deliveryImage: string;
   deliveryPillars: SolutionExecutionPillar[];
+  quoteReviewId?: string;
   quoteText: LocalizedString;
   quoteAuthor: string;
   quoteRole: LocalizedString;

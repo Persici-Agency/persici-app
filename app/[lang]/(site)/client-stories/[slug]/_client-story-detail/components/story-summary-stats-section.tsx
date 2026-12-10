@@ -2,35 +2,114 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import type { ClientStoryDetail } from '../../../_client-stories/types';
+import {
+  DEFAULT_CLIENT_STORY_DETAIL_SPACING,
+  resolveBilingualText,
+  type ClientStoryDetail,
+  type ClientStoryDetailSpacingConfig,
+} from '../../../_client-stories/types';
 import { sectionContainer } from '@shared/constants';
 import { CountUp } from '@shared/components/count-up';
+import { StoryHeroImageSlider, type StoryHeroSlideItem } from './story-hero-image-slider';
 
 export interface StorySummaryStatsSectionProps {
   story: ClientStoryDetail;
   lang: string;
+  spacingConfig?: ClientStoryDetailSpacingConfig;
 }
 
-export function StorySummaryStatsSection({ story, lang }: StorySummaryStatsSectionProps) {
+function normalizeSummaryHtml(raw: string): string {
+  if (!raw) return '';
+  return raw.replace(
+    /&lt;(\/?(?:b|strong|i|em|u|p|br|ul|ol|li|a)(?:\s+[^&]*?)?)&gt;/gi,
+    '<$1>'
+  );
+}
+
+function truncateHtmlPreservingInlineTags(html: string, maxChars: number): string {
+  const tokens = html.match(/<[^>]+>|[^<]+/g) || [];
+  let visibleCount = 0;
+  let result = '';
+  const openTags: string[] = [];
+  const selfClosing = new Set(['br', 'hr', 'img']);
+
+  for (const token of tokens) {
+    if (token.startsWith('<')) {
+      const closeMatch = token.match(/^<\/([a-z0-9]+)\s*>/i);
+      const openMatch = token.match(/^<([a-z0-9]+)(?:\s[^>]*)?>/i);
+      if (closeMatch) {
+        const tag = closeMatch[1].toLowerCase();
+        if (tag === 'p' || tag === 'div') {
+          result += ' ';
+        } else {
+          const idx = openTags.lastIndexOf(tag);
+          if (idx !== -1) openTags.splice(idx, 1);
+          result += token;
+        }
+      } else if (openMatch) {
+        const tag = openMatch[1].toLowerCase();
+        if (tag === 'p' || tag === 'div') {
+          // Flatten block paragraph wrappers for inline Read More truncation
+        } else if (selfClosing.has(tag) || token.endsWith('/>')) {
+          result += token;
+        } else {
+          openTags.push(tag);
+          result += token;
+        }
+      }
+    } else {
+      const remaining = maxChars - visibleCount;
+      if (remaining <= 0) break;
+      if (token.length <= remaining) {
+        result += token;
+        visibleCount += token.length;
+      } else {
+        result += token.slice(0, remaining).trimEnd() + '...';
+        visibleCount = maxChars;
+        break;
+      }
+    }
+  }
+
+  for (let i = openTags.length - 1; i >= 0; i--) {
+    result += `</${openTags[i]}>`;
+  }
+  return result.trim();
+}
+
+export function StorySummaryStatsSection({
+  story,
+  lang,
+  spacingConfig = DEFAULT_CLIENT_STORY_DETAIL_SPACING,
+}: StorySummaryStatsSectionProps) {
   const isRtl = lang === 'ar';
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const summary = story.executiveSummary[lang as 'en' | 'ar'] || story.executiveSummary.en;
+  const rawSummary = story.executiveSummary[lang as 'en' | 'ar'] || story.executiveSummary.en || '';
+  const summary = normalizeSummaryHtml(rawSummary);
   const metrics = story.metrics || [];
   const isHtmlSummary = summary.includes('<') && summary.includes('>');
-  const plainSummary = isHtmlSummary ? summary.replace(/<[^>]*>/g, '').trim() : summary;
+  const plainSummary = isHtmlSummary ? summary.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : summary;
 
   // Threshold for truncation
   const CHAR_LIMIT = 180;
   const isLong = plainSummary.length > CHAR_LIMIT;
   const displaySummary =
-    isLong && !isExpanded ? `${plainSummary.slice(0, CHAR_LIMIT).trim()}...` : summary;
+    isLong && !isExpanded
+      ? isHtmlSummary
+        ? truncateHtmlPreservingInlineTags(summary, CHAR_LIMIT)
+        : `${plainSummary.slice(0, CHAR_LIMIT).trim()}...`
+      : summary;
 
   return (
     <section
       data-header-luminance="light"
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="relative w-full bg-white py-12 sm:py-16 lg:py-20 border-b border-slate-200/80"
+      style={{
+        paddingTop: `clamp(2rem, 5vw, ${spacingConfig.summarySectionPaddingY}px)`,
+        paddingBottom: `clamp(2rem, 5vw, ${spacingConfig.summarySectionPaddingY}px)`,
+      }}
+      className="relative w-full bg-white border-b border-slate-200/80"
     >
       <div className={sectionContainer}>
         {/* Two-Column Grid: Left Content (Summary + Metrics), Right Visual */}
@@ -39,15 +118,18 @@ export function StorySummaryStatsSection({ story, lang }: StorySummaryStatsSecti
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               {/* Summary Heading */}
-              <h2 className="font-primary text-3xl sm:text-4xl font-normal tracking-tight text-slate-900 mb-4">
+              <h2
+                style={{ marginBottom: `${spacingConfig.summaryTitleGap}px` }}
+                className="font-primary text-3xl sm:text-4xl font-normal tracking-tight text-slate-900"
+              >
                 {isRtl ? 'الملخص' : 'Summary'}
               </h2>
 
               {/* Normal Size Paragraph with Read More */}
               <div className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                {isHtmlSummary && (!isLong || isExpanded) ? (
-                  <div
-                    className="inline"
+                {isHtmlSummary ? (
+                  <span
+                    className="inline [&_p]:inline [&_div]:inline [&_strong]:font-semibold [&_strong]:text-slate-800 [&_b]:font-semibold [&_b]:text-slate-800 [&_em]:italic [&_i]:italic [&_u]:underline"
                     dangerouslySetInnerHTML={{ __html: displaySummary }}
                   />
                 ) : (
@@ -67,7 +149,10 @@ export function StorySummaryStatsSection({ story, lang }: StorySummaryStatsSecti
 
             {/* Metrics Row (placed at the bottom of the left column) */}
             {metrics.length > 0 && (
-              <div className="mt-10 sm:mt-14 lg:mt-16 pt-6 border-t border-slate-100">
+              <div
+                style={{ marginTop: `${spacingConfig.summaryToMetricsGap}px` }}
+                className="pt-6 border-t border-slate-100"
+              >
                 <div
                   className={`grid gap-6 sm:gap-8 items-start ${
                     metrics.length === 2
@@ -95,18 +180,59 @@ export function StorySummaryStatsSection({ story, lang }: StorySummaryStatsSecti
             )}
           </div>
 
-          {/* Right Column: Featured Image */}
+          {/* Right Column: Featured Image or Interactive Hero Image Slider */}
           <div className="lg:col-span-6 w-full">
-            <div className="relative w-full aspect-16/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100">
-              <Image
-                src={story.heroImage}
-                alt={story.title[lang as 'en' | 'ar'] || story.title.en}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            {(() => {
+              const baseTitle =
+                resolveBilingualText(story.title, lang) ||
+                resolveBilingualText(story.client, lang);
+              const sliderConfig = story.heroSlider;
+              const extraSliderImages = (sliderConfig?.images || []).filter(
+                (img) => Boolean(img?.src?.trim())
+              );
+
+              if (sliderConfig?.enabled && extraSliderImages.length > 0) {
+                const heroSlides: StoryHeroSlideItem[] = [
+                  {
+                    src: story.heroImage,
+                    alt: baseTitle,
+                  },
+                  ...extraSliderImages.map((img, idx) => ({
+                    src: img.src,
+                    alt:
+                      img.alt?.[lang as 'en' | 'ar'] ||
+                      img.alt?.en ||
+                      `${baseTitle} — ${idx + 2}`,
+                  })),
+                ];
+
+                return (
+                  <StoryHeroImageSlider
+                    key={`${story.slug}-${Boolean(sliderConfig.infinite)}-${heroSlides.length}`}
+                    slides={heroSlides}
+                    autoScroll={sliderConfig.autoScroll ?? true}
+                    infinite={sliderConfig.infinite ?? true}
+                    intervalMs={sliderConfig.intervalMs ?? 4000}
+                    transitionMs={sliderConfig.transitionMs ?? 650}
+                    showArrows={sliderConfig.showArrows ?? true}
+                    isRtl={isRtl}
+                  />
+                );
+              }
+
+              return (
+                <div className="relative w-full aspect-16/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 bg-slate-100">
+                  <Image
+                    src={story.heroImage}
+                    alt={baseTitle}
+                    fill
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>

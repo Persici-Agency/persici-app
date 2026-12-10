@@ -9,6 +9,11 @@ import { LanguageSwitcher } from '@shared/components/language-switcher';
 import type { HeaderProps, NavLink } from '@shared/types';
 import { HomeButton, sectionContainer } from '@shared';
 import { siteNavLinks } from '@shared/data';
+import {
+  localizeNavHref,
+  normalizeHeaderNavConfig,
+  resolveNavLabel,
+} from '@/lib/navigation-utils';
 import { NavDropdownCard, solutionIconMap, iconMap } from './nav-dropdown-card';
 
 /**
@@ -192,6 +197,7 @@ function isPointDark(x: number, y: number, headerEl: HTMLElement | null): boolea
   const candidateElements = elements.filter((el) => {
     if (!el || el === document.documentElement) return false;
     if (headerEl && (headerEl === el || headerEl.contains(el))) return false;
+    if (el.closest?.('[data-admin-top-bar]')) return false;
     return true;
   }) as HTMLElement[];
 
@@ -398,20 +404,24 @@ export function Header({ lang, dict, navData }: HeaderProps) {
     };
   }, [pathname, evaluateHeaderTheme]);
 
-  const rawLinks = (navData?.links && Array.isArray(navData.links) && navData.links.length > 0)
-    ? navData.links
-    : siteNavLinks;
+  const normalizedNav =
+    navData?.links && Array.isArray(navData.links) && navData.links.length > 0
+      ? normalizeHeaderNavConfig(navData)
+      : normalizeHeaderNavConfig({ links: siteNavLinks, ctaButton: navData?.ctaButton });
 
-  const navLinks: NavLink[] = rawLinks.map((link: any): NavLink => ({
+  const navLinks: NavLink[] = normalizedNav.links.map((link): NavLink => ({
     ...link,
-    href: link.href === '/' ? `/${lang}` : (link.href?.startsWith(`/${lang}`) ? link.href : `/${lang}${link.href || ''}`),
+    href: localizeNavHref(link.href, lang),
+    hasDropdown: Boolean(link.hasDropdown && link.subItems && link.subItems.length > 0),
   }));
 
-  const ctaTitle = (navData?.ctaButton?.text?.[lang as 'en' | 'ar'] || (lang === 'ar' ? navData?.ctaButton?.text?.ar : navData?.ctaButton?.text?.en)) || dict.nav.bookCall;
-  const ctaHref = navData?.ctaButton?.href 
-    ? (navData.ctaButton.href.startsWith('/') ? `/${lang}${navData.ctaButton.href.replace(/^\/(en|ar)/, '')}` : navData.ctaButton.href) 
-    : `/${lang}/contact`;
-  const ctaVisible = navData?.ctaButton?.enabled !== false;
+  const ctaTitle =
+    normalizedNav.ctaButton?.text?.[lang as 'en' | 'ar']?.trim() ||
+    normalizedNav.ctaButton?.text?.en?.trim() ||
+    normalizedNav.ctaButton?.text?.ar?.trim() ||
+    dict.nav.bookCall;
+  const ctaHref = localizeNavHref(navData?.ctaButton?.href || normalizedNav.ctaButton?.href || '/contact', lang);
+  const ctaVisible = navData?.ctaButton?.enabled !== false && normalizedNav.ctaButton?.enabled !== false;
 
   const isActive = (href: string) => {
     if (href === `/${lang}` && pathname === `/${lang}`) return true;
@@ -420,7 +430,13 @@ export function Header({ lang, dict, navData }: HeaderProps) {
   };
 
   const activeDropdownLink: NavLink | null =
-    navLinks.find((link) => link.key === openDropdownKey && link.hasDropdown) || null;
+    navLinks.find(
+      (link) =>
+        link.key === openDropdownKey &&
+        link.hasDropdown &&
+        link.subItems &&
+        link.subItems.length > 0
+    ) || null;
 
   const toggleDropdown = (key: string) => {
     setOpenDropdownKey((prev) => (prev === key ? null : key));
@@ -438,7 +454,7 @@ export function Header({ lang, dict, navData }: HeaderProps) {
   return (
     <header
       ref={headerRef}
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
+      className={`fixed top-[var(--persici-admin-bar-offset,0px)] z-50 w-full transition-colors duration-300 ${
         isHeaderHidden && !mobileMenuOpen ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
       } ${
         isMobileHeaderWhite
@@ -503,9 +519,13 @@ export function Header({ lang, dict, navData }: HeaderProps) {
           {navLinks.map((link) => {
             const active = isActive(link.href);
             const isOpen = openDropdownKey === link.key;
-            const label = dict.nav[link.key as keyof typeof dict.nav] || link.key;
+            const label = resolveNavLabel(
+              link,
+              lang,
+              dict.nav as Record<string, string>
+            );
 
-            if (link.hasDropdown) {
+            if (link.hasDropdown && link.subItems && link.subItems.length > 0) {
               return (
                 <button
                   key={link.key}
@@ -646,15 +666,19 @@ export function Header({ lang, dict, navData }: HeaderProps) {
 
       {/* Mobile/Tablet Menu Drawer (Publicis Sapient Style with Persici Identity) */}
       {mobileMenuOpen && (
-        <div className="w-full bg-white h-[calc(100vh-5rem)] h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gray-100 lg:hidden">
+        <div className="w-full bg-white h-[calc(100vh-5rem-var(--persici-admin-bar-offset,0px))] h-[calc(100dvh-5rem-var(--persici-admin-bar-offset,0px))] overflow-y-auto border-t border-gray-100 lg:hidden">
           <div className={`${sectionContainer} max-w-8xl py-3 sm:py-5 flex flex-col min-h-full justify-between`}>
             <nav className="flex flex-col" aria-label="Mobile and tablet navigation">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 const isExpanded = !!mobileExpandedKeys[link.key];
-                const label = dict.nav[link.key as keyof typeof dict.nav] || link.key;
+                const label = resolveNavLabel(
+                  link,
+                  lang,
+                  dict.nav as Record<string, string>
+                );
 
-                if (link.hasDropdown && link.subItems) {
+                if (link.hasDropdown && link.subItems && link.subItems.length > 0) {
                   return (
                     <div key={link.key} className="border-b border-gray-100">
                       <button
@@ -695,8 +719,12 @@ export function Header({ lang, dict, navData }: HeaderProps) {
 
                           {/* Sub-items */}
                           {link.subItems.map((sub) => {
-                            const subLabel = dict.nav[sub.key as keyof typeof dict.nav] || sub.key;
-                            const subHref = `/${lang}${sub.href}`;
+                            const subLabel = resolveNavLabel(
+                              sub,
+                              lang,
+                              dict.nav as Record<string, string>
+                            );
+                            const subHref = localizeNavHref(sub.href, lang);
                             const solutionIcon = solutionIconMap[sub.key];
                             const SubItemIcon = iconMap[sub.key];
                             return (

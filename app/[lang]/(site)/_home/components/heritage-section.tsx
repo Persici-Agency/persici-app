@@ -78,14 +78,27 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
           <h2 className={sectionHeading}>
             {title}
           </h2>
-          <p className="pt-5 mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base">
-            {desc1}
-          </p>
-          {desc2 && (
-            <p className="p-2 mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base">
-              {desc2}
+          {typeof desc1 === 'string' && /<[a-z][\s\S]*>/i.test(desc1) ? (
+            <div
+              className="pt-5 mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
+              dangerouslySetInnerHTML={{ __html: desc1 }}
+            />
+          ) : (
+            <p className="pt-5 mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base">
+              {desc1}
             </p>
           )}
+          {desc2 &&
+            (typeof desc2 === 'string' && /<[a-z][\s\S]*>/i.test(desc2) ? (
+              <div
+                className="p-2 mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
+                dangerouslySetInnerHTML={{ __html: desc2 }}
+              />
+            ) : (
+              <p className="p-2 mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base">
+                {desc2}
+              </p>
+            ))}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <HomeButton
@@ -140,15 +153,16 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
 
             {/* Central Floating Brand Badge */}
             <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-20 sm:w-20 md:h-22 md:w-22 items-center justify-center rounded-full border-[6px] sm:border-[8px] border-white bg-persici-crimson transition-transform duration-500 hover:scale-110"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-16 w-16 sm:h-20 sm:w-20 md:h-22 md:w-22 items-center justify-center overflow-hidden rounded-full border-[6px] sm:border-[8px] border-white bg-white p-0.5 shadow-md transition-transform duration-500 hover:scale-110"
               aria-hidden="true"
             >
-              <div className="relative h-8 w-8 sm:h-10 sm:w-10">
-                <svg viewBox="0 0 100 100" fill="none" className="h-full w-full">
-                  <circle cx="38" cy="52" r="32" fill="#EF8C7D" />
-                  <circle cx="58" cy="46" r="34" fill="#FFFFFF" />
-                </svg>
-              </div>
+              <Image
+                src="/persici-icon.webp"
+                alt=""
+                width={88}
+                height={88}
+                className="h-full w-full object-contain select-none"
+              />
             </div>
           </div>
         </FadeUp>

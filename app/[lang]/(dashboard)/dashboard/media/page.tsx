@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import {
   TbPhoto,
@@ -29,7 +29,7 @@ export default function MediaLibraryPage() {
   });
 
   // Calculate live stats
-  useEffect(() => {
+  const refreshStats = useCallback(() => {
     fetch('/api/media?limit=1000', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
@@ -55,6 +55,10 @@ export default function MediaLibraryPage() {
       .catch((err) => console.warn('Could not load storage stats:', err));
   }, []);
 
+  useEffect(() => {
+    refreshStats();
+  }, [refreshStats]);
+
   const formatSize = (bytes: number) => {
     if (bytes >= 1024 * 1024 * 1024) {
       return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
@@ -66,7 +70,7 @@ export default function MediaLibraryPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
         <div>
@@ -155,7 +159,7 @@ export default function MediaLibraryPage() {
       </div>
 
       {/* Universal Media Storage Browser */}
-      <MediaStorageBrowser mode="standalone" />
+      <MediaStorageBrowser mode="standalone" onMediaMutated={refreshStats} />
     </div>
   );
 }

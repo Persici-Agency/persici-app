@@ -27,6 +27,7 @@ let clientPromise: Promise<MongoClient> | null = null;
 export const COLLECTIONS = {
   PAGES: 'page_contents',
   PROJECTS: 'projects',
+  PROJECT_CATEGORIES: 'project_categories',
   SERVICES: 'services',
   SOLUTIONS: 'solutions',
   INDUSTRIES: 'industries',
@@ -34,6 +35,7 @@ export const COLLECTIONS = {
   CLIENT_LOGOS: 'client_logos',
   REVIEWS: 'reviews',
   TESTIMONIALS: 'testimonials',
+  TEAM_MEMBERS: 'team_members',
   CONTACT_SUBMISSIONS: 'contact_submissions',
   DISCOVERY_SUBMISSIONS: 'discovery_submissions',
   APPOINTMENTS: 'appointments',
@@ -44,6 +46,7 @@ export const COLLECTIONS = {
   USERS: 'dashboard_users',
   NAVIGATION: 'navigation_menus',
   SETTINGS: 'system_settings',
+  AI_USAGE_LOGS: 'ai_usage_logs',
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

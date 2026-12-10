@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site-url';
 import type { Locale } from './i18n';
 
 const siteConfig = {
@@ -6,7 +7,7 @@ const siteConfig = {
     en: 'Persici',
     ar: 'بيرسيشي',
   },
-  url: 'https://persici.com',
+  url: SITE_URL,
   defaultTitle: {
     en: 'Persici - Specialized in AI and Digital Transformation',
     ar: 'بيرسيشي - متخصصة في الذكاء الاصطناعي والتحول الرقمي',

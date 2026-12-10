@@ -55,10 +55,13 @@ export function toSeoFilename(filename: string): string {
   return sanitized || 'persici-asset';
 }
 
+export type ImageQualityMode = 'high-webp' | 'reduced-webp';
+
 export interface OptimizationOptions {
   maxWidth?: number;
   maxHeight?: number;
   quality?: number;
+  qualityMode?: ImageQualityMode;
 }
 
 export interface UploadResult {
@@ -75,8 +78,9 @@ export interface UploadResult {
 
 /**
  * Compresses an image in-flight using sharp:
- * - Resizes to max dimensions (default 2048px)
- * - Converts to optimized WebP format (default quality 80)
+ * - Converts to optimized WebP format
+ * - Supports 'high-webp' (full-screen safe: preserves tall website captures up to 16380px height at q94)
+ *   vs 'reduced-webp' (standard max 1920x1920 at q75 for lightweight assets)
  * - Retains metadata orientation
  */
 export async function optimizeImageBuffer(
@@ -89,7 +93,12 @@ export async function optimizeImageBuffer(
   width?: number;
   height?: number;
 }> {
-  const { maxWidth = 2048, maxHeight = 2048, quality = 80 } = options;
+  const mode: ImageQualityMode = options.qualityMode || 'high-webp';
+  const isHighQuality = mode === 'high-webp';
+
+  const maxWidth = options.maxWidth ?? (isHighQuality ? 3840 : 1920);
+  const maxHeight = options.maxHeight ?? (isHighQuality ? 16380 : 1920);
+  const quality = options.quality ?? (isHighQuality ? 94 : 75);
 
   let pipeline = sharp(inputBuffer).rotate(); // auto-orient based on EXIF
 
@@ -103,7 +112,12 @@ export async function optimizeImageBuffer(
   }
 
   const outputBuffer = await pipeline
-    .webp({ quality, effort: 6 })
+    .webp({
+      quality,
+      alphaQuality: isHighQuality ? 100 : 85,
+      smartSubsample: isHighQuality,
+      effort: 6,
+    })
     .toBuffer();
 
   const metadata = await sharp(outputBuffer).metadata();
@@ -115,6 +129,22 @@ export async function optimizeImageBuffer(
     width: metadata.width,
     height: metadata.height,
   };
+}
+
+function normalizeR2Key(keyOrUrl: string): string {
+  const trimmed = keyOrUrl.trim();
+  const withoutBase = trimmed.startsWith(publicUrl)
+    ? trimmed.slice(publicUrl.length)
+    : trimmed;
+  return withoutBase.replace(/^\/+/, '');
+}
+
+function normalizeR2Folder(folder: string, fallback: string): string {
+  return folder.trim().replace(/^\/+|\/+$/g, '').replace(/\/+/g, '/') || fallback;
+}
+
+export function getR2PublicUrl(): string {
+  return publicUrl;
 }
 
 /**
@@ -136,7 +166,8 @@ export async function uploadOptimizedImageToR2(
     await optimizeImageBuffer(fileBuffer, options);
 
   const seoBase = toSeoFilename(originalFilename);
-  const uniqueKey = `${folder}/${seoBase}-${Date.now()}.webp`;
+  const cleanFolder = normalizeR2Folder(folder, 'uploads');
+  const uniqueKey = `${cleanFolder}/${seoBase}-${Date.now()}.webp`;
 
   const command = new PutObjectCommand({
     Bucket: bucketName,
@@ -171,7 +202,7 @@ export async function checkFileExistsInR2(key: string): Promise<boolean> {
   const s3 = getS3Client();
   if (!s3) return false;
 
-  const cleanKey = key.replace(new RegExp(`^${publicUrl}/?`), '').replace(/^\/+/, '');
+  const cleanKey = normalizeR2Key(key);
   try {
     const command = new HeadObjectCommand({
       Bucket: bucketName,
@@ -196,6 +227,53 @@ export interface RenameResult {
   newFilename: string;
 }
 
+export interface CopyResult {
+  success: boolean;
+  sourceKey: string;
+  targetKey: string;
+  targetUrl: string;
+  targetFilename: string;
+}
+
+/**
+ * Copies an object in Cloudflare R2 from sourceKey to targetKey without deleting the source.
+ * Automatically resolves filename collisions in the target folder.
+ */
+export async function copyFileInR2(sourceKey: string, targetKey: string): Promise<CopyResult> {
+  const s3 = getS3Client();
+  if (!s3) {
+    throw new Error('Cloudflare R2 is not configured.');
+  }
+
+  const cleanSourceKey = normalizeR2Key(sourceKey);
+  let finalTargetKey = normalizeR2Key(targetKey);
+
+  if (finalTargetKey === cleanSourceKey || (await checkFileExistsInR2(finalTargetKey))) {
+    const ext = path.extname(finalTargetKey);
+    const dir = path.posix.dirname(finalTargetKey);
+    const base = path.basename(finalTargetKey, ext);
+    const stampedName = `${base}-copy-${Date.now()}${ext}`;
+    finalTargetKey = dir && dir !== '.' ? `${dir}/${stampedName}` : stampedName;
+  }
+
+  const copySource = `${bucketName}/${encodeURI(cleanSourceKey)}`;
+  const copyCommand = new CopyObjectCommand({
+    Bucket: bucketName,
+    CopySource: copySource,
+    Key: finalTargetKey,
+  });
+
+  await s3.send(copyCommand);
+
+  return {
+    success: true,
+    sourceKey: cleanSourceKey,
+    targetKey: finalTargetKey,
+    targetUrl: `${publicUrl}/${finalTargetKey}`,
+    targetFilename: path.basename(finalTargetKey),
+  };
+}
+
 /**
  * Renames (moves) an object in Cloudflare R2 by copying to newKey and deleting oldKey.
  */
@@ -205,8 +283,8 @@ export async function renameFileInR2(oldKey: string, newKey: string): Promise<Re
     throw new Error('Cloudflare R2 is not configured.');
   }
 
-  const cleanOldKey = oldKey.replace(new RegExp(`^${publicUrl}/?`), '').replace(/^\/+/, '');
-  const cleanNewKey = newKey.replace(new RegExp(`^${publicUrl}/?`), '').replace(/^\/+/, '');
+  const cleanOldKey = normalizeR2Key(oldKey);
+  const cleanNewKey = normalizeR2Key(newKey);
 
   if (cleanOldKey === cleanNewKey) {
     return {
@@ -254,7 +332,7 @@ export async function deleteFileFromR2(key: string): Promise<{ success: boolean;
     throw new Error('Cloudflare R2 is not configured.');
   }
 
-  const cleanKey = key.replace(new RegExp(`^${publicUrl}/?`), '').replace(/^\/+/, '');
+  const cleanKey = normalizeR2Key(key);
 
   const command = new DeleteObjectCommand({
     Bucket: bucketName,
@@ -330,7 +408,8 @@ export async function uploadDocumentToR2(
 
   const ext = path.extname(originalFilename);
   const baseName = toSeoFilename(originalFilename);
-  const uniqueKey = `${folder}/${baseName}-${Date.now()}${ext}`;
+  const cleanFolder = normalizeR2Folder(folder, 'resumes');
+  const uniqueKey = `${cleanFolder}/${baseName}-${Date.now()}${ext}`;
 
   const command = new PutObjectCommand({
     Bucket: bucketName,
@@ -365,7 +444,8 @@ export async function uploadGenericFileToR2(
 
   const ext = path.extname(originalFilename);
   const baseName = toSeoFilename(originalFilename);
-  const uniqueKey = `${folder}/${baseName}-${Date.now()}${ext}`;
+  const cleanFolder = normalizeR2Folder(folder, 'media');
+  const uniqueKey = `${cleanFolder}/${baseName}-${Date.now()}${ext}`;
 
   const command = new PutObjectCommand({
     Bucket: bucketName,
