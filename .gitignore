@@ -52,4 +52,30 @@ next-env.d.ts
 /.db_backup/
 .db_backup/
 
+# AI agents & local assistant configurations
+/.agent/
+/.agents/
+/_agent/
+/_agents/
+/.antigravity/
+/.codex/
+/.claude/
+/.gemini/
+/.cursor/
+/.windsurf/
+/.cline/
+/.roo/
+/.opencode/
+/.aider*
+/AGENTS.md
+/AGENTS.local.md
+/CLAUDE.md
+/CLAUDE.local.md
+/GEMINI.md
+/CODEX.md
+/.cursorrules
+/.windsurfrules
+/.clinerules
+/.mcp.json
+
 
