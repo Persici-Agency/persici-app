@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { verifyPassword } from '@/lib/auth/password';
-import { signSessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/jwt';
+import {
+  signSessionToken,
+  signGateToken,
+  SESSION_COOKIE_NAME,
+  GATE_COOKIE_NAME,
+} from '@/lib/auth/jwt';
 import type { UserRole } from '@/lib/auth/rbac';
 
 export const runtime = 'nodejs';
@@ -109,6 +114,7 @@ export async function POST(request: NextRequest) {
       role,
       avatar: user.avatar || '',
     });
+    const gateToken = await signGateToken();
 
     const isProd = process.env.NODE_ENV === 'production';
     const response = NextResponse.json({
@@ -131,6 +137,16 @@ export async function POST(request: NextRequest) {
       sameSite: 'lax',
       path: '/',
       maxAge: 7 * 24 * 60 * 60, // 7 days
+    });
+
+    // Sync ephemeral gate cookie alongside session cookie so dashboard links work across tabs/sessions
+    response.cookies.set({
+      name: GATE_COOKIE_NAME,
+      value: gateToken,
+      httpOnly: true,
+      secure: isProd,
+      sameSite: 'lax',
+      path: '/',
     });
 
     return response;

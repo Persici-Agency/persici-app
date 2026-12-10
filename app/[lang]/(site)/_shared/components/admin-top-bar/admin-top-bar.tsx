@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   TbLayoutDashboard,
@@ -189,7 +188,7 @@ export function AdminTopBar({ lang }: AdminTopBarProps) {
       >
         {/* Start side: Brand Admin indicator + Dashboard + Contextual Edit */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-          <Link
+          <a
             href={`/${lang}/dashboard`}
             className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-white/90 hover:text-white hover:bg-white/10 font-semibold transition-colors shrink-0"
           >
@@ -198,20 +197,20 @@ export function AdminTopBar({ lang }: AdminTopBarProps) {
             <span className="hidden xs:inline sm:inline">
               {isRtl ? 'لوحة التحكم' : 'Go to Dashboard'}
             </span>
-          </Link>
+          </a>
 
           <span className="h-3.5 w-px bg-white/15 shrink-0" aria-hidden="true" />
 
-          <Link
+          <a
             href={editTarget.href}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-persici-crimson hover:bg-red-700 text-white font-semibold transition-colors shadow-2xs shrink-0"
           >
             <TbEdit className="w-3.5 h-3.5 shrink-0" />
             <span>{isRtl ? editTarget.labelAr : editTarget.labelEn}</span>
-          </Link>
+          </a>
 
           {editTarget.secondaryHref && (
-            <Link
+            <a
               href={editTarget.secondaryHref}
               className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 font-medium transition-colors shrink-0"
             >
@@ -219,13 +218,13 @@ export function AdminTopBar({ lang }: AdminTopBarProps) {
               <span>
                 {isRtl ? editTarget.secondaryLabelAr : editTarget.secondaryLabelEn}
               </span>
-            </Link>
+            </a>
           )}
         </div>
 
         {/* End side: Welcome + Admin Name */}
         <div className="flex items-center gap-2 shrink-0">
-          <Link
+          <a
             href={`/${lang}/dashboard/settings`}
             className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors max-w-[200px] sm:max-w-xs"
             title={adminUser.email}
@@ -239,7 +238,7 @@ export function AdminTopBar({ lang }: AdminTopBarProps) {
             <span className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/10 text-[9px] font-mono uppercase tracking-wider text-slate-300">
               Admin
             </span>
-          </Link>
+          </a>
         </div>
       </div>
     </>
