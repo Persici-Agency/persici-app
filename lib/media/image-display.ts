@@ -222,24 +222,204 @@ export function buildAllImageDisplayCss(configs: ImageDisplayConfig[]): string {
   return chunks.join('\n');
 }
 
+export interface PreviewStyleOptions {
+  defaultAspectRatio?: string;
+  defaultWidth?: string;
+  defaultHeight?: string;
+  naturalWidth?: number | null;
+  naturalHeight?: number | null;
+  maxStageWidth?: number;
+  maxStageHeight?: number;
+}
+
+export interface ResolvedPreviewRatio {
+  w: number;
+  h: number;
+  label: string;
+  source: 'explicit' | 'dimensions' | 'natural' | 'default';
+}
+
+export function parseAspectRatioNumber(raw?: string): { w: number; h: number } | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim().toLowerCase();
+  if (!trimmed || trimmed === 'auto' || trimmed === 'default') return null;
+  const m = trimmed.match(/^(\d+(?:\.\d+)?)\s*[:/]\s*(\d+(?:\.\d+)?)$/);
+  if (!m) return null;
+  const w = Number(m[1]);
+  const h = Number(m[2]);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return null;
+  return { w, h };
+}
+
+export function parsePixelNumber(raw?: string): number | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const m = raw.trim().toLowerCase().match(/^(\d+(?:\.\d+)?)\s*px$/);
+  if (!m) return null;
+  const val = Number(m[1]);
+  return Number.isFinite(val) && val > 0 ? val : null;
+}
+
+function formatRatioNum(n: number): string {
+  return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+}
+
 /**
- * Computes inline styles for the interactive mini-preview box inside the dashboard controls panel.
+ * Resolves the true proportional aspect ratio for the dashboard mini-preview frame.
+ * Never returns raw pixel widths — only a clean W:H ratio so the preview stays bounded
+ * inside the preview stage while accurately reflecting every ratio change live.
  */
-export function resolvePreviewStyles(config: ImageDisplayConfig): {
+export function resolvePreviewRatio(
+  config: ImageDisplayConfig,
+  options?: PreviewStyleOptions
+): ResolvedPreviewRatio {
+  const hasNatural =
+    typeof options?.naturalWidth === 'number' &&
+    Number.isFinite(options.naturalWidth) &&
+    options.naturalWidth > 0 &&
+    typeof options?.naturalHeight === 'number' &&
+    Number.isFinite(options.naturalHeight) &&
+    options.naturalHeight > 0;
+
+  // 1. Explicit aspect ratio preset or custom W:H
+  if (config.aspectRatio === 'custom') {
+    if (
+      typeof config.customRatioW === 'number' &&
+      Number.isFinite(config.customRatioW) &&
+      config.customRatioW > 0 &&
+      typeof config.customRatioH === 'number' &&
+      Number.isFinite(config.customRatioH) &&
+      config.customRatioH > 0
+    ) {
+      return {
+        w: config.customRatioW,
+        h: config.customRatioH,
+        label: `${formatRatioNum(config.customRatioW)}:${formatRatioNum(config.customRatioH)}`,
+        source: 'explicit',
+      };
+    }
+  } else if (config.aspectRatio !== 'default' && config.aspectRatio !== 'auto') {
+    const parsed = parseAspectRatioNumber(config.aspectRatio);
+    if (parsed) {
+      return {
+        w: parsed.w,
+        h: parsed.h,
+        label: `${formatRatioNum(parsed.w)}:${formatRatioNum(parsed.h)}`,
+        source: 'explicit',
+      };
+    }
+  }
+
+  // 2. Original (Auto) ratio or Fit-to-Image without explicit ratio
+  if (
+    hasNatural &&
+    (config.aspectRatio === 'auto' || config.containerFit === 'fit-image')
+  ) {
+    const nw = options!.naturalWidth!;
+    const nh = options!.naturalHeight!;
+    return {
+      w: nw,
+      h: nh,
+      label: `${Math.round(nw)}×${Math.round(nh)}`,
+      source: 'natural',
+    };
+  }
+
+  // 3. Matching custom Width + Height pair (same unit, both > 0) defines a true W/H ratio
+  const numericUnits = new Set(['px', 'rem', '%']);
+  if (
+    numericUnits.has(config.width.unit) &&
+    config.width.unit === config.height.unit &&
+    typeof config.width.value === 'number' &&
+    Number.isFinite(config.width.value) &&
+    config.width.value > 0 &&
+    typeof config.height.value === 'number' &&
+    Number.isFinite(config.height.value) &&
+    config.height.value > 0
+  ) {
+    return {
+      w: config.width.value,
+      h: config.height.value,
+      label: `${formatRatioNum(config.width.value)}:${formatRatioNum(config.height.value)} (W/H)`,
+      source: 'dimensions',
+    };
+  }
+
+  // 4. Slot default aspect ratio
+  const defaultRatio = parseAspectRatioNumber(options?.defaultAspectRatio);
+  if (defaultRatio) {
+    return {
+      w: defaultRatio.w,
+      h: defaultRatio.h,
+      label: `${formatRatioNum(defaultRatio.w)}:${formatRatioNum(defaultRatio.h)}`,
+      source: 'default',
+    };
+  }
+
+  // 5. Slot default W/H px pair
+  const defaultW = parsePixelNumber(options?.defaultWidth);
+  const defaultH = parsePixelNumber(options?.defaultHeight);
+  if (defaultW && defaultH) {
+    return {
+      w: defaultW,
+      h: defaultH,
+      label: `${Math.round(defaultW)}:${Math.round(defaultH)}`,
+      source: 'default',
+    };
+  }
+
+  // 6. Natural image ratio if available
+  if (hasNatural) {
+    const nw = options!.naturalWidth!;
+    const nh = options!.naturalHeight!;
+    return {
+      w: nw,
+      h: nh,
+      label: `${Math.round(nw)}×${Math.round(nh)}`,
+      source: 'natural',
+    };
+  }
+
+  // 7. Safe universal fallback
+  return { w: 16, h: 10, label: '16:10', source: 'default' };
+}
+
+/**
+ * Computes exact proportional inline styles for the interactive mini-preview box
+ * inside the dashboard controls panel.
+ */
+export function resolvePreviewStyles(
+  config: ImageDisplayConfig,
+  options?: PreviewStyleOptions
+): {
   wrapperStyle: CSSProperties;
   mediaStyle: CSSProperties;
   isShrinkWrap: boolean;
+  ratioLabel: string;
 } {
-  const aspectCss = formatAspectRatioCss(config);
   const positionCss = formatPositionCss(config);
   const isShrinkWrap = config.containerFit === 'fit-image';
-  const hasExplicitRatio = Boolean(aspectCss && aspectCss !== 'auto');
+  const resolved = resolvePreviewRatio(config, options);
+
+  const maxStageWidth = options?.maxStageWidth ?? 240;
+  const maxStageHeight = options?.maxStageHeight ?? 180;
+  const clampedRatio = Math.max(0.2, Math.min(6, resolved.w / resolved.h));
+  const stageRatio = maxStageWidth / maxStageHeight;
+
+  let boxWidth: number;
+  let boxHeight: number;
+  if (clampedRatio >= stageRatio) {
+    boxWidth = maxStageWidth;
+    boxHeight = Math.max(36, Math.round(maxStageWidth / clampedRatio));
+  } else {
+    boxHeight = maxStageHeight;
+    boxWidth = Math.max(36, Math.round(maxStageHeight * clampedRatio));
+  }
 
   const wrapperStyle: CSSProperties = {
-    aspectRatio: hasExplicitRatio && aspectCss ? aspectCss : isShrinkWrap ? 'auto' : '16 / 10',
-    width: isShrinkWrap && !hasExplicitRatio ? 'fit-content' : '100%',
+    width: `${boxWidth}px`,
+    height: `${boxHeight}px`,
     maxWidth: '100%',
-    maxHeight: '140px',
+    aspectRatio: `${resolved.w} / ${resolved.h}`,
   };
 
   if (config.renderMode === 'background') {
@@ -250,20 +430,18 @@ export function resolvePreviewStyles(config: ImageDisplayConfig): {
       backgroundRepeat: config.backgroundRepeat === 'default' ? 'no-repeat' : config.backgroundRepeat,
       backgroundPosition: positionCss || 'center',
     };
-    return { wrapperStyle, mediaStyle, isShrinkWrap };
+    return { wrapperStyle, mediaStyle, isShrinkWrap, ratioLabel: resolved.label };
   }
 
   const mediaStyle: CSSProperties = {
-    width: isShrinkWrap && !hasExplicitRatio ? 'auto' : '100%',
-    height: isShrinkWrap && !hasExplicitRatio ? 'auto' : '100%',
-    maxWidth: '100%',
-    maxHeight: '138px',
+    width: '100%',
+    height: '100%',
     display: 'block',
     objectFit: config.objectFit === 'default' ? 'cover' : config.objectFit,
     objectPosition: positionCss || 'center',
   };
 
-  return { wrapperStyle, mediaStyle, isShrinkWrap };
+  return { wrapperStyle, mediaStyle, isShrinkWrap, ratioLabel: resolved.label };
 }
 
 export function normalizeUrlForSlotLookup(raw: string): string {

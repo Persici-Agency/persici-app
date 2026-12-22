@@ -11,6 +11,7 @@ import {
   buildSlotCssRules,
   buildAllImageDisplayCss,
   formatPositionCss,
+  resolvePreviewStyles,
 } from '@/lib/media/image-display';
 
 describe('Image display validation & CSS generation', () => {
@@ -122,5 +123,66 @@ describe('Image display validation & CSS generation', () => {
     );
     const logosEditorSource = fs.readFileSync(logosEditorPath, 'utf8');
     assert.equal(logosEditorSource.includes('ImageDisplayControls'), false);
+  });
+
+  it('scales the live mini-preview proportionally to the exact active ratio', () => {
+    const parsePx = (v: string | number | undefined) => Number(String(v).replace('px', ''));
+
+    // Portrait 9:16 -> taller than wide
+    const portrait = resolvePreviewStyles({
+      ...createDefaultImageDisplayConfig('page:home:story'),
+      aspectRatio: '9/16',
+    });
+    assert.ok(parsePx(portrait.wrapperStyle.width) < parsePx(portrait.wrapperStyle.height));
+    assert.equal(portrait.wrapperStyle.height, '180px');
+    assert.equal(portrait.ratioLabel, '9:16');
+
+    // Square 1:1 -> equal dimensions
+    const square = resolvePreviewStyles({
+      ...createDefaultImageDisplayConfig('page:home:avatar'),
+      aspectRatio: '1/1',
+    });
+    assert.equal(square.wrapperStyle.width, square.wrapperStyle.height);
+    assert.equal(square.ratioLabel, '1:1');
+
+    // Landscape 21:9 -> wider than tall
+    const ultraWide = resolvePreviewStyles({
+      ...createDefaultImageDisplayConfig('page:home:banner'),
+      aspectRatio: '21/9',
+    });
+    assert.ok(parsePx(ultraWide.wrapperStyle.width) > parsePx(ultraWide.wrapperStyle.height));
+    assert.equal(ultraWide.wrapperStyle.width, '240px');
+
+    // Setting ONLY custom width must NOT blow up the preview box
+    const widthOnly = resolvePreviewStyles(
+      {
+        ...createDefaultImageDisplayConfig('page:home:card'),
+        width: { value: 900, unit: 'px' },
+      },
+      { defaultAspectRatio: '4:3' }
+    );
+    assert.ok(parsePx(widthOnly.wrapperStyle.width) <= 240);
+    assert.equal(widthOnly.ratioLabel, '4:3');
+
+    // Matching custom W + H pair sets proportional ratio (800x400 -> 2:1 -> 240x120)
+    const whPair = resolvePreviewStyles({
+      ...createDefaultImageDisplayConfig('page:home:custom'),
+      width: { value: 800, unit: 'px' },
+      height: { value: 400, unit: 'px' },
+    });
+    assert.equal(whPair.wrapperStyle.width, '240px');
+    assert.equal(whPair.wrapperStyle.height, '120px');
+
+    // Original (Auto) uses natural image dimensions
+    const autoNatural = resolvePreviewStyles(
+      {
+        ...createDefaultImageDisplayConfig('page:home:natural'),
+        aspectRatio: 'auto',
+      },
+      { naturalWidth: 1000, naturalHeight: 2000 }
+    );
+    assert.equal(autoNatural.wrapperStyle.width, '90px');
+    assert.equal(autoNatural.wrapperStyle.height, '180px');
+    assert.equal(autoNatural.ratioLabel, '1000×2000');
   });
 });

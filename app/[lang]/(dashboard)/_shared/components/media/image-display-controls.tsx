@@ -74,6 +74,11 @@ export function ImageDisplayControls({
   const isRtl = params?.lang === 'ar';
   const ctx = useImageDisplayAdmin();
   const [expanded, setExpanded] = useState(false);
+  const [naturalDims, setNaturalDims] = useState<{
+    url: string;
+    w: number;
+    h: number;
+  } | null>(null);
 
   const allowContainerFit = showContainerFit ?? renderMode === 'image';
   const config: ImageDisplayConfig = ctx
@@ -133,8 +138,28 @@ export function ImageDisplayControls({
     defaults?.position || 'center',
   ].filter(Boolean);
 
-  const preview = resolvePreviewStyles(config);
   const cleanUrl = typeof imageUrl === 'string' ? imageUrl.trim() : '';
+  const activeNaturalDims =
+    cleanUrl && naturalDims?.url === cleanUrl ? naturalDims : null;
+  const preview = resolvePreviewStyles(config, {
+    defaultAspectRatio: defaults?.aspectRatio,
+    defaultWidth: defaults?.width,
+    defaultHeight: defaults?.height,
+    naturalWidth: activeNaturalDims?.w ?? null,
+    naturalHeight: activeNaturalDims?.h ?? null,
+  });
+
+  const handleImageNaturalLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const nw = e.currentTarget.naturalWidth;
+    const nh = e.currentTarget.naturalHeight;
+    if (cleanUrl && nw > 0 && nh > 0) {
+      setNaturalDims((prev) =>
+        prev && prev.url === cleanUrl && prev.w === nw && prev.h === nh
+          ? prev
+          : { url: cleanUrl, w: nw, h: nh }
+      );
+    }
+  };
 
   const handlePreviewClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (config.position !== 'custom') return;
@@ -236,39 +261,56 @@ export function ImageDisplayControls({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
             {/* Interactive Live Mini-Preview */}
             <div className="lg:col-span-4 space-y-1.5">
-              <span className={UI_TOKENS.imgControlLabel}>
-                {isRtl ? 'معاينة الإطار' : 'Live Frame Preview'}
-              </span>
-              <div
-                onClick={handlePreviewClick}
-                className={`rounded-xl border border-dashed border-slate-300 bg-[repeating-conic-gradient(#f1f5f9_0%_25%,#ffffff_0%_50%)_0_0/14px_14px] p-2 flex items-center justify-center min-h-[120px] overflow-hidden ${
-                  config.position === 'custom' ? 'cursor-crosshair' : ''
-                }`}
-                title={
-                  config.position === 'custom'
-                    ? isRtl
-                      ? 'اضغط داخل المعاينة لتحديد نقطة التركيز X/Y'
-                      : 'Click inside preview to set custom X/Y focus point'
-                    : undefined
-                }
-              >
+              <div className="flex items-center justify-between gap-2">
+                <span className={UI_TOKENS.imgControlLabel}>
+                  {isRtl ? 'معاينة الإطار' : 'Live Frame Preview'}
+                </span>
+                <span className="text-[10px] font-mono font-semibold text-persici-crimson bg-persici-crimson/10 px-1.5 py-0.5 rounded-md mb-1">
+                  {preview.ratioLabel}
+                </span>
+              </div>
+              <div className="rounded-xl border border-dashed border-slate-300 bg-[repeating-conic-gradient(#f1f5f9_0%_25%,#ffffff_0%_50%)_0_0/14px_14px] p-3 flex items-center justify-center min-h-[196px] overflow-hidden">
                 {cleanUrl ? (
                   <div
-                    className={`rounded-lg overflow-hidden border border-slate-300 shadow-xs bg-slate-100 relative ${
+                    onClick={handlePreviewClick}
+                    className={`rounded-lg overflow-hidden border border-slate-300 shadow-xs bg-slate-100 relative transition-all duration-200 ${
                       preview.isShrinkWrap ? 'ring-1 ring-emerald-500/40' : ''
-                    }`}
+                    } ${config.position === 'custom' ? 'cursor-crosshair' : ''}`}
                     style={preview.wrapperStyle}
+                    title={
+                      config.position === 'custom'
+                        ? isRtl
+                          ? 'اضغط داخل الصورة لتحديد نقطة التركيز X/Y'
+                          : 'Click inside frame to set custom X/Y focus point'
+                        : preview.ratioLabel
+                    }
                   >
                     {renderMode === 'background' ? (
-                      <div
-                        style={{
-                          ...preview.mediaStyle,
-                          backgroundImage: `url("${cleanUrl.replace(/"/g, '\\"')}")`,
-                        }}
-                      />
+                      <>
+                        {/* Hidden probe image to capture natural dimensions for Original (Auto) ratio */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={cleanUrl}
+                          alt=""
+                          aria-hidden="true"
+                          onLoad={handleImageNaturalLoad}
+                          className="hidden"
+                        />
+                        <div
+                          style={{
+                            ...preview.mediaStyle,
+                            backgroundImage: `url("${cleanUrl.replace(/"/g, '\\"')}")`,
+                          }}
+                        />
+                      </>
                     ) : (
                       /* eslint-disable-next-line @next/next/no-img-element */
-                      <img src={cleanUrl} alt="Frame preview" style={preview.mediaStyle} />
+                      <img
+                        src={cleanUrl}
+                        alt="Frame preview"
+                        onLoad={handleImageNaturalLoad}
+                        style={preview.mediaStyle}
+                      />
                     )}
                     {config.position === 'custom' &&
                       config.positionX.unit === '%' &&
