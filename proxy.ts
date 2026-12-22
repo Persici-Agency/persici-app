@@ -45,14 +45,16 @@ function isValidPublicRoute(pathWithoutLocale: string): boolean {
 
 interface GlobalProxyMaintenanceState {
   __persiciMaintenanceCache?: {
-    config: MaintenanceConfig;
+    config: MaintenanceConfig | null;
     fetchedAt: number;
+    failedAt?: number;
   };
 }
 
 declare const globalThis: GlobalProxyMaintenanceState & typeof global;
 
-const PROXY_MAINT_TTL_MS = 2500;
+const PROXY_MAINT_TTL_MS = 5000;
+const PROXY_MAINT_FAILURE_BACKOFF_MS = 15000;
 
 async function getActiveMaintenanceConfig(
   request: NextRequest
@@ -60,6 +62,9 @@ async function getActiveMaintenanceConfig(
   const now = Date.now();
   const cached = globalThis.__persiciMaintenanceCache;
   if (cached && now - cached.fetchedAt < PROXY_MAINT_TTL_MS) {
+    return cached.config;
+  }
+  if (cached?.failedAt && now - cached.failedAt < PROXY_MAINT_FAILURE_BACKOFF_MS) {
     return cached.config;
   }
 
@@ -71,6 +76,7 @@ async function getActiveMaintenanceConfig(
         Accept: 'application/json',
       },
       cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
     });
 
     if (res.ok) {
@@ -83,8 +89,17 @@ async function getActiveMaintenanceConfig(
         return data.config as MaintenanceConfig;
       }
     }
+    globalThis.__persiciMaintenanceCache = {
+      config: cached?.config ?? null,
+      fetchedAt: cached?.fetchedAt ?? 0,
+      failedAt: Date.now(),
+    };
   } catch {
-    // Ignore transient edge fetch errors and fall back to last cached state if available
+    globalThis.__persiciMaintenanceCache = {
+      config: cached?.config ?? null,
+      fetchedAt: cached?.fetchedAt ?? 0,
+      failedAt: Date.now(),
+    };
   }
 
   return cached?.config || null;
