@@ -40,3 +40,28 @@ test('lib/storage reduced-webp preset stays above Full HD clarity', () => {
   assert.ok(storageSrc.includes('isHighQuality ? 3840 : 2560'));
   assert.ok(storageSrc.includes('isHighQuality ? 94 : 88'));
 });
+
+test('media picker keeps attachment details inspector sticky inside scroll container', () => {
+  const mediaDir = path.join(
+    process.cwd(),
+    'app',
+    '[lang]',
+    '(dashboard)',
+    '_shared',
+    'components',
+    'media'
+  );
+  const pickerSrc = fs.readFileSync(path.join(mediaDir, 'media-picker-modal.tsx'), 'utf8');
+  const browserSrc = fs.readFileSync(path.join(mediaDir, 'media-storage-browser.tsx'), 'utf8');
+  const inspectorSrc = fs.readFileSync(path.join(mediaDir, 'media-details-inspector.tsx'), 'utf8');
+
+  assert.ok(pickerSrc.includes('flex-1 min-h-0 overflow-y-auto'));
+  assert.ok(browserSrc.includes('relative flex flex-col min-h-full'));
+  assert.ok(!browserSrc.includes('flex flex-col h-full'));
+  assert.ok(browserSrc.includes('grow min-h-[420px] items-start'));
+  assert.ok(browserSrc.includes('self-start h-fit lg:sticky'));
+  assert.ok(inspectorSrc.includes('h-fit'));
+  assert.ok(inspectorSrc.includes('bg-slate-50/70 shrink-0'));
+  assert.ok(inspectorSrc.includes('bg-slate-50 flex items-center justify-between shrink-0'));
+  assert.ok(inspectorSrc.includes('overflow-y-auto scrollbar-thin'));
+});
