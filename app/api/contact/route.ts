@@ -5,23 +5,10 @@ import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { sendContactFormNotification } from '@/lib/email';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import type { ContactFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
-
-// Simple submission rate limiter per IP: max 6 requests per 10 minutes
-const submissionIps = new Map<string, { count: number; timestamp: number }>();
-function checkSubmissionRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = submissionIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    submissionIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 6) return false;
-  record.count += 1;
-  return true;
-}
 
 function sanitizeAttribution(raw: unknown): LeadAttributionInfo | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
@@ -123,11 +110,12 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkSubmissionRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('contact-submit', ip, { limit: 6, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a few minutes before submitting again.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 
@@ -150,14 +138,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Optional server-side reCAPTCHA verification if token provided and secret configured
+    // Fail-closed server-side reCAPTCHA verification when secret is configured
     const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-    if (recaptchaSecret && body.recaptchaToken) {
-      try {
-        const verifyRes = await fetch(
-          `https://www.google.com/recaptcha/api/siteverify?secret=${recaptchaSecret}&response=${body.recaptchaToken}`,
-          { method: 'POST' }
+    if (recaptchaSecret) {
+      const recaptchaToken = (body.recaptchaToken || '').trim();
+      if (!recaptchaToken) {
+        return NextResponse.json(
+          { error: 'reCAPTCHA verification is required.' },
+          { status: 400 }
         );
+      }
+      try {
+        const verifyBody = new URLSearchParams({
+          secret: recaptchaSecret,
+          response: recaptchaToken,
+        });
+        const verifyRes = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: verifyBody.toString(),
+        });
+        if (!verifyRes.ok) {
+          return NextResponse.json(
+            { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+            { status: 503 }
+          );
+        }
         const verifyData = await verifyRes.json();
         if (!verifyData.success) {
           return NextResponse.json(
@@ -167,6 +173,10 @@ export async function POST(request: NextRequest) {
         }
       } catch (recaptchaErr) {
         console.warn('[API /api/contact] reCAPTCHA verify warning:', recaptchaErr);
+        return NextResponse.json(
+          { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+          { status: 503 }
+        );
       }
     }
 

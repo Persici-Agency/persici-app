@@ -4,6 +4,7 @@ import {
   type ClientStoryDetail,
   type ClientStoriesHubPageData,
 } from '../types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import type { Dictionary } from '@dictionaries';
 import { sectionContainer } from '@shared/constants';
 import { ClientStoriesHeroSection } from './client-stories-hero-section';
@@ -130,7 +131,7 @@ export function ClientStoriesHubView({
               {isAllSubtitleHtml ? (
                 <div
                   className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto"
-                  dangerouslySetInnerHTML={{ __html: allSubtitle }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(allSubtitle) }}
                 />
               ) : (
                 <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">

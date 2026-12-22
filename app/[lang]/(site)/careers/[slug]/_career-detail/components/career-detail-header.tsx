@@ -9,6 +9,7 @@ import {
   TbBriefcase,
   TbCalendar,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { CareerJobOpening } from '../../../_careers/data/careers.data';
@@ -107,7 +108,7 @@ export function CareerDetailHeader({ job, lang }: CareerDetailHeaderProps) {
               /<[a-z][\s\S]*>/i.test(summaryText) ? (
                 <div
                   className="font-secondary text-base sm:text-lg lg:text-xl text-foreground/75 leading-relaxed mb-8"
-                  dangerouslySetInnerHTML={{ __html: summaryText }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(summaryText) }}
                 />
               ) : (
                 <p className="font-secondary text-base sm:text-lg lg:text-xl text-foreground/75 leading-relaxed mb-8">

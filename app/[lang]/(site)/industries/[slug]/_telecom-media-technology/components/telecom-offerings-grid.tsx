@@ -5,6 +5,7 @@ import type { TelecomOfferingItem } from '../data/telecom-media-technology.data'
 import { CapabilityCard } from '@shared';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface TelecomOfferingsGridProps {
   offerings: TelecomOfferingItem[];
@@ -38,7 +39,7 @@ export function TelecomOfferingsGrid({
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

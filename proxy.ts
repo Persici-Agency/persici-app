@@ -4,6 +4,7 @@ import Negotiator from 'negotiator';
 import { match } from '@formatjs/intl-localematcher';
 import { jwtVerify, SignJWT } from 'jose';
 import type { MaintenanceConfig } from '@/lib/maintenance-types';
+import { getJwtSecret, getDashboardPasskey, constantTimeEqual } from '@/lib/security/env';
 
 const locales = ['en', 'ar'];
 const defaultLocale = 'en';
@@ -91,9 +92,10 @@ async function getActiveMaintenanceConfig(
 
 const SESSION_COOKIE_NAME = process.env.SESSION_COOKIE_NAME || 'persici_session';
 const GATE_COOKIE_NAME = process.env.GATE_COOKIE_NAME || 'persici_dashboard_gate';
-const DASHBOARD_PASSKEY = process.env.DASHBOARD_PASSKEY || 'persici2026';
-const JWT_SECRET = process.env.JWT_SECRET || 'persici_jwt_secret_super_secure_key_2026_growth_os';
-const SECRET_KEY = new TextEncoder().encode(JWT_SECRET);
+
+function getSecretKey(): Uint8Array {
+  return new TextEncoder().encode(getJwtSecret());
+}
 
 function getLocale(request: NextRequest): string {
   const negotiatorHeaders: Record<string, string> = {};
@@ -110,7 +112,7 @@ function getLocale(request: NextRequest): string {
 
 async function verifyToken(token: string) {
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
+    const { payload } = await jwtVerify(token, getSecretKey());
     return payload;
   } catch {
     return null;
@@ -122,12 +124,12 @@ async function signGateToken(): Promise<string> {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('12h')
-    .sign(SECRET_KEY);
+    .sign(getSecretKey());
 }
 
 async function verifyGateToken(token: string): Promise<boolean> {
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
+    const { payload } = await jwtVerify(token, getSecretKey());
     return payload.gate === 'granted';
   } catch {
     return false;
@@ -181,10 +183,15 @@ export async function proxy(request: NextRequest) {
       request.nextUrl.searchParams.get('passkey') ||
       request.nextUrl.searchParams.get('key')
     )?.trim();
-    const isPasskeyParamValid = Boolean(
-      passkeyParam && passkeyParam === DASHBOARD_PASSKEY.trim()
-    );
-    const effectivePasskey = passkeyParam || DASHBOARD_PASSKEY.trim();
+    let isPasskeyParamValid = false;
+    if (passkeyParam) {
+      try {
+        const expectedPasskey = getDashboardPasskey();
+        isPasskeyParamValid = await constantTimeEqual(passkeyParam, expectedPasskey);
+      } catch {
+        isPasskeyParamValid = false;
+      }
+    }
 
     const currentLocale = pathLocale || getLocale(request);
     const isProd = process.env.NODE_ENV === 'production';
@@ -202,109 +209,85 @@ export async function proxy(request: NextRequest) {
     };
 
     // =========================================================================
-    // CASE 1: Passkey provided in URL
+    // CASE 1: Valid passkey provided in URL — exchange for httpOnly gate cookie
+    // and immediately strip ?passkey= / ?key= from the browser address bar.
     // =========================================================================
     if (isPasskeyParamValid) {
       const gateToken = await signGateToken();
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.searchParams.delete('passkey');
+      targetUrl.searchParams.delete('key');
 
-      // SCENARIO 1A: User is ALREADY authenticated in this browser
       if (sessionUser) {
-        // If navigating to login page while already logged in, redirect to dashboard overview
-        if (isLoginPage) {
-          const redirectUrl = request.nextUrl.clone();
-          redirectUrl.pathname = `/${currentLocale}/dashboard`;
-          redirectUrl.searchParams.set('passkey', effectivePasskey);
-          const response = NextResponse.redirect(redirectUrl);
-          attachSessionGateCookie(response, gateToken);
-          return response;
+        targetUrl.pathname = isLoginPage
+          ? `/${currentLocale}/dashboard`
+          : `/${currentLocale}${pathWithoutLocale}`;
+      } else {
+        targetUrl.pathname = `/${currentLocale}/dashboard/login`;
+        if (!isLoginPage && pathWithoutLocale !== '/dashboard') {
+          targetUrl.searchParams.set('from', `/${currentLocale}${pathWithoutLocale}`);
         }
-
-        // If URL doesn't have locale prefix (e.g. /dashboard?passkey=...), redirect to localized path
-        if (!pathLocale) {
-          const redirectUrl = request.nextUrl.clone();
-          redirectUrl.pathname = `/${currentLocale}${pathWithoutLocale}`;
-          redirectUrl.searchParams.set('passkey', effectivePasskey);
-          const response = NextResponse.redirect(redirectUrl);
-          attachSessionGateCookie(response, gateToken);
-          return response;
-        }
-
-        // User is authenticated on localized dashboard path with passkey — grant access!
-        const response = NextResponse.next();
-        attachSessionGateCookie(response, gateToken);
-        return response;
       }
 
-      // SCENARIO 1B: User is a GUEST (not logged in yet in this browser)
-      // Redirect unauthenticated visitor to the login page, retaining the passkey
-      if (!isLoginPage) {
-        const loginUrl = request.nextUrl.clone();
-        loginUrl.pathname = `/${currentLocale}/dashboard/login`;
-        loginUrl.searchParams.set('passkey', effectivePasskey);
-        if (pathWithoutLocale !== '/dashboard') {
-          loginUrl.searchParams.set('from', `/${currentLocale}${pathWithoutLocale}`);
-        }
-        const response = NextResponse.redirect(loginUrl);
-        attachSessionGateCookie(response, gateToken);
-        return response;
-      }
-
-      // If already on /dashboard/login without locale, redirect to localized /dashboard/login
-      if (!pathLocale) {
-        const loginUrl = request.nextUrl.clone();
-        loginUrl.pathname = `/${currentLocale}/dashboard/login`;
-        loginUrl.searchParams.set('passkey', effectivePasskey);
-        const response = NextResponse.redirect(loginUrl);
-        attachSessionGateCookie(response, gateToken);
-        return response;
-      }
-
-      // Guest on localized login page with valid passkey — allow access to login form!
-      const response = NextResponse.next();
+      const response = NextResponse.redirect(targetUrl);
       attachSessionGateCookie(response, gateToken);
       return response;
     }
 
     // =========================================================================
-    // CASE 2: No valid passkey in the query parameter!
+    // CASE 2: No passkey in the query parameter
     // =========================================================================
-    // If the operator is already authenticated with a valid signed session JWT,
-    // restore/refresh the ephemeral gate cookie, allow RSC/prefetch requests, and
-    // automatically attach ?passkey= on document navigation.
     if (sessionUser) {
       const gateToken = isGateCookieValid ? null : await signGateToken();
 
       if (isLoginPage) {
         const redirectUrl = request.nextUrl.clone();
         redirectUrl.pathname = `/${currentLocale}/dashboard`;
-        redirectUrl.searchParams.set('passkey', effectivePasskey);
+        redirectUrl.searchParams.delete('passkey');
+        redirectUrl.searchParams.delete('key');
         const response = NextResponse.redirect(redirectUrl);
         if (gateToken) attachSessionGateCookie(response, gateToken);
         return response;
       }
 
-      const isRscOrPrefetch = Boolean(
-        request.headers.get('rsc') === '1' ||
-          request.headers.get('next-router-prefetch') ||
-          request.headers.get('next-router-segment-prefetch')
-      );
-      if (isRscOrPrefetch) {
-        const response = NextResponse.next();
+      if (!pathLocale) {
+        const redirectUrl = request.nextUrl.clone();
+        redirectUrl.pathname = `/${currentLocale}${pathWithoutLocale}`;
+        redirectUrl.searchParams.delete('passkey');
+        redirectUrl.searchParams.delete('key');
+        const response = NextResponse.redirect(redirectUrl);
         if (gateToken) attachSessionGateCookie(response, gateToken);
         return response;
       }
 
-      const redirectWithPasskey = request.nextUrl.clone();
-      redirectWithPasskey.pathname = pathLocale
-        ? pathname
-        : `/${currentLocale}${pathWithoutLocale}`;
-      redirectWithPasskey.searchParams.set('passkey', effectivePasskey);
-      const response = NextResponse.redirect(redirectWithPasskey);
+      const response = NextResponse.next();
       if (gateToken) attachSessionGateCookie(response, gateToken);
       return response;
     }
 
-    // External or direct visit without ?passkey=... must be completely hidden!
+    if (isGateCookieValid) {
+      if (isLoginPage) {
+        if (!pathLocale) {
+          const loginUrl = request.nextUrl.clone();
+          loginUrl.pathname = `/${currentLocale}/dashboard/login`;
+          loginUrl.searchParams.delete('passkey');
+          loginUrl.searchParams.delete('key');
+          return NextResponse.redirect(loginUrl);
+        }
+        return NextResponse.next();
+      }
+
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = `/${currentLocale}/dashboard/login`;
+      loginUrl.searchParams.delete('passkey');
+      loginUrl.searchParams.delete('key');
+      if (pathWithoutLocale !== '/dashboard') {
+        loginUrl.searchParams.set('from', `/${currentLocale}${pathWithoutLocale}`);
+      }
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // External or direct visit without valid passkey or gate cookie stays hidden.
     // Rewrite to /${currentLocale}/404 with status 404
     const notFoundUrl = request.nextUrl.clone();
     notFoundUrl.pathname = `/${currentLocale}/404`;

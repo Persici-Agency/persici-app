@@ -5,6 +5,7 @@ import { TbClock } from 'react-icons/tb';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData, CareerProcessStep } from '../data/careers.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface CareersProcessSectionProps {
   data: CareersHubData['process'];
@@ -33,7 +34,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
             {/<[a-z][\s\S]*>/i.test(data.subtitle[isAr ? 'ar' : 'en'] || '') ? (
               <div
                 className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: data.subtitle[isAr ? 'ar' : 'en'] }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.subtitle[isAr ? 'ar' : 'en']) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed">
@@ -69,7 +70,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
                     {/<[a-z][\s\S]*>/i.test(stepDesc) ? (
                       <div
                         className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: stepDesc }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(stepDesc) }}
                       />
                     ) : (
                       <p className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed">

@@ -12,6 +12,7 @@ import {
   TbSatellite,
   TbServer2,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface TelecomVerticalsSectionProps {
   verticals: TelecomVerticalItem[];
@@ -51,7 +52,7 @@ export function TelecomVerticalsSection({
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

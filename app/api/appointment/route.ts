@@ -5,22 +5,10 @@ import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { sendAppointmentNotification } from '@/lib/email';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import type { AppointmentFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
-
-const appointmentIps = new Map<string, { count: number; timestamp: number }>();
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = appointmentIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    appointmentIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 6) return false;
-  record.count += 1;
-  return true;
-}
 
 function sanitizeAttribution(raw: unknown): LeadAttributionInfo | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
@@ -128,11 +116,12 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('appointment-submit', ip, { limit: 6, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait before booking another session.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 

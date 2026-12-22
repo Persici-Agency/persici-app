@@ -6,6 +6,7 @@ import { TechInfrastructureCard } from '@shared';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { TbBrain, TbLayersLinked, TbRobot, TbRadar2 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface SupplyChainTechStackSectionProps {
   pods: TechStackPod[];
@@ -58,7 +59,7 @@ export function SupplyChainTechStackSection({
           {/<[a-z][\s\S]*>/i.test(subtitle || "") ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { SolutionsVectorDiagram } from '@/app/[lang]/(site)/solutions/_solutions/components/solutions-vector-diagram';
 import type { SolutionDiagramType } from '@shared/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface CapabilityCardProps {
   title: string;
@@ -84,7 +85,7 @@ export function CapabilityCard({
         {/<[a-z][\s\S]*>/i.test(description || '') ? (
           <div
             className="text-xs sm:text-[12px] leading-relaxed text-slate-600 mb-5 font-normal [&_p]:mb-1.5 [&_p:last-child]:mb-0"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
           />
         ) : (
           <p className="text-xs sm:text-[12px] leading-relaxed text-slate-600 mb-5 font-normal">

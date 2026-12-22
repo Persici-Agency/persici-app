@@ -16,6 +16,7 @@ import {
   TbClock,
   TbCoin,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData, CareerPerk } from '../data/careers.data';
@@ -62,7 +63,7 @@ export function CareersPerksSection({ data, lang }: CareersPerksSectionProps) {
             {/<[a-z][\s\S]*>/i.test(data.subtitle[isAr ? 'ar' : 'en'] || '') ? (
               <div
                 className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: data.subtitle[isAr ? 'ar' : 'en'] }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.subtitle[isAr ? 'ar' : 'en']) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed">
@@ -101,7 +102,7 @@ export function CareersPerksSection({ data, lang }: CareersPerksSectionProps) {
                     {/<[a-z][\s\S]*>/i.test(descText) ? (
                       <div
                         className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: descText }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(descText) }}
                       />
                     ) : (
                       <p className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed">

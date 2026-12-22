@@ -2,6 +2,7 @@ import React from 'react';
 import type { SolutionBenefitItem } from '@shared/types';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { ShapedImageContainer, FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface SolutionsBenefitsStripProps {
   title: string;
@@ -62,7 +63,7 @@ export function SolutionsBenefitsStrip({
                 {/<[a-z][\s\S]*>/i.test(itemDesc || '') ? (
                   <div
                     className="text-sm leading-relaxed text-slate-600 [&_p]:mb-2 [&_p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: itemDesc }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                   />
                 ) : (
                   <p className="text-sm leading-relaxed text-slate-600">

@@ -5,6 +5,7 @@ import { sectionContainer } from '@shared/constants';
 import { HomeButton, FadeUp } from '@shared/components';
 import { TbSparkles } from 'react-icons/tb';
 import type { ClientStoriesHubPageData } from '../types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ClientStoriesHeroSectionProps {
   lang: string;
@@ -87,7 +88,7 @@ export function ClientStoriesHeroSection({ lang, hero }: ClientStoriesHeroSectio
             {isHtmlSubtitle ? (
               <div
                 className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto"
-                dangerouslySetInnerHTML={{ __html: subtitleText }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitleText) }}
               />
             ) : (
               <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">

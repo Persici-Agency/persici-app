@@ -10,6 +10,7 @@ import {
   TbChevronUp,
   TbChevronDown,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightAiOverviewProps {
   insight: InsightDetail;
@@ -230,7 +231,7 @@ export function InsightAiOverview({ insight, lang }: InsightAiOverviewProps) {
                 {/<[a-z][\s\S]*>/i.test(summary) ? (
                   <div
                     className="text-sm sm:text-[13px] font-medium leading-relaxed text-slate-800 [&_p]:mb-2 [&_p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: summary }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(summary) }}
                   />
                 ) : (
                   <p className="text-sm sm:text-[13px] font-medium leading-relaxed text-slate-800">

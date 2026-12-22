@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
 import { parseReferenceFile } from '@/lib/ai-reference-parser';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -12,6 +13,17 @@ export async function POST(request: NextRequest) {
     const user = await getSessionUser();
     if (!user || !isRoleAllowed(user.role, ['admin', 'editor'])) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+    }
+
+    const rate = checkRateLimit('ai-parse-reference', `${user.id || user.email}:${getClientIp(request)}`, {
+      limit: 20,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'Rate limit exceeded. Please wait before parsing more files.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
     }
 
     const formData = await request.formData();

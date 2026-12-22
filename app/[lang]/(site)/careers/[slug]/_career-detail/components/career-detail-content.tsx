@@ -16,6 +16,7 @@ import {
   TbMail,
   TbBrandLinkedin,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { HomeButton } from '@shared';
 import type { CareerJobOpening, LocalizedString } from '../../../_careers/data/careers.data';
@@ -93,7 +94,7 @@ export function CareerDetailContent({ job, lang }: CareerDetailContentProps) {
                 {/<[a-z][\s\S]*>/i.test(missionText) ? (
                   <div
                     className="font-secondary text-base sm:text-lg text-foreground/80 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: missionText }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(missionText) }}
                   />
                 ) : (
                   <p className="font-secondary text-base sm:text-lg text-foreground/80 leading-relaxed">

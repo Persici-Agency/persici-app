@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { TbCircleCheck } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface IndustryCardProps {
   number: string;
@@ -63,7 +64,7 @@ export function IndustryCard({
         {/<[a-z][\s\S]*>/i.test(description || '') ? (
           <div
             className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6 [&_p]:mb-1.5 [&_p:last-child]:mb-0"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
           />
         ) : (
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">

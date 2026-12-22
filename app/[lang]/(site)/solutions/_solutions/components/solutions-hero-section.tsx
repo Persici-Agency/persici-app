@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { SolutionsPageContent } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { HomeButton } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface SolutionsHeroSectionProps {
   content?: SolutionsPageContent;
@@ -196,7 +197,7 @@ export function SolutionsHeroSection({
           {/<[a-z][\s\S]*>/i.test(heroSubtitle || '') ? (
             <div
               className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl leading-relaxed rtl:leading-relaxed text-slate-600 max-w-xl [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: heroSubtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(heroSubtitle) }}
             />
           ) : (
             <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl leading-relaxed rtl:leading-relaxed text-slate-600 max-w-xl">

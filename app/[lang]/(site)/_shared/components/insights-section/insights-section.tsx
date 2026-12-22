@@ -5,6 +5,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import { type ContentCardItem } from '@shared/components/content-card';
 import { ContentCarousel, type ContentCarouselOrderBy } from '@shared/components/content-carousel';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightsSectionProps {
   /**
@@ -197,7 +198,7 @@ export function InsightsSection({
           {typeof backgroundCode === 'string' ? (
             <div
               className="w-full h-full"
-              dangerouslySetInnerHTML={{ __html: backgroundCode }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(backgroundCode) }}
             />
           ) : (
             backgroundCode
@@ -285,7 +286,7 @@ export function InsightsSection({
               {/<[a-z][\s\S]*>/i.test(descText || '') ? (
                 <div
                   className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-sm [&_p]:mb-2 [&_p:last-child]:mb-0"
-                  dangerouslySetInnerHTML={{ __html: descText }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(descText) }}
                 />
               ) : (
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-8 max-w-sm">

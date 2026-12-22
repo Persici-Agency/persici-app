@@ -54,6 +54,10 @@ next-env.d.ts
 /database-backup/
 database-backup/
 
+# private local uploads
+/private-uploads/
+private-uploads/
+
 # AI agents & local assistant configurations
 /.agent/
 /.agents/

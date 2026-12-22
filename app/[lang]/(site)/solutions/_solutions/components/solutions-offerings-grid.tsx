@@ -7,6 +7,7 @@ import type { SolutionOfferingItem } from '@shared/types';
 import { SolutionsVectorDiagram } from './solutions-vector-diagram';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface SolutionsOfferingsGridProps {
   offerings: SolutionOfferingItem[];
@@ -35,7 +36,7 @@ export function SolutionsOfferingsGrid({
           {/<[a-z][\s\S]*>/i.test(subtitle || '') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -112,7 +113,7 @@ export function SolutionsOfferingsGrid({
                       {/<[a-z][\s\S]*>/i.test(itemDesc || '') ? (
                         <div
                           className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 [&_p]:mb-1"
-                          dangerouslySetInnerHTML={{ __html: itemDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                         />
                       ) : (
                         <p className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5">

@@ -6,6 +6,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FeaturedClientStoryCard } from '../featured-client-story-card';
 import { FadeUp } from '../fade-up';
 import { getSolutionsOverviewFeaturedClientStories } from '../../data/featured-client-stories.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export type { StoryMetricItem, FeaturedClientStoryItem };
 
@@ -399,7 +400,7 @@ export function FeaturedClientStories({
           {typeof backgroundCode === 'string' ? (
             <div
               className="w-full h-full"
-              dangerouslySetInnerHTML={{ __html: backgroundCode }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(backgroundCode) }}
             />
           ) : (
             backgroundCode
@@ -497,7 +498,7 @@ export function FeaturedClientStories({
                 {secSubtitle.includes('<') && secSubtitle.includes('>') ? (
                   <div
                     className="mt-4 text-base sm:text-lg text-slate-600"
-                    dangerouslySetInnerHTML={{ __html: secSubtitle }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(secSubtitle) }}
                   />
                 ) : (
                   <p className="mt-4 text-base sm:text-lg text-slate-600">

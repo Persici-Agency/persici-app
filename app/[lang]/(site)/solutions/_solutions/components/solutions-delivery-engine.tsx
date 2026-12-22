@@ -2,6 +2,7 @@ import React from 'react';
 import type { SolutionExecutionPillar } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { ShapedImageContainer, FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface SolutionsDeliveryEngineProps {
   badge?: string | { en: string; ar: string };
@@ -43,7 +44,7 @@ export function SolutionsDeliveryEngine({
           {/<[a-z][\s\S]*>/i.test(subtitle || '') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -99,7 +100,7 @@ export function SolutionsDeliveryEngine({
                       {/<[a-z][\s\S]*>/i.test(pillarDesc || '') ? (
                         <div
                           className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 pl-10 rtl:pl-0 rtl:pr-10 [&_p]:mb-2 [&_p:last-child]:mb-0"
-                          dangerouslySetInnerHTML={{ __html: pillarDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pillarDesc) }}
                         />
                       ) : (
                         <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 pl-10 rtl:pl-0 rtl:pr-10">

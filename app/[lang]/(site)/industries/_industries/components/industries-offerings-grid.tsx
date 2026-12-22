@@ -8,6 +8,7 @@ import { SolutionsVectorDiagram } from '@/app/[lang]/(site)/solutions/_solutions
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { TbPlayerPause, TbPlayerPlay } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface IndustriesOfferingsGridProps {
   offerings: IndustryOfferingItem[];
@@ -41,7 +42,7 @@ export function IndustriesOfferingsGrid({
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -118,7 +119,7 @@ export function IndustriesOfferingsGrid({
                       {itemDesc.includes('<') && itemDesc.includes('>') ? (
                         <div
                           className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 font-normal [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                          dangerouslySetInnerHTML={{ __html: itemDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                         />
                       ) : (
                         <p className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 font-normal">

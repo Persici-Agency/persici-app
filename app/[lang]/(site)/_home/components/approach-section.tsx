@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Dictionary } from '@dictionaries';
 import type { ApproachSectionContent, LocalizedString } from '@shared/types';
 import { sectionContainer, sectionPaddingY, HomeButton, FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 type BilingualField = string | LocalizedString | { en?: string; ar?: string };
 
@@ -124,7 +125,7 @@ export function ApproachSection({
           {typeof desc1 === 'string' && /<[a-z][\s\S]*>/i.test(desc1) ? (
             <div
               className="mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
-              dangerouslySetInnerHTML={{ __html: desc1 }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc1) }}
             />
           ) : (
             <p className="mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base">
@@ -135,7 +136,7 @@ export function ApproachSection({
             (typeof desc2 === 'string' && /<[a-z][\s\S]*>/i.test(desc2) ? (
               <div
                 className="mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: desc2 }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc2) }}
               />
             ) : (
               <p className="mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base">

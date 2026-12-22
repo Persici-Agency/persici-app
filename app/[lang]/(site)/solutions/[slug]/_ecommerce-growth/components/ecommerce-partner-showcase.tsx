@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { VideoPlayer } from '@shared/components/video-player';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface EcommercePartnerItem {
   name: string;
@@ -53,7 +54,7 @@ export function EcommercePartnerShowcase({
           {/<[a-z][\s\S]*>/i.test(description || '') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: description }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

@@ -5,6 +5,7 @@ import type { DigitalEngineeringOfferingItem } from '../data/digital-engineering
 import { CapabilityCard } from '@shared';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface DigitalEngineeringOfferingsGridProps {
   offerings: DigitalEngineeringOfferingItem[];
@@ -38,7 +39,7 @@ export function DigitalEngineeringOfferingsGrid({
           {/<[a-z][\s\S]*>/i.test(subtitle || "") ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

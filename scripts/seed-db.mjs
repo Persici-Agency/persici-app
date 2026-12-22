@@ -84,29 +84,47 @@ async function seed() {
     const usersCol = db.collection('dashboard_users');
     await usersCol.createIndex({ email: 1 }, { unique: true });
 
-    const adminEmail = 'admin@persiciagency.com';
-    const adminPasswordPlain = 'PersiciAdmin2026!';
-    const passwordHash = await bcrypt.hash(adminPasswordPlain, 12);
+    const adminEmail = (process.env.SEED_ADMIN_EMAIL || 'admin@persiciagency.com').trim().toLowerCase();
+    const adminPasswordPlain = (process.env.SEED_ADMIN_PASSWORD || '').trim();
+    const resetAdmin = process.argv.includes('--reset-admin');
+    const existingAdmin = await usersCol.findOne({ email: adminEmail });
 
-    await usersCol.updateOne(
-      { email: adminEmail },
-      {
-        $set: {
+    if (!existingAdmin || resetAdmin) {
+      if (adminPasswordPlain.length < 12) {
+        throw new Error(
+          'SEED_ADMIN_PASSWORD must be set (minimum 12 characters) to create the root admin or run with --reset-admin.'
+        );
+      }
+      const passwordHash = await bcrypt.hash(adminPasswordPlain, 12);
+
+      if (!existingAdmin) {
+        await usersCol.insertOne({
           name: 'Persici Root Administrator',
           email: adminEmail,
           role: 'admin',
           passwordHash,
           avatar: '',
           status: 'active',
-          updatedAt: new Date(),
-        },
-        $setOnInsert: {
           createdAt: new Date(),
-        },
-      },
-      { upsert: true }
-    );
-    console.log(`   ✓ Root Admin Account configured: ${adminEmail}`);
+          updatedAt: new Date(),
+        });
+        console.log(`   [OK] Root Admin Account created: ${adminEmail}`);
+      } else {
+        await usersCol.updateOne(
+          { email: adminEmail },
+          {
+            $set: {
+              passwordHash,
+              status: 'active',
+              updatedAt: new Date(),
+            },
+          }
+        );
+        console.log(`   [OK] Root Admin password rotated (--reset-admin): ${adminEmail}`);
+      }
+    } else {
+      console.log(`   [SKIP] Existing Root Admin Account preserved: ${adminEmail} (use --reset-admin to rotate password)`);
+    }
 
     // Dynamic import of master shared data, about data, contact data, client stories data, careers data, & insights data
     const sharedDataModule = await import('../app/[lang]/(site)/_shared/data.ts');

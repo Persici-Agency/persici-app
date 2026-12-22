@@ -5,6 +5,7 @@ import type { SolutionFaqItem } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { FaqItem } from '../faq-item';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface FaqSectionProps {
   faqs: SolutionFaqItem[];
@@ -52,7 +53,7 @@ export function FaqSection({
             (hasHtml(displaySubtitle) ? (
               <div
                 className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: displaySubtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(displaySubtitle) }}
               />
             ) : (
               <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
