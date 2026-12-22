@@ -51,6 +51,8 @@ next-env.d.ts
 # local database backups
 /.db_backup/
 .db_backup/
+/database-backup/
+database-backup/
 
 # AI agents & local assistant configurations
 /.agent/
@@ -78,4 +80,84 @@ next-env.d.ts
 /.clinerules
 /.mcp.json
 
-
+# BEGIN XALPHA-X AI & WORKSPACE STEALTH GITIGNORE
+# Keep ALL AI agent instructions, AI platform folders, MCP configs, code-graph caches & internal .doc/ out of Git
+/.doc/
+.doc/
+/AGENTS.md
+AGENTS.md
+AGENTS.override.md
+/CLAUDE.md
+CLAUDE.md
+CLAUDE.local.md
+/GEMINI.md
+GEMINI.md
+/CODEX.md
+CODEX.md
+/COPILOT.md
+COPILOT.md
+/.agent/
+.agent/
+/.agents/
+.agents/
+/.gemini/
+.gemini/
+/.antigravity/
+.antigravity/
+/.claude/
+.claude/
+/.codex/
+.codex/
+/.cursor/
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+/.windsurf/
+.windsurf/
+.windsurfrules
+/.codeium/
+.codeium/
+/.github/copilot-instructions.md
+/.github/instructions/
+/.github/agents/
+/.github/prompts/
+/.copilot/
+.copilot/
+/.cline/
+.cline/
+.clinerules
+/.roo/
+.roo/
+.roorules
+/.kilocode/
+.kilocode/
+/.opencode/
+.opencode/
+/.kiro/
+.kiro/
+/.trae/
+.trae/
+/.amazonq/
+.amazonq/
+/.continue/
+.continue/
+/.augment/
+.augment/
+/.junie/
+.junie/
+/.goose/
+.goose/
+.aider*
+/.ai/
+.ai/
+/.mcp.json
+.mcp.json
+/mcp.json
+/.vscode/mcp.json
+/.graphify/
+.graphify/
+/graphify-out/
+graphify-out/
+.xalpha-*-managed
+# END XALPHA-X AI & WORKSPACE STEALTH GITIGNORE
