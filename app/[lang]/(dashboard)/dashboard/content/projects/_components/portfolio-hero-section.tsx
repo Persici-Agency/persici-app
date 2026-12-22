@@ -17,6 +17,7 @@ import {
   TbGauge,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
@@ -460,6 +461,11 @@ export function PortfolioHeroSection({
                 ? 'يفضل استخدام صيغة WebP بأبعاد 1920x1080 لضمان السرعة وتفادي بطء التحميل.'
                 : 'Recommended: WebP format at 1920x1080 (q85, effort 6) for optimal Core Web Vitals.'}
             </p>
+            <ImageDisplayControls
+              slotKey={`project:${story.slug || story.id || 'draft'}:heroImage`}
+              imageUrl={story.heroImage || ''}
+              defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+            />
           </div>
         </div>
 
@@ -957,6 +963,12 @@ export function PortfolioHeroSection({
                             <TbPhoto className="w-3.5 h-3.5" />
                           </button>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`project:${story.slug || story.id || 'draft'}:heroSlider:${sIdx}`}
+                          imageUrl={img.src}
+                          compact
+                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                        />
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <div>
@@ -1129,6 +1141,12 @@ export function PortfolioHeroSection({
                   <span>{isRtl ? 'بوستر' : 'Pick Poster'}</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`project:${story.slug || story.id || 'draft'}:heroVideoPoster`}
+                imageUrl={story.heroVideoPoster || ''}
+                compact
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+              />
             </div>
           </div>
         </div>

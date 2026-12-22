@@ -12,6 +12,7 @@ export interface IndustriesHeroSectionProps {
   tag?: string | { en: string; ar: string };
   secondaryTag?: string | { en: string; ar: string };
   image?: string;
+  imageSlotKey?: string;
   ctaText?: string | { en: string; ar: string };
   ctaHref?: string;
   lang: string;
@@ -25,6 +26,7 @@ export function IndustriesHeroSection({
   tag,
   secondaryTag,
   image,
+  imageSlotKey,
   ctaText,
   ctaHref,
   lang,
@@ -86,7 +88,10 @@ export function IndustriesHeroSection({
         } w-full lg:w-[50%] xl:w-[52%] pointer-events-none overflow-hidden select-none`}
         aria-hidden="true"
       >
-        <div className="relative h-full w-full">
+        <div
+          data-image-slot={imageSlotKey || undefined}
+          className="relative h-full w-full"
+        >
           <Image
             src={heroImageSrc}
             alt={heroTitle}

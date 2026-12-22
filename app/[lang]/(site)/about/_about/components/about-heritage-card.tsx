@@ -27,7 +27,10 @@ export function AboutHeritageCard({ data, lang }: AboutHeritageCardProps) {
   return (
     <section className="relative py-20 sm:py-28 lg:py-36 overflow-hidden">
       {/* High-Impact Architectural Background matching Publicis Sapient reference */}
-      <div className="absolute inset-0 z-0">
+      <div
+        data-image-bg-slot="page:about:heritage:bg"
+        className="absolute inset-0 z-0"
+      >
         <Image
           src={bgImage}
           alt="Architectural background"
@@ -98,7 +101,10 @@ export function AboutHeritageCard({ data, lang }: AboutHeritageCardProps) {
 
               {/* Right Column: Portrait Collaboration Photography in Rounded Chassis */}
               <div className="lg:col-span-5">
-                <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-md border border-black/5 bg-slate-100">
+                <div
+                  data-image-slot="page:about:heritage:image"
+                  className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-md border border-black/5 bg-slate-100"
+                >
                   <Image
                     src={data.image}
                     alt={title}

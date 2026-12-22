@@ -51,7 +51,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
             {/* Photo 1: Large Featured Portrait (5 cols) */}
             {photos[0] && (
-              <div className="lg:col-span-5 relative min-h-[380px] sm:min-h-[480px] lg:min-h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs">
+              <div
+                data-image-slot="page:careers:culture:0"
+                className="lg:col-span-5 relative min-h-[380px] sm:min-h-[480px] lg:min-h-[580px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs"
+              >
                 <Image
                   src={photos[0].image}
                   alt={photos[0].title[isAr ? 'ar' : 'en']}
@@ -77,7 +80,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
               {/* Row 1: 2 Photos */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 flex-1">
                 {photos[1] && (
-                  <div className="relative min-h-[240px] sm:min-h-[270px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs">
+                  <div
+                    data-image-slot="page:careers:culture:1"
+                    className="relative min-h-[240px] sm:min-h-[270px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs"
+                  >
                     <Image
                       src={photos[1].image}
                       alt={photos[1].title[isAr ? 'ar' : 'en']}
@@ -99,7 +105,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
                 )}
 
                 {photos[2] && (
-                  <div className="relative min-h-[240px] sm:min-h-[270px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs">
+                  <div
+                    data-image-slot="page:careers:culture:2"
+                    className="relative min-h-[240px] sm:min-h-[270px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs"
+                  >
                     <Image
                       src={photos[2].image}
                       alt={photos[2].title[isAr ? 'ar' : 'en']}
@@ -123,7 +132,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
 
               {/* Row 2: Wide Panoramic Photo */}
               {photos[3] && (
-                <div className="relative min-h-[240px] sm:min-h-[280px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs">
+                <div
+                  data-image-slot="page:careers:culture:3"
+                  className="relative min-h-[240px] sm:min-h-[280px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 border border-black/8 group shadow-xs"
+                >
                   <Image
                     src={photos[3].image}
                     alt={photos[3].title[isAr ? 'ar' : 'en']}

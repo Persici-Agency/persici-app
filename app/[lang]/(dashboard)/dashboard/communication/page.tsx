@@ -40,6 +40,7 @@ import {
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import {
   DEFAULT_COMMUNICATION_CONFIG,
   inferSocialIconKey,
@@ -1261,7 +1262,8 @@ export default function CommunicationSocialPage() {
                     </div>
 
                     {/* Office Photo + R2 Picker */}
-                    <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                       {office.image ? (
                         <Image
                           src={office.image}
@@ -1298,6 +1300,12 @@ export default function CommunicationSocialPage() {
                         <TbPhoto className="w-4 h-4" />
                         <span>{isRtl ? 'اختر من مكتبة R2' : 'Browse R2 Media'}</span>
                       </button>
+                    </div>
+                    <ImageDisplayControls
+                      slotKey={`communication:office:${idx}`}
+                      imageUrl={office.image}
+                      defaults={{ width: '100%', height: '224px', fit: 'cover', position: 'center' }}
+                    />
                     </div>
                   </div>
                 )}

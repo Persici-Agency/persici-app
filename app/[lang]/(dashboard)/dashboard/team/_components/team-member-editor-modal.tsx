@@ -22,6 +22,7 @@ import {
   TbLayoutList,
 } from 'react-icons/tb';
 import { MediaPickerModal } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import type { AiEffectLevel, AiProviderId } from '@/lib/ai-types';
 import {
@@ -753,6 +754,11 @@ export function TeamMemberEditorModal({
                     </div>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`team:${form.id || 'draft'}:avatar`}
+                  imageUrl={form.avatar}
+                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top' }}
+                />
 
                 {/* Quality Toggle for Avatar */}
                 <div className="flex items-center justify-between gap-2 text-[10px]">

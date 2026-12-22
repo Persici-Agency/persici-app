@@ -32,6 +32,8 @@ import {
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor, MediaPickerModal } from '@dashboard-shared/components';
+import { ImagePreviewThumb } from '@dashboard-shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import type {
   InsightDetail,
   InsightSection,
@@ -1375,7 +1377,8 @@ export default function InsightsManagerPage() {
                     <label className="block text-xs font-bold text-slate-700 uppercase">
                       Cover Image (Shown on Insights Hub Cards)
                     </label>
-                    <div className="flex flex-col sm:flex-row gap-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                      <ImagePreviewThumb src={editingInsight.coverImage || ''} size="md" />
                       <input
                         type="text"
                         value={editingInsight.coverImage || ''}
@@ -1399,6 +1402,11 @@ export default function InsightsManagerPage() {
                         <span>Select R2 Image</span>
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`insight:${editingInsight.slug || editingInsight.id || 'draft'}:coverImage`}
+                      imageUrl={editingInsight.coverImage || ''}
+                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center' }}
+                    />
                   </div>
                 </div>
               )}
@@ -1498,7 +1506,8 @@ export default function InsightsManagerPage() {
                       <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                         Author Avatar Image URL
                       </label>
-                      <div className="flex flex-col sm:flex-row gap-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <ImagePreviewThumb src={editingInsight.author?.avatar || ''} size="sm" />
                         <input
                           type="text"
                           value={editingInsight.author?.avatar || ''}
@@ -1537,6 +1546,11 @@ export default function InsightsManagerPage() {
                           <span>Select Avatar</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`insight:${editingInsight.slug || editingInsight.id || 'draft'}:authorAvatar`}
+                        imageUrl={editingInsight.author?.avatar || ''}
+                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
 
