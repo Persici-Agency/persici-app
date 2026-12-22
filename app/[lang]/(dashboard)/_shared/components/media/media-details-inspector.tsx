@@ -41,6 +41,7 @@ export interface MediaDetailsInspectorProps {
   onOpenMoveCopy?: (item: MediaItem, actionMode: 'move' | 'copy') => void;
   onOpenCreateFolder?: (parentFolder?: string) => void;
   isRtl?: boolean;
+  lang?: string;
   mode?: 'standalone' | 'picker';
 }
 
@@ -55,8 +56,10 @@ export function MediaDetailsInspector({
   onOpenMoveCopy,
   onOpenCreateFolder,
   isRtl = false,
+  lang,
   mode = 'standalone',
 }: MediaDetailsInspectorProps) {
+  const resolvedLang = lang || (isRtl ? 'ar' : 'en');
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const activeFolders = folders && folders.length > 0 ? folders : DEFAULT_FOLDERS;
@@ -78,9 +81,22 @@ export function MediaDetailsInspector({
     item?.folder || (item?.key.includes('/') ? item.key.substring(0, item.key.lastIndexOf('/')) : '')
   );
 
-  // Linked Website Usages
-  const [usageSummary, setUsageSummary] = useState<MediaUrlUsageSummary | null>(null);
-  const [loadingUsages, setLoadingUsages] = useState<boolean>(Boolean(item?.url));
+  // Linked Website Usages (instant preloaded state from batch listing + live refresh)
+  const [usageSummary, setUsageSummary] = useState<MediaUrlUsageSummary | null>(() => {
+    if (!item || !Array.isArray(item.usages)) return null;
+    const total =
+      typeof item.usageCount === 'number'
+        ? item.usageCount
+        : item.usages.reduce((acc, u) => acc + (u.occurrences || 0), 0);
+    return {
+      url: item.url,
+      totalUsages: total,
+      usages: item.usages,
+    };
+  });
+  const [loadingUsages, setLoadingUsages] = useState<boolean>(
+    Boolean(item?.url) && !Array.isArray(item?.usages)
+  );
   const [showAllUsages, setShowAllUsages] = useState(false);
 
   // Status flags
@@ -402,26 +418,26 @@ export function MediaDetailsInspector({
         )}
 
         {/* Linked Website Usages Card */}
-        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
+        <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
               <TbLink className="w-3.5 h-3.5 text-persici-crimson" />
-              <span>{isRtl ? 'روابط الملف في الموقع' : 'Website Link Usages'}</span>
+              <span>{isRtl ? 'أماكن استخدام الملف في الموقع' : 'Where Used on Site'}</span>
             </span>
             {loadingUsages ? (
               <span className="text-[10px] text-slate-400">{isRtl ? 'فحص...' : 'Scanning...'}</span>
             ) : usageSummary ? (
               <span
-                className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                className={
                   usageSummary.totalUsages > 0
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-slate-200 text-slate-600'
-                }`}
+                    ? UI_TOKENS.mediaPillUsed
+                    : UI_TOKENS.mediaPillUnused
+                }
               >
                 {usageSummary.totalUsages > 0
                   ? isRtl
-                    ? `${usageSummary.totalUsages} ارتباط (${usageSummary.usages.length} مستند)`
-                    : `${usageSummary.totalUsages} ref${usageSummary.totalUsages > 1 ? 's' : ''} (${usageSummary.usages.length} doc${usageSummary.usages.length > 1 ? 's' : ''})`
+                    ? `${usageSummary.totalUsages} استخدام (${usageSummary.usages.length} عنصر)`
+                    : `${usageSummary.totalUsages} ref${usageSummary.totalUsages > 1 ? 's' : ''} (${usageSummary.usages.length} item${usageSummary.usages.length > 1 ? 's' : ''})`
                   : isRtl
                   ? 'غير مستخدم حالياً'
                   : 'Unused on site'}
@@ -429,22 +445,67 @@ export function MediaDetailsInspector({
             ) : null}
           </div>
 
+          {!loadingUsages && usageSummary && usageSummary.usages.length === 0 && (
+            <p className="text-[11px] text-slate-500 bg-white px-2.5 py-2 rounded-xl border border-dashed border-slate-200 leading-relaxed">
+              {isRtl
+                ? 'هذا الملف غير مرتبط بأي صفحة أو عنصر حالياً، ويمكن حذفه بأمان أو استخدامه في محتوى جديد.'
+                : 'Not linked to any page or record right now. Safe to remove or reuse.'}
+            </p>
+          )}
+
           {usageSummary && usageSummary.usages.length > 0 && (
-            <div className="space-y-1">
-              {(showAllUsages ? usageSummary.usages : usageSummary.usages.slice(0, 3)).map((u, idx) => (
+            <div className="space-y-1.5">
+              {(showAllUsages ? usageSummary.usages : usageSummary.usages.slice(0, 4)).map((u, idx) => (
                 <div
                   key={`${u.collection}-${u.documentId}-${idx}`}
-                  className="flex items-center justify-between text-[10px] bg-white px-2.5 py-1 rounded-lg border border-slate-200/70"
+                  className="bg-white px-2.5 py-2 rounded-xl border border-slate-200/80 space-y-1.5"
                 >
-                  <span className="truncate font-medium text-slate-700" title={u.label}>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-bold shrink-0">
+                        {isRtl
+                          ? u.collectionLabelAr || u.collection
+                          : u.collectionLabelEn || u.collection}
+                      </span>
+                      {u.occurrences > 1 && (
+                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
+                          &times;{u.occurrences}
+                        </span>
+                      )}
+                    </div>
+                    {u.editHref && (
+                      <a
+                        href={`/${resolvedLang}${u.editHref}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[10px] font-semibold text-persici-crimson hover:underline shrink-0"
+                        title={isRtl ? 'فتح صفحة التعديل' : 'Open editor'}
+                      >
+                        <span>{isRtl ? 'فتح' : 'Open'}</span>
+                        <TbExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+
+                  <p className="text-[11px] font-semibold text-slate-800 truncate" title={u.label}>
                     {u.label}
-                  </span>
-                  <span className="text-slate-400 font-mono shrink-0 ms-2">
-                    {u.collection}
-                  </span>
+                  </p>
+
+                  {Array.isArray(u.fieldPaths) && u.fieldPaths.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {u.fieldPaths.map((fp) => (
+                        <span
+                          key={fp}
+                          className="text-[9px] font-medium px-1.5 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200/70"
+                        >
+                          {fp}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
-              {usageSummary.usages.length > 3 && (
+              {usageSummary.usages.length > 4 && (
                 <button
                   type="button"
                   onClick={() => setShowAllUsages((v) => !v)}
@@ -456,7 +517,7 @@ export function MediaDetailsInspector({
                       : 'Show less'
                     : isRtl
                     ? `عرض الكل (${usageSummary.usages.length})`
-                    : `View all ${usageSummary.usages.length} linked documents`}
+                    : `View all ${usageSummary.usages.length} linked locations`}
                 </button>
               )}
               <p className="text-[10px] text-slate-400 leading-relaxed pt-0.5">

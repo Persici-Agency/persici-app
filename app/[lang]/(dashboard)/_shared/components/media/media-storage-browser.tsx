@@ -35,12 +35,23 @@ import {
   TbSparkles,
   TbHome,
   TbTrash,
+  TbLink,
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import {
+  DEFAULT_MEDIA_PREFERENCES,
+  sanitizeMediaPreferences,
+} from '@/lib/validation/media-preferences';
 import {
   MediaItem,
   FolderOption,
   SortOption,
+  UsageFilterOption,
+  MediaPageSize,
+  MediaGridCols,
+  MediaViewMode,
+  MediaPaginationMode,
+  MediaBrowserPreferences,
   DEFAULT_FOLDERS,
   TYPE_FILTERS,
   MediaStorageBrowserProps,
@@ -51,6 +62,9 @@ import {
   formatFolderDisplayPath,
   type ImageUploadQualityMode,
 } from './types';
+
+const MEDIA_PREFS_SESSION_KEY = 'persici_media_prefs_session_v1';
+const MEDIA_PREFS_LOCAL_PREFIX = 'persici_media_prefs_v1:';
 import { MediaDetailsInspector } from './media-details-inspector';
 import { MediaPreviewModal } from './media-preview-modal';
 import { CreateFolderModal } from './create-folder-modal';
@@ -94,9 +108,159 @@ export function MediaStorageBrowser({
   }
 
   const [search, setSearch] = useState('');
-  const [sort, setSort] = useState<SortOption>('newest');
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [gridCols, setGridCols] = useState<number>(mode === 'picker' ? 4 : 4);
+  const [sort, setSort] = useState<SortOption>(DEFAULT_MEDIA_PREFERENCES.sort);
+  const [viewMode, setViewMode] = useState<MediaViewMode>(DEFAULT_MEDIA_PREFERENCES.viewMode);
+  const [gridCols, setGridCols] = useState<MediaGridCols>(DEFAULT_MEDIA_PREFERENCES.gridCols);
+  const [usageFilter, setUsageFilter] = useState<UsageFilterOption>(
+    DEFAULT_MEDIA_PREFERENCES.usageFilter
+  );
+  const [pageSize, setPageSize] = useState<MediaPageSize>(DEFAULT_MEDIA_PREFERENCES.pageSize);
+  const [paginationMode, setPaginationMode] = useState<MediaPaginationMode>(
+    DEFAULT_MEDIA_PREFERENCES.paginationMode
+  );
+
+  // Per-account persisted media browser preferences refs
+  const prefsUserIdRef = useRef<string | null>(null);
+  const latestPrefsRef = useRef<MediaBrowserPreferences>({ ...DEFAULT_MEDIA_PREFERENCES });
+  const pendingPrefsPatchRef = useRef<Partial<MediaBrowserPreferences> | null>(null);
+  const savePrefsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const writeClientPrefsCache = useCallback(
+    (prefs: MediaBrowserPreferences, userId?: string | null) => {
+      if (typeof window === 'undefined') return;
+      try {
+        const resolvedId = userId ?? prefsUserIdRef.current;
+        if (resolvedId) {
+          window.sessionStorage.setItem(
+            MEDIA_PREFS_SESSION_KEY,
+            JSON.stringify({ userId: resolvedId, preferences: prefs })
+          );
+          window.localStorage.setItem(
+            `${MEDIA_PREFS_LOCAL_PREFIX}${resolvedId}`,
+            JSON.stringify(prefs)
+          );
+        }
+      } catch {
+        // Storage quota / privacy mode fallback is non-fatal
+      }
+    },
+    []
+  );
+
+  const flushPendingPreferences = useCallback(() => {
+    if (savePrefsTimerRef.current) {
+      clearTimeout(savePrefsTimerRef.current);
+      savePrefsTimerRef.current = null;
+    }
+    const patch = pendingPrefsPatchRef.current;
+    if (!patch || Object.keys(patch).length === 0) return;
+    pendingPrefsPatchRef.current = null;
+
+    void fetch('/api/media/preferences', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+      keepalive: true,
+    })
+      .then(async (res) => {
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data?.success && data.preferences) {
+          const normalized = sanitizeMediaPreferences(data.preferences);
+          latestPrefsRef.current = normalized;
+          if (data.userId) prefsUserIdRef.current = String(data.userId);
+          writeClientPrefsCache(normalized, data.userId ? String(data.userId) : undefined);
+        }
+      })
+      .catch(() => {
+        // Non-blocking background preference sync
+      });
+  }, [writeClientPrefsCache]);
+
+  const applyPreferences = useCallback((prefs: MediaBrowserPreferences) => {
+    latestPrefsRef.current = prefs;
+    setViewMode(prefs.viewMode);
+    setGridCols(prefs.gridCols);
+    setPageSize(prefs.pageSize);
+    setPaginationMode(prefs.paginationMode);
+    setSort(prefs.sort);
+    setIncludeSubfolders(prefs.includeSubfolders);
+    setUsageFilter(prefs.usageFilter);
+  }, []);
+
+  const persistPreferencesPatch = useCallback(
+    (patch: Partial<MediaBrowserPreferences>) => {
+      const next = sanitizeMediaPreferences({
+        ...latestPrefsRef.current,
+        ...patch,
+      });
+      latestPrefsRef.current = next;
+      writeClientPrefsCache(next);
+
+      pendingPrefsPatchRef.current = {
+        ...(pendingPrefsPatchRef.current || {}),
+        ...patch,
+      };
+      if (savePrefsTimerRef.current) {
+        clearTimeout(savePrefsTimerRef.current);
+      }
+      savePrefsTimerRef.current = setTimeout(() => {
+        flushPendingPreferences();
+      }, 250);
+    },
+    [flushPendingPreferences, writeClientPrefsCache]
+  );
+
+  // Hydrate account preferences from session cache asynchronously, then verify from MongoDB
+  useEffect(() => {
+    let ignore = false;
+
+    const loadAccountPreferences = async () => {
+      try {
+        const cachedRaw = window.sessionStorage.getItem(MEDIA_PREFS_SESSION_KEY);
+        if (cachedRaw) {
+          const parsed = JSON.parse(cachedRaw) as {
+            userId?: string;
+            preferences?: unknown;
+          };
+          if (parsed?.preferences && !ignore && !pendingPrefsPatchRef.current) {
+            const hydrated = sanitizeMediaPreferences(parsed.preferences);
+            if (parsed.userId) prefsUserIdRef.current = String(parsed.userId);
+            queueMicrotask(() => {
+              if (!ignore && !pendingPrefsPatchRef.current) {
+                applyPreferences(hydrated);
+              }
+            });
+          }
+        }
+      } catch {
+        // Ignore malformed cache
+      }
+
+      try {
+        const res = await fetch('/api/media/preferences', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (ignore || !data?.success) return;
+        const userId = data.userId ? String(data.userId) : null;
+        if (userId) prefsUserIdRef.current = userId;
+        // Skip overwriting if the user already changed a preference while loading
+        if (!pendingPrefsPatchRef.current) {
+          const normalized = sanitizeMediaPreferences(data.preferences);
+          applyPreferences(normalized);
+          writeClientPrefsCache(normalized, userId);
+        }
+      } catch {
+        // Non-blocking account preference fetch
+      }
+    };
+
+    void loadAccountPreferences();
+    return () => {
+      ignore = true;
+      flushPendingPreferences();
+    };
+  }, [applyPreferences, flushPendingPreferences, writeClientPrefsCache]);
 
   // Selection, Bulk Multi-Select, Modals & Inspector
   const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
@@ -469,8 +633,8 @@ export function MediaStorageBrowser({
     }
   };
 
-  // Filtered Items (client-side instant search)
-  const filteredItems = useMemo(() => {
+  // Filtered Items (client-side instant search + usage filter)
+  const searchFilteredItems = useMemo(() => {
     if (!search.trim()) return items;
     const lower = search.toLowerCase();
     return items.filter(
@@ -483,14 +647,35 @@ export function MediaStorageBrowser({
     );
   }, [items, search]);
 
+  const usageCounts = useMemo(() => {
+    let used = 0;
+    let unused = 0;
+    for (const i of searchFilteredItems) {
+      if ((i.usageCount ?? 0) > 0) {
+        used += 1;
+      } else {
+        unused += 1;
+      }
+    }
+    return { all: searchFilteredItems.length, used, unused };
+  }, [searchFilteredItems]);
+
+  const filteredItems = useMemo(() => {
+    if (usageFilter === 'used') {
+      return searchFilteredItems.filter((i) => (i.usageCount ?? 0) > 0);
+    }
+    if (usageFilter === 'unused') {
+      return searchFilteredItems.filter((i) => (i.usageCount ?? 0) === 0);
+    }
+    return searchFilteredItems;
+  }, [searchFilteredItems, usageFilter]);
+
   // Pagination State
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(24);
-  const [paginationMode, setPaginationMode] = useState<'paged' | 'infinite'>('paged');
 
   // Reset to page 1 & clear multi-select during render whenever filters change (preserve cross-folder selection in multiple picker mode)
   const [prevFilterKey, setPrevFilterKey] = useState<string>('');
-  const currentFilterKey = `${search}|${activeFolder}|${includeSubfolders}|${activeType}|${sort}`;
+  const currentFilterKey = `${search}|${activeFolder}|${includeSubfolders}|${activeType}|${sort}|${usageFilter}`;
   if (prevFilterKey !== currentFilterKey) {
     setPrevFilterKey(currentFilterKey);
     setCurrentPage(1);
@@ -1121,12 +1306,57 @@ export function MediaStorageBrowser({
               </button>
             )}
 
+            {/* Usage Filter Pills */}
+            <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg shrink-0">
+              {(
+                [
+                  { id: 'all', en: 'All', ar: 'الكل', count: usageCounts.all },
+                  { id: 'used', en: 'Used', ar: 'مستخدم', count: usageCounts.used },
+                  { id: 'unused', en: 'Unused', ar: 'غير مستخدم', count: usageCounts.unused },
+                ] as const
+              ).map((uf) => {
+                const isActive = usageFilter === uf.id;
+                return (
+                  <button
+                    key={uf.id}
+                    type="button"
+                    onClick={() => {
+                      setUsageFilter(uf.id);
+                      persistPreferencesPatch({ usageFilter: uf.id });
+                    }}
+                    className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      isActive
+                        ? uf.id === 'used'
+                          ? 'bg-emerald-600 text-white shadow-xs'
+                          : uf.id === 'unused'
+                          ? 'bg-slate-800 text-white shadow-xs'
+                          : 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{isRtl ? uf.ar : uf.en}</span>
+                    <span
+                      className={`text-[10px] px-1 rounded-full ${
+                        isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 text-slate-500'
+                      }`}
+                    >
+                      {uf.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
             {/* Sort Selector */}
             <div className="flex items-center gap-1">
               <TbSortAscending className="w-4 h-4 text-slate-400" />
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value as SortOption)}
+                onChange={(e) => {
+                  const nextSort = e.target.value as SortOption;
+                  setSort(nextSort);
+                  persistPreferencesPatch({ sort: nextSort });
+                }}
                 className="px-2 py-1 bg-slate-100 border-0 rounded-lg text-xs font-medium text-slate-700 focus:outline-none"
               >
                 <option value="newest">{isRtl ? 'الأحدث أولاً' : 'Newest'}</option>
@@ -1141,11 +1371,14 @@ export function MediaStorageBrowser({
             {/* Grid Density Selector (when in grid mode) */}
             {viewMode === 'grid' && (
               <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg">
-                {[2, 3, 4, 5, 6].map((cols) => (
+                {([2, 3, 4, 5, 6] as const).map((cols) => (
                   <button
                     key={cols}
                     type="button"
-                    onClick={() => setGridCols(cols)}
+                    onClick={() => {
+                      setGridCols(cols);
+                      persistPreferencesPatch({ gridCols: cols });
+                    }}
                     className={`w-6 h-6 flex items-center justify-center text-[11px] font-bold rounded transition-colors ${
                       gridCols === cols
                         ? 'bg-white text-slate-900 shadow-xs'
@@ -1163,7 +1396,10 @@ export function MediaStorageBrowser({
             <div className="flex items-center gap-0.5 bg-slate-100 p-0.5 rounded-lg">
               <button
                 type="button"
-                onClick={() => setViewMode('grid')}
+                onClick={() => {
+                  setViewMode('grid');
+                  persistPreferencesPatch({ viewMode: 'grid' });
+                }}
                 className={`p-1.5 rounded transition-colors ${
                   viewMode === 'grid'
                     ? 'bg-white text-slate-900 shadow-xs'
@@ -1175,7 +1411,10 @@ export function MediaStorageBrowser({
               </button>
               <button
                 type="button"
-                onClick={() => setViewMode('list')}
+                onClick={() => {
+                  setViewMode('list');
+                  persistPreferencesPatch({ viewMode: 'list' });
+                }}
                 className={`p-1.5 rounded transition-colors ${
                   viewMode === 'list'
                     ? 'bg-white text-slate-900 shadow-xs'
@@ -1229,7 +1468,13 @@ export function MediaStorageBrowser({
                 {hasChildSubfoldersOfActive && (
                   <button
                     type="button"
-                    onClick={() => setIncludeSubfolders((prev) => !prev)}
+                    onClick={() => {
+                      setIncludeSubfolders((prev) => {
+                        const next = !prev;
+                        persistPreferencesPatch({ includeSubfolders: next });
+                        return next;
+                      });
+                    }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
                       includeSubfolders
                         ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
@@ -1464,6 +1709,37 @@ export function MediaStorageBrowser({
                             {item.format || item.mediaType}
                           </span>
 
+                          {/* Usage Status Badge (Bottom Corner) */}
+                          {typeof item.usageCount === 'number' && (
+                            <span
+                              className={`absolute bottom-2 start-2 z-10 ${
+                                item.usageCount > 0
+                                  ? UI_TOKENS.mediaBadgeUsed
+                                  : UI_TOKENS.mediaBadgeUnused
+                              }`}
+                              title={
+                                item.usageCount > 0
+                                  ? isRtl
+                                    ? `مستخدم في ${item.usageCount} موضع`
+                                    : `Used in ${item.usageCount} reference(s)`
+                                  : isRtl
+                                  ? 'غير مستخدم في الموقع'
+                                  : 'Unused on site'
+                              }
+                            >
+                              {item.usageCount > 0 ? (
+                                <>
+                                  <TbLink className="w-3 h-3 shrink-0" />
+                                  <span>
+                                    {isRtl ? `مستخدم (${item.usageCount})` : `Used (${item.usageCount})`}
+                                  </span>
+                                </>
+                              ) : (
+                                <span>{isRtl ? 'غير مستخدم' : 'Unused'}</span>
+                              )}
+                            </span>
+                          )}
+
                           {/* Hover Action Overlay */}
                           <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 backdrop-blur-2xs z-20 px-2">
                             <button
@@ -1602,6 +1878,7 @@ export function MediaStorageBrowser({
                           <th scope="col" className="px-4 py-3.5 text-start w-20 whitespace-nowrap">{isRtl ? 'المعاينة' : 'Preview'}</th>
                           <th scope="col" className="px-4 py-3.5 text-start min-w-[240px]">{isRtl ? 'اسم الملف والمفتاح' : 'File Name & Key'}</th>
                           <th scope="col" className="px-4 py-3.5 text-start w-28 whitespace-nowrap">{isRtl ? 'النوع' : 'Type'}</th>
+                          <th scope="col" className="px-4 py-3.5 text-start w-28 whitespace-nowrap">{isRtl ? 'الاستخدام' : 'Usage'}</th>
                           <th scope="col" className="px-4 py-3.5 text-start w-24 whitespace-nowrap">{isRtl ? 'الحجم' : 'Size'}</th>
                           <th scope="col" className="px-5 py-3.5 text-end w-44 whitespace-nowrap">{isRtl ? 'الإجراءات' : 'Actions'}</th>
                         </tr>
@@ -1657,6 +1934,26 @@ export function MediaStorageBrowser({
                                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-700">
                                   {item.format || item.mediaType}
                                 </span>
+                              </td>
+                              <td className="px-4 py-3 w-28 whitespace-nowrap">
+                                {typeof item.usageCount === 'number' ? (
+                                  item.usageCount > 0 ? (
+                                    <span className={UI_TOKENS.mediaPillUsed}>
+                                      <TbLink className="w-3 h-3 shrink-0" />
+                                      <span>
+                                        {isRtl
+                                          ? `مستخدم (${item.usageCount})`
+                                          : `Used (${item.usageCount})`}
+                                      </span>
+                                    </span>
+                                  ) : (
+                                    <span className={UI_TOKENS.mediaPillUnused}>
+                                      {isRtl ? 'غير مستخدم' : 'Unused'}
+                                    </span>
+                                  )
+                                ) : (
+                                  <span className="text-[10px] text-slate-400">&mdash;</span>
+                                )}
                               </td>
                               <td className="px-4 py-3 w-24 whitespace-nowrap font-medium text-slate-700">
                                 {formatFileSize(item.size)}
@@ -1853,13 +2150,14 @@ export function MediaStorageBrowser({
                   {paginationMode === 'paged' && (
                     <div className="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-[11px] font-semibold text-slate-600">
                       <span className="px-1.5 text-slate-400">{isRtl ? 'لكل صفحة:' : 'Per page:'}</span>
-                      {[12, 24, 48, 96].map((size) => (
+                      {([12, 24, 48, 96] as const).map((size) => (
                         <button
                           key={size}
                           type="button"
                           onClick={() => {
                             setPageSize(size);
                             setCurrentPage(1);
+                            persistPreferencesPatch({ pageSize: size });
                           }}
                           className={`px-2 py-1 rounded transition-colors ${
                             pageSize === size
@@ -1877,7 +2175,11 @@ export function MediaStorageBrowser({
                   <button
                     type="button"
                     onClick={() => {
-                      setPaginationMode((m) => (m === 'paged' ? 'infinite' : 'paged'));
+                      setPaginationMode((m) => {
+                        const next = m === 'paged' ? 'infinite' : 'paged';
+                        persistPreferencesPatch({ paginationMode: next });
+                        return next;
+                      });
                       setCurrentPage(1);
                     }}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-semibold transition-all ${
@@ -1920,6 +2222,7 @@ export function MediaStorageBrowser({
               onSelect={onSelect}
               mode={mode}
               isRtl={isRtl}
+              lang={lang}
               onOpenPreview={(i) => setPreviewItem(i)}
               onOpenMoveCopy={(i, actionMode) =>
                 setMoveCopyModalState({ items: [i], mode: actionMode })

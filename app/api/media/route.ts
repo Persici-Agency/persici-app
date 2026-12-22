@@ -19,6 +19,7 @@ import { isRoleAllowed } from '@/lib/auth/rbac';
 import {
   syncMediaUrlAcrossDatabase,
   findMediaUrlUsages,
+  computeBatchMediaUsages,
 } from '@/lib/media-url-sync';
 import { buildMergedFoldersList } from '@/lib/media-folders';
 import {
@@ -62,8 +63,7 @@ export async function GET(request: NextRequest) {
 
     // Usage check inspection branch
     if (usagesFor) {
-      const user = await getSessionUser();
-      if (!user || !isRoleAllowed(user.role, ['admin', 'editor', 'author', 'hr'])) {
+      if (!isRoleAllowed(authUser.role, ['admin', 'editor', 'author', 'media buying', 'hr'])) {
         return NextResponse.json(
           { error: 'Unauthorized to inspect asset usages.' },
           { status: 403 }
@@ -79,6 +79,7 @@ export async function GET(request: NextRequest) {
     const folder = normalizeFolderPath(searchParams.get('folder') || '');
     const includeSubfolders = searchParams.get('includeSubfolders') === 'true';
     const typeFilter = (searchParams.get('type') || 'all').toLowerCase();
+    const usageFilter = (searchParams.get('usage') || 'all').toLowerCase();
     const sort = searchParams.get('sort') || 'newest';
     const search = (searchParams.get('search') || '').toLowerCase().trim();
     const limit = Math.min(parseInt(searchParams.get('limit') || '500', 10), 1000);
@@ -210,6 +211,28 @@ export async function GET(request: NextRequest) {
 
     if (items.length > limit) {
       items = items.slice(0, limit);
+    }
+
+    // Compute batch website usage counts & exact field locations in a single pass
+    try {
+      const usageMap = await computeBatchMediaUsages(items.map((item) => item.url));
+      items = items.map((item) => {
+        const cleanUrl = item.url.trim();
+        const summary = usageMap.get(cleanUrl);
+        return {
+          ...item,
+          usageCount: summary?.totalUsages ?? 0,
+          usages: summary?.usages ?? [],
+        };
+      });
+    } catch (usageErr) {
+      console.warn('[API /api/media GET] Batch usage scan warning:', usageErr);
+    }
+
+    if (usageFilter === 'used') {
+      items = items.filter((item) => (item.usageCount ?? 0) > 0);
+    } else if (usageFilter === 'unused') {
+      items = items.filter((item) => (item.usageCount ?? 0) === 0);
     }
 
     return NextResponse.json({

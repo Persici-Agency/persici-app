@@ -1,28 +1,17 @@
 import 'server-only';
 import { revalidatePath } from 'next/cache';
 import { COLLECTIONS, getDb } from '@/lib/mongodb';
+import {
+  CONTENT_USAGE_COLLECTIONS,
+  scanDocumentsForMediaUsages,
+  type MediaThumbnailRecord,
+} from '@/lib/media/usage-helpers';
 import type {
   MediaUrlSyncReport,
-  MediaUrlUsageItem,
   MediaUrlUsageSummary,
 } from '@/app/[lang]/(dashboard)/_shared/components/media/types';
 
-const CONTENT_COLLECTIONS: string[] = [
-  COLLECTIONS.PAGES,
-  COLLECTIONS.PROJECTS,
-  COLLECTIONS.TEAM_MEMBERS,
-  COLLECTIONS.INSIGHTS,
-  COLLECTIONS.REVIEWS,
-  COLLECTIONS.TESTIMONIALS,
-  COLLECTIONS.CLIENT_LOGOS,
-  COLLECTIONS.SERVICES,
-  COLLECTIONS.SOLUTIONS,
-  COLLECTIONS.INDUSTRIES,
-  COLLECTIONS.CAREERS,
-  COLLECTIONS.USERS,
-  COLLECTIONS.NAVIGATION,
-  COLLECTIONS.SETTINGS,
-];
+const CONTENT_COLLECTIONS: readonly string[] = CONTENT_USAGE_COLLECTIONS;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -90,71 +79,6 @@ export function replaceUrlInValue(
   }
 
   return { nextValue: value, count: 0 };
-}
-
-function countOccurrencesInValue(value: unknown, targetUrl: string): number {
-  if (!targetUrl) return 0;
-
-  if (typeof value === 'string') {
-    if (!value.includes(targetUrl)) return 0;
-    return value.split(targetUrl).length - 1;
-  }
-
-  if (Array.isArray(value)) {
-    let count = 0;
-    for (const item of value) {
-      count += countOccurrencesInValue(item, targetUrl);
-    }
-    return count;
-  }
-
-  if (isPlainObject(value)) {
-    let count = 0;
-    for (const [k, v] of Object.entries(value)) {
-      if (k === '_id') continue;
-      count += countOccurrencesInValue(v, targetUrl);
-    }
-    return count;
-  }
-
-  return 0;
-}
-
-function extractDocumentLabel(doc: Record<string, unknown>, collectionName: string): string {
-  const tryLocalized = (field: unknown): string => {
-    if (typeof field === 'string' && field.trim()) return field.trim();
-    if (isPlainObject(field)) {
-      const en = typeof field.en === 'string' ? field.en.trim() : '';
-      const ar = typeof field.ar === 'string' ? field.ar.trim() : '';
-      return en || ar;
-    }
-    return '';
-  };
-
-  if (doc.firstName || doc.lastName) {
-    const fn = tryLocalized(doc.firstName);
-    const ln = tryLocalized(doc.lastName);
-    const combined = `${fn} ${ln}`.trim();
-    if (combined) return combined;
-  }
-
-  const candidates = [
-    doc.title,
-    doc.name,
-    doc.companyName,
-    doc.clientName,
-    doc.slug,
-    doc.pageSlug,
-    doc.key,
-    doc.email,
-  ];
-
-  for (const candidate of candidates) {
-    const text = tryLocalized(candidate);
-    if (text) return text;
-  }
-
-  return `${collectionName} (${String(doc._id || 'doc')})`;
 }
 
 /**
@@ -264,52 +188,75 @@ export async function syncMediaUrlAcrossDatabase(
 }
 
 /**
+ * Scans all content collections (plus companion `media_items.thumbnailUrl` records)
+ * in a single parallel pass to compute usage counts, field locations, and edit links
+ * for a batch of media URLs.
+ */
+export async function computeBatchMediaUsages(
+  targetUrls: string[]
+): Promise<Map<string, MediaUrlUsageSummary>> {
+  const uniqueUrls = Array.from(
+    new Set(targetUrls.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean))
+  );
+  const emptyMap = new Map<string, MediaUrlUsageSummary>();
+  for (const url of uniqueUrls) {
+    emptyMap.set(url, { url, totalUsages: 0, usages: [] });
+  }
+
+  if (uniqueUrls.length === 0) return emptyMap;
+
+  const db = await getDb();
+  if (!db) return emptyMap;
+
+  const docsByCollection: Record<string, Record<string, unknown>[]> = {};
+
+  await Promise.all([
+    ...CONTENT_COLLECTIONS.map(async (collectionName) => {
+      try {
+        const docs = await db.collection(collectionName).find({}).toArray();
+        docsByCollection[collectionName] = docs as Record<string, unknown>[];
+      } catch (err) {
+        console.warn(`[computeBatchMediaUsages] Skipping ${collectionName}:`, err);
+        docsByCollection[collectionName] = [];
+      }
+    }),
+    (async () => {
+      try {
+        const mediaDocs = await db
+          .collection(COLLECTIONS.MEDIA)
+          .find(
+            { thumbnailUrl: { $exists: true, $ne: '' } },
+            { projection: { key: 1, filename: 1, title: 1, url: 1, thumbnailUrl: 1 } }
+          )
+          .toArray();
+        docsByCollection.__mediaThumbs__ = mediaDocs as Record<string, unknown>[];
+      } catch (err) {
+        console.warn('[computeBatchMediaUsages] Skipping media thumbnail scan:', err);
+        docsByCollection.__mediaThumbs__ = [];
+      }
+    })(),
+  ]);
+
+  const mediaThumbDocs = (docsByCollection.__mediaThumbs__ || []) as MediaThumbnailRecord[];
+  delete docsByCollection.__mediaThumbs__;
+
+  return scanDocumentsForMediaUsages(docsByCollection, uniqueUrls, mediaThumbDocs);
+}
+
+/**
  * Finds all documents across content collections currently linking to `targetUrl`.
  */
 export async function findMediaUrlUsages(
   targetUrl: string
 ): Promise<MediaUrlUsageSummary> {
+  const cleanUrl = typeof targetUrl === 'string' ? targetUrl.trim() : '';
   const empty: MediaUrlUsageSummary = {
-    url: targetUrl,
+    url: cleanUrl,
     totalUsages: 0,
     usages: [],
   };
 
-  if (!targetUrl) return empty;
-  const db = await getDb();
-  if (!db) return empty;
-
-  const usages: MediaUrlUsageItem[] = [];
-  let totalUsages = 0;
-
-  for (const collectionName of CONTENT_COLLECTIONS) {
-    try {
-      const docs = await db.collection(collectionName).find({}).toArray();
-      for (const doc of docs) {
-        const plainDoc = doc as Record<string, unknown>;
-        let docOccurrences = 0;
-        for (const [k, v] of Object.entries(plainDoc)) {
-          if (k === '_id') continue;
-          docOccurrences += countOccurrencesInValue(v, targetUrl);
-        }
-        if (docOccurrences > 0) {
-          totalUsages += docOccurrences;
-          usages.push({
-            collection: collectionName,
-            documentId: String(doc._id || ''),
-            label: extractDocumentLabel(plainDoc, collectionName),
-            occurrences: docOccurrences,
-          });
-        }
-      }
-    } catch (err) {
-      console.warn(`[findMediaUrlUsages] Skipping ${collectionName}:`, err);
-    }
-  }
-
-  return {
-    url: targetUrl,
-    totalUsages,
-    usages,
-  };
+  if (!cleanUrl) return empty;
+  const usageMap = await computeBatchMediaUsages([cleanUrl]);
+  return usageMap.get(cleanUrl) || empty;
 }
