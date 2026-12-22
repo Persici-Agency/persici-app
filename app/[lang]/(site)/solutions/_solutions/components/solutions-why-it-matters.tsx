@@ -1,6 +1,7 @@
 import React from 'react';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { ShapedImageContainer, FadeUp, CountUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface SolutionsWhyItMattersProps {
   title: string;
@@ -77,7 +78,7 @@ export function SolutionsWhyItMatters({
               {/<[a-z][\s\S]*>/i.test(text || '') ? (
                 <div
                   className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600 [&_p]:mb-3 [&_p:last-child]:mb-0"
-                  dangerouslySetInnerHTML={{ __html: text }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(text) }}
                 />
               ) : (
                 <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-600">

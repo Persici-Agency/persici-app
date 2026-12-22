@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
 import { generateStructuredAiJson } from '@/lib/ai-server';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import type { AiEffectLevel, AiProviderId } from '@/lib/ai-types';
 
 export const runtime = 'nodejs';
@@ -92,6 +93,17 @@ export async function POST(request: NextRequest) {
     const user = await getSessionUser();
     if (!user || !isRoleAllowed(user.role, ['admin', 'editor', 'author'])) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+    }
+
+    const rate = checkRateLimit('ai-translate', `${user.id || user.email}:${getClientIp(request)}`, {
+      limit: 20,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'Rate limit exceeded. Please wait before translating again.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
     }
 
     const body = (await request.json().catch(() => null)) as TranslateRequestBody | null;

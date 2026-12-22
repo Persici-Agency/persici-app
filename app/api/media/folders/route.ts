@@ -16,7 +16,14 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     const user = await getSessionUser();
-    const canSeeResumes = Boolean(user && isRoleAllowed(user.role, ['admin', 'hr']));
+    if (!user || !isRoleAllowed(user.role, ['admin', 'editor', 'author', 'media buying', 'hr'])) {
+      return NextResponse.json(
+        { error: 'Unauthorized. An authenticated dashboard session is required.' },
+        { status: 401 }
+      );
+    }
+
+    const canSeeResumes = isRoleAllowed(user.role, ['admin', 'hr']);
 
     const folders = await buildMergedFoldersList();
     const filtered = canSeeResumes
@@ -30,7 +37,7 @@ export async function GET() {
   } catch (error) {
     console.error('[API /api/media/folders GET] Error:', error);
     return NextResponse.json(
-      { error: 'Failed to load media folders', details: String(error) },
+      { error: 'Failed to load media folders' },
       { status: 500 }
     );
   }

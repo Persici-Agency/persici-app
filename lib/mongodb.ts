@@ -1,6 +1,13 @@
 import 'server-only';
 import { MongoClient, Db, Collection, Document } from 'mongodb';
 import dns from 'node:dns';
+import {
+  COLLECTIONS,
+  DatabaseUnavailableError,
+  type CollectionName,
+} from '@/lib/mongodb-collections';
+
+export { COLLECTIONS, DatabaseUnavailableError, type CollectionName };
 
 // Ensure DNS resolution for MongoDB Atlas SRV records works reliably across all environments (Windows, containers, local ISPs)
 try {
@@ -23,33 +30,6 @@ interface GlobalMongo {
 declare const globalThis: GlobalMongo & typeof global;
 
 let clientPromise: Promise<MongoClient> | null = null;
-
-export const COLLECTIONS = {
-  PAGES: 'page_contents',
-  PROJECTS: 'projects',
-  PROJECT_CATEGORIES: 'project_categories',
-  SERVICES: 'services',
-  SOLUTIONS: 'solutions',
-  INDUSTRIES: 'industries',
-  INSIGHTS: 'insights',
-  CLIENT_LOGOS: 'client_logos',
-  REVIEWS: 'reviews',
-  TESTIMONIALS: 'testimonials',
-  TEAM_MEMBERS: 'team_members',
-  CONTACT_SUBMISSIONS: 'contact_submissions',
-  DISCOVERY_SUBMISSIONS: 'discovery_submissions',
-  APPOINTMENTS: 'appointments',
-  JOB_APPLICATIONS: 'job_applications',
-  APPLICANT_COMMUNICATIONS: 'applicant_communications',
-  CAREERS: 'career_openings',
-  MEDIA: 'media_items',
-  USERS: 'dashboard_users',
-  NAVIGATION: 'navigation_menus',
-  SETTINGS: 'system_settings',
-  AI_USAGE_LOGS: 'ai_usage_logs',
-} as const;
-
-export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];
 
 const clientOptions = {
   maxPoolSize: 20,
@@ -114,6 +94,18 @@ export async function getDb(): Promise<Db | null> {
     console.error('[MongoDB] Connection error:', err);
     return null;
   }
+}
+
+/**
+ * Returns the MongoDB database instance or throws DatabaseUnavailableError.
+ * Use on mutating or admin endpoints that must fail loudly rather than return null.
+ */
+export async function requireDb(): Promise<Db> {
+  const db = await getDb();
+  if (!db) {
+    throw new DatabaseUnavailableError();
+  }
+  return db;
 }
 
 /**

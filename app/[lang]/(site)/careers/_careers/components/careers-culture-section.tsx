@@ -6,6 +6,7 @@ import { TbMapPin } from 'react-icons/tb';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData } from '../data/careers.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface CareersCultureSectionProps {
   data: CareersHubData['culture'];
@@ -35,7 +36,7 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
             {/<[a-z][\s\S]*>/i.test(data.description[isAr ? 'ar' : 'en'] || '') ? (
               <div
                 className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: data.description[isAr ? 'ar' : 'en'] }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.description[isAr ? 'ar' : 'en']) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed">

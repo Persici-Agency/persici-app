@@ -4,6 +4,7 @@ import React from 'react';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { AboutValuesData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutValuesSectionProps {
   data: AboutValuesData;
@@ -44,7 +45,7 @@ export function AboutValuesSection({ data, lang }: AboutValuesSectionProps) {
             {hasHtml(subtitle) ? (
               <div
                 className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: subtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -135,7 +136,7 @@ export function AboutValuesSection({ data, lang }: AboutValuesSectionProps) {
                     {hasHtml(cardDesc) ? (
                       <div
                         className="font-secondary text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-sm sm:max-w-md [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                        dangerouslySetInnerHTML={{ __html: cardDesc }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(cardDesc) }}
                       />
                     ) : (
                       <p className="font-secondary text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-sm sm:max-w-md">

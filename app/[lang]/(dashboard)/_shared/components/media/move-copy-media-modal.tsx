@@ -13,6 +13,7 @@ import {
   TbRefresh,
   TbSearch,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   FolderOption,
   MAX_FOLDER_DEPTH,
@@ -414,7 +415,7 @@ export function MoveCopyMediaModal({
                           {f.count}
                         </span>
                       )}
-                      {isSelected && <TbCheck className="w-4 h-4 text-persici-crimson" />}
+                      {isSelected && <TbCheck className={UI_TOKENS.crimsonIconSm} />}
                     </div>
                   </button>
                 );

@@ -16,6 +16,7 @@ import {
   TbArrowsLeftRight,
   TbGauge,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
 import type {
@@ -708,7 +709,7 @@ export function PortfolioHeroSection({
               <div className="p-3 rounded-xl bg-slate-50/80 border border-slate-200/90 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
-                    <TbGauge className="w-4 h-4 text-persici-crimson" />
+                    <TbGauge className={UI_TOKENS.crimsonIconSm} />
                     <span>{isRtl ? 'سرعة التمرير والانتقال' : 'Scrolling & Transition Speed'}</span>
                   </div>
                   <div className="inline-flex items-center gap-1 bg-white p-0.5 rounded-lg border border-slate-200">

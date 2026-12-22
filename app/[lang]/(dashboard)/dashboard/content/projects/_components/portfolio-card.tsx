@@ -17,6 +17,7 @@ import {
   TbFilePencil,
   TbRotateClockwise2,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import {
   resolveBilingualText,
   type ClientStoryDetail,
@@ -212,7 +213,7 @@ export function PortfolioCard({
               return (
                 <div
                   className="text-xs text-slate-600 line-clamp-2 leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic [&_u]:underline"
-                  dangerouslySetInnerHTML={{ __html: normalizedSummary }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(normalizedSummary) }}
                 />
               );
             }

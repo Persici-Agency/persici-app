@@ -1,13 +1,16 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
+import { getJwtSecret, getDashboardPasskey } from '@/lib/security/env';
 import type { UserRole, DashboardUser } from './rbac';
 
 export const SESSION_COOKIE_NAME = process.env.SESSION_COOKIE_NAME || 'persici_session';
 export const GATE_COOKIE_NAME = process.env.GATE_COOKIE_NAME || 'persici_dashboard_gate';
-export const DASHBOARD_PASSKEY = process.env.DASHBOARD_PASSKEY || 'persici2026';
-const JWT_SECRET_STRING = process.env.JWT_SECRET || 'persici_jwt_secret_super_secure_key_2026_growth_os';
-const SECRET_KEY = new TextEncoder().encode(JWT_SECRET_STRING);
+export { getDashboardPasskey };
 const TOKEN_EXPIRY = '7d';
+
+function getSecretKey(): Uint8Array {
+  return new TextEncoder().encode(getJwtSecret());
+}
 
 export interface SessionPayload {
   userId: string;
@@ -26,7 +29,7 @@ export async function signSessionToken(payload: SessionPayload): Promise<string>
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime(TOKEN_EXPIRY)
-    .sign(SECRET_KEY);
+    .sign(getSecretKey());
 }
 
 /**
@@ -34,7 +37,7 @@ export async function signSessionToken(payload: SessionPayload): Promise<string>
  */
 export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
+    const { payload } = await jwtVerify(token, getSecretKey());
     return payload as unknown as SessionPayload;
   } catch {
     return null;
@@ -74,7 +77,7 @@ export async function signGateToken(): Promise<string> {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('12h')
-    .sign(SECRET_KEY);
+    .sign(getSecretKey());
 }
 
 /**
@@ -82,7 +85,7 @@ export async function signGateToken(): Promise<string> {
  */
 export async function verifyGateToken(token: string): Promise<boolean> {
   try {
-    const { payload } = await jwtVerify(token, SECRET_KEY);
+    const { payload } = await jwtVerify(token, getSecretKey());
     return payload.gate === 'granted';
   } catch {
     return false;
@@ -102,6 +105,3 @@ export async function hasGateAccess(): Promise<boolean> {
     return false;
   }
 }
-
-
-

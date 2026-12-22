@@ -28,6 +28,7 @@ import {
   TbToggleLeft,
   TbToggleRight,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import type { CareerSectionVisibility } from '@/app/[lang]/(site)/careers/_careers/data/careers.data';
 
 interface LocalizedField {
@@ -471,7 +472,7 @@ export default function CareerOpeningsPage() {
   const activeCount = openings.filter((o) => o.isActive !== false).length;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
@@ -479,7 +480,7 @@ export default function CareerOpeningsPage() {
             <TbBuildingCommunity className="w-4 h-4" />
             <span>{isRtl ? 'إدارة التوظيف والمواهب (ATS)' : 'Talent Acquisition & Careers ATS'}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isRtl ? 'الوظائف الشاغرة وإدارة النشر والتصميم' : 'Active Job Postings & Detail Design Control'}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -2498,7 +2499,7 @@ export default function CareerOpeningsPage() {
               {(activeJob.mission || activeJob.summary) && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <TbTarget className="w-4 h-4 text-persici-crimson" />
+                    <TbTarget className={UI_TOKENS.crimsonIconSm} />
                     <span>{isRtl ? 'الهدف من الوظيفة' : 'Role Mission & Overview'}</span>
                   </h4>
                   <div className="text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
@@ -2511,7 +2512,7 @@ export default function CareerOpeningsPage() {
               {activeJob.responsibilities && activeJob.responsibilities.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <TbListCheck className="w-4 h-4 text-persici-crimson" />
+                    <TbListCheck className={UI_TOKENS.crimsonIconSm} />
                     <span>{isRtl ? 'المسؤوليات الرئيسية' : 'Key Responsibilities'}</span>
                   </h4>
                   <ul className="space-y-2">

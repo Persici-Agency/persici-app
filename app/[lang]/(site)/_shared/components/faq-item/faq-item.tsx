@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface FaqItemProps {
   /**
@@ -137,7 +138,7 @@ export function FaqItem({
           {hasHtml(resolvedAnswer) ? (
             <div
               className="px-5 sm:px-6 pb-6 text-sm sm:text-base leading-relaxed text-slate-600 border-t border-black/5 pt-4 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-              dangerouslySetInnerHTML={{ __html: resolvedAnswer }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(resolvedAnswer) }}
             />
           ) : (
             <div className="px-5 sm:px-6 pb-6 text-sm sm:text-base leading-relaxed text-slate-600 border-t border-black/5 pt-4">

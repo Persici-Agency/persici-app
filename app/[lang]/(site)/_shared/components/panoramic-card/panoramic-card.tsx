@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@shared/utils';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface PanoramicCardProps {
   image: string;
@@ -65,7 +66,7 @@ export function PanoramicCard({
         {/<[a-z][\s\S]*>/i.test(description) ? (
           <div
             className="text-xs sm:text-sm text-slate-100 leading-relaxed font-normal line-clamp-4 drop-shadow-xs"
-            dangerouslySetInnerHTML={{ __html: description }}
+            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
           />
         ) : (
           <p className="text-xs sm:text-sm text-slate-100 leading-relaxed font-normal line-clamp-4 drop-shadow-xs">

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { Dictionary } from '@dictionaries';
 import { sectionContainer, sectionPaddingY, HomeButton, FadeUp, sectionHeading } from '@shared';
 import { getHomeHeritageCollage } from '../services';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export type HeritageSectionProps = {
   lang: string;
@@ -81,7 +82,7 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
           {typeof desc1 === 'string' && /<[a-z][\s\S]*>/i.test(desc1) ? (
             <div
               className="pt-5 mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
-              dangerouslySetInnerHTML={{ __html: desc1 }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc1) }}
             />
           ) : (
             <p className="pt-5 mt-6 text-sm leading-relaxed text-foreground/75 sm:text-base">
@@ -92,7 +93,7 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
             (typeof desc2 === 'string' && /<[a-z][\s\S]*>/i.test(desc2) ? (
               <div
                 className="p-2 mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base [&_strong]:font-bold [&_b]:font-bold [&_em]:italic [&_u]:underline [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: desc2 }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc2) }}
               />
             ) : (
               <p className="p-2 mt-4 text-sm leading-relaxed text-foreground/75 sm:text-base">

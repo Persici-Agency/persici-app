@@ -6,6 +6,7 @@ import Link from 'next/link';
 import type { SolutionsPageContent, FeaturedClientStoryItem, StoryMetricItem } from '@shared/types';
 import { FadeUp, CountUp } from '@shared';
 import { extractStoryMetrics } from '../featured-client-stories';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface FeaturedClientStoryCardProps {
   /**
@@ -240,7 +241,7 @@ export function FeaturedClientStoryCard({
                   return (
                     <div
                       className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-lg mb-8 sm:mb-10 [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic [&_u]:underline"
-                      dangerouslySetInnerHTML={{ __html: normalizedDesc }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(normalizedDesc) }}
                     />
                   );
                 }

@@ -44,7 +44,6 @@ export function createMetadata({
     if (
       title.includes(brandName) ||
       title.includes('Persici') ||
-      title.includes('بيرسيشي') ||
       title.includes('بيرسيشي')
     ) {
       pageTitle = title;
@@ -70,6 +69,7 @@ export function createMetadata({
       languages: {
         en: `${siteConfig.url}/en${path}`,
         ar: `${siteConfig.url}/ar${path}`,
+        'x-default': `${siteConfig.url}/en${path}`,
       },
     },
     openGraph: {
@@ -79,11 +79,18 @@ export function createMetadata({
       siteName: brandName,
       locale: locale === 'ar' ? 'ar_SA' : 'en_US',
       type: 'website',
+      images: [
+        {
+          url: `${siteConfig.url}/icon.png`,
+          alt: brandName,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: pageTitle,
       description: pageDescription,
+      images: [`${siteConfig.url}/icon.png`],
     },
     robots: noIndex
       ? { index: false, follow: false }

@@ -6,6 +6,7 @@ import {
   type StoryNarrativeSection,
   type StorySectionImage,
 } from '../../../_client-stories/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { TbCheck, TbQuote } from 'react-icons/tb';
 import { CodeShowcaseBlock } from '@/app/[lang]/_shared/components/code-showcase-block';
 
@@ -124,7 +125,7 @@ export function StoryNarrativeSections({
               return (
                 <div
                   key={idx}
-                  dangerouslySetInnerHTML={{ __html: pText }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pText) }}
                 />
               );
             }
@@ -193,7 +194,7 @@ export function StoryNarrativeSections({
                 return (
                   <div
                     className="font-primary text-lg sm:text-xl font-medium italic text-slate-800 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: qText }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(qText) }}
                   />
                 );
               }

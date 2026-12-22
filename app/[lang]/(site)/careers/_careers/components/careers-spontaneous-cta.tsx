@@ -5,6 +5,7 @@ import { TbMail } from 'react-icons/tb';
 import { sectionContainer, sectionPaddingBottom } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { CareersHubData } from '../data/careers.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface CareersSpontaneousCtaProps {
   data: CareersHubData['spontaneous'];
@@ -40,7 +41,7 @@ export function CareersSpontaneousCta({ data, lang }: CareersSpontaneousCtaProps
               {/<[a-z][\s\S]*>/i.test(descText) ? (
                 <div
                   className="font-secondary text-base sm:text-lg text-white/75 leading-relaxed mb-8 sm:mb-10"
-                  dangerouslySetInnerHTML={{ __html: descText }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(descText) }}
                 />
               ) : (
                 <p className="font-secondary text-base sm:text-lg text-white/75 leading-relaxed mb-8 sm:mb-10">

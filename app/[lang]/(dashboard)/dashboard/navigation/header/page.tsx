@@ -16,6 +16,7 @@ import {
   TbRotate,
   TbExternalLink,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   getDefaultHeaderNavConfig,
   normalizeHeaderNavConfig,
@@ -262,14 +263,14 @@ export default function HeaderNavBuilderPage() {
   };
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-persici-crimson mb-1">
             <span>{isRtl ? 'التنقل العام للموقع' : 'Global Navigation'}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isRtl ? 'بناء قائمة الهيدر (Header Menu Builder)' : 'Header Menu Builder'}
           </h1>
           <p className="text-sm text-slate-500 mt-1">

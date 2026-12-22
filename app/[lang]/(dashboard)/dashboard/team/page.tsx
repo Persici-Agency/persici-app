@@ -24,6 +24,7 @@ import {
   TbUser,
   TbWorld,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   DEFAULT_TEAM_MEMBERS,
   getMemberFullName,
@@ -330,7 +331,7 @@ export default function TeamMembersDashboardPage() {
               <TbIdBadge2 className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className={UI_TOKENS.dashboardPageHeading}>
                 {isRtl ? 'فريق العمل والموظفون' : 'Team Members Directory & Carousel'}
               </h1>
               <p className="text-sm text-slate-500 mt-1 max-w-2xl">

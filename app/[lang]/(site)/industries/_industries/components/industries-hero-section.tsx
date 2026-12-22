@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { IndustriesPageContent } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { HomeButton } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface IndustriesHeroSectionProps {
   content?: IndustriesPageContent;
@@ -139,7 +140,7 @@ export function IndustriesHeroSection({
           {heroSubtitle.includes('<') && heroSubtitle.includes('>') ? (
             <div
               className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl leading-relaxed rtl:leading-relaxed text-slate-600 max-w-xl [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: heroSubtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(heroSubtitle) }}
             />
           ) : (
             <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl leading-relaxed rtl:leading-relaxed text-slate-600 max-w-xl">

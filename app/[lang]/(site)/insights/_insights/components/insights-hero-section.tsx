@@ -8,6 +8,7 @@ import { TbSparkles } from 'react-icons/tb';
 import type { Dictionary } from '@dictionaries';
 import type { InsightsHubPageData } from '../types';
 import { insightsHubPageData } from '../data/insights.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightsHeroSectionProps {
   lang: string;
@@ -92,7 +93,7 @@ export function InsightsHeroSection({ lang, hero }: InsightsHeroSectionProps) {
                 {isDescriptionHtml ? (
                   <div
                     className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl [&_p]:mb-3 [&_p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: descriptionText }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(descriptionText) }}
                   />
                 ) : (
                   <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">

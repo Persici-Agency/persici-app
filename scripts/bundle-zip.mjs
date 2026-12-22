@@ -10,11 +10,11 @@ const standaloneDir = path.join(rootDir, '.next', 'standalone');
 const zipOutput = path.join(rootDir, 'hostinger-production.zip');
 
 if (!fs.existsSync(standaloneDir)) {
-  console.error('❌ .next/standalone not found. Run npm run build:prod first.');
+  console.error('[ERROR] .next/standalone not found. Run npm run build:prod first.');
   process.exit(1);
 }
 
-console.log('\n🗜️  Creating hostinger-production.zip...');
+console.log('\n  Creating hostinger-production.zip...');
 
 try {
   if (fs.existsSync(zipOutput)) {
@@ -31,11 +31,11 @@ try {
   }
 
   const stats = fs.statSync(zipOutput);
-  console.log(`\n🎉 Success! Created archive: ${path.basename(zipOutput)}`);
-  console.log(`📦 File size: ${(stats.size / (1024 * 1024)).toFixed(2)} MB`);
-  console.log(`📁 Location: ${zipOutput}`);
-  console.log('👉 Upload this ZIP file to your Hostinger file manager and extract it.\n');
+  console.log(`\n[DONE] Success! Created archive: ${path.basename(zipOutput)}`);
+  console.log(`[PACK] File size: ${(stats.size / (1024 * 1024)).toFixed(2)} MB`);
+  console.log(`[DIR] Location: ${zipOutput}`);
+  console.log(' Upload this ZIP file to your Hostinger file manager and extract it.\n');
 } catch (err) {
-  console.error('❌ Failed to create zip bundle:', err);
+  console.error('[ERROR] Failed to create zip bundle:', err);
   process.exit(1);
 }

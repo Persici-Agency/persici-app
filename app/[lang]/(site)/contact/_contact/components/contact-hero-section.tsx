@@ -4,6 +4,7 @@ import React from 'react';
 import { sectionContainer, badgePill } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { ContactPageData } from '../data/contact.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ContactHeroSectionProps {
   data: ContactPageData['hero'];
@@ -118,7 +119,7 @@ export function ContactHeroSection({ data, lang }: ContactHeroSectionProps) {
             {hasHtml(subtitle) ? (
               <div
                 className="font-secondary text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl mx-auto mb-8 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                dangerouslySetInnerHTML={{ __html: subtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed font-normal max-w-3xl mx-auto mb-8">

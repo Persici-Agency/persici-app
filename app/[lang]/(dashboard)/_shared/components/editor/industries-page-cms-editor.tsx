@@ -23,6 +23,7 @@ import {
   TbCpu,
   TbWorld,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { SectionAccordion } from './section-accordion';
 import { RichTextEditor } from './rich-text-editor';
 import { SyncedClientReviewEditor } from './synced-client-review-editor';
@@ -445,7 +446,7 @@ export function IndustriesPageCmsEditor({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <TbFilter className="w-4 h-4 text-persici-crimson" />
+                <TbFilter className={UI_TOKENS.crimsonIconSm} />
                 <span>Client Stories Selection Mode &amp; Maximum Limit</span>
               </h4>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -863,7 +864,7 @@ export function IndustriesPageCmsEditor({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                <TbArticle className="w-4 h-4 text-persici-crimson" />
+                <TbArticle className={UI_TOKENS.crimsonIconSm} />
                 <span>Blogs / Insights Carousel Selection Mode &amp; Max Count</span>
               </h4>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -1502,7 +1503,7 @@ export function IndustriesPageCmsEditor({
         <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-              <TbLayersSubtract className="w-4 h-4 text-persici-crimson" />
+              <TbLayersSubtract className={UI_TOKENS.crimsonIconSm} />
               <span>Industries Ecosystem Pages (Overview Hub + 6 Featured Industries)</span>
             </span>
             <span className="text-[11px] text-slate-500">
@@ -3036,7 +3037,7 @@ export function IndustriesPageCmsEditor({
       <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-            <TbLayersSubtract className="w-4 h-4 text-persici-crimson" />
+            <TbLayersSubtract className={UI_TOKENS.crimsonIconSm} />
             <span>Industries Ecosystem Pages (Overview Hub + 6 Featured Industries)</span>
           </span>
           <span className="text-[11px] text-slate-500">
@@ -3481,7 +3482,7 @@ export function IndustriesPageCmsEditor({
         <div className="space-y-4">
           <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <TbWorld className="w-4 h-4 text-persici-crimson" />
+              <TbWorld className={UI_TOKENS.crimsonIconSm} />
               <span>Display Market Realities &amp; Panoramic Carousel Section</span>
             </span>
             <input
@@ -3836,7 +3837,7 @@ export function IndustriesPageCmsEditor({
         <div className="space-y-4">
           <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <TbCpu className="w-4 h-4 text-persici-crimson" />
+              <TbCpu className={UI_TOKENS.crimsonIconSm} />
               <span>Display 3-Layer Architectural Blueprint Section</span>
             </span>
             <input

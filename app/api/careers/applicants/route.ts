@@ -3,6 +3,7 @@ import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { ObjectId } from 'mongodb';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { escapeRegex } from '@/lib/security/regex';
 
 export const runtime = 'nodejs';
 
@@ -40,11 +41,14 @@ export async function GET(request: NextRequest) {
       query.roleSlug = roleSlug;
     }
     if (search) {
-      query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { roleTitle: { $regex: search, $options: 'i' } },
-      ];
+      const safeSearch = escapeRegex(search, 100);
+      if (safeSearch) {
+        query.$or = [
+          { name: { $regex: safeSearch, $options: 'i' } },
+          { email: { $regex: safeSearch, $options: 'i' } },
+          { roleTitle: { $regex: safeSearch, $options: 'i' } },
+        ];
+      }
     }
 
     const items = await db

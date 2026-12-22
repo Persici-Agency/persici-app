@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { ContactOfficeItem, LocalizedString } from '../data/contact.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ContactOfficesSectionProps {
   offices: ContactOfficeItem[];
@@ -51,7 +52,7 @@ export function ContactOfficesSection({
             {hasHtml(sectionSubtitle) ? (
               <div
                 className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: sectionSubtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(sectionSubtitle) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -132,7 +133,7 @@ export function ContactOfficesSection({
                         {hasHtml(String(address)) ? (
                           <div
                             className="font-secondary text-xs sm:text-sm text-slate-600 leading-relaxed flex-1"
-                            dangerouslySetInnerHTML={{ __html: String(address) }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(String(address)) }}
                           />
                         ) : (
                           <p className="font-secondary text-xs sm:text-sm text-slate-600 leading-relaxed">

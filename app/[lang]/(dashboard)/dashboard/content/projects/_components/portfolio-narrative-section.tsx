@@ -13,6 +13,7 @@ import {
   TbSparkles,
   TbLoader2,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import type {
@@ -501,7 +502,7 @@ export function PortfolioNarrativeSection({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <TbPhoto className="w-4 h-4 text-persici-crimson" />
+            <TbPhoto className={UI_TOKENS.crimsonIconSm} />
             <span>
               {isRtl
                 ? 'الصورة الرئيسية للقسم (اختياري - قابلة لتغيير الحجم)'
@@ -871,7 +872,7 @@ export function PortfolioNarrativeSection({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-            <TbAlignLeft className="w-4 h-4 text-persici-crimson" />
+            <TbAlignLeft className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'الفقرات النصية (Paragraphs)' : 'Body Paragraphs'}</span>
           </div>
           <button
@@ -1355,7 +1356,7 @@ export function PortfolioNarrativeSection({
       <div className="p-4 bg-slate-50/70 rounded-2xl border border-slate-200 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-            <TbQuote className="w-4 h-4 text-persici-crimson" />
+            <TbQuote className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'اقتباس تنفيذي مميز (Pull Quote)' : 'Executive Pull Quote (Optional)'}</span>
           </div>
           <div className="flex items-center gap-2">
