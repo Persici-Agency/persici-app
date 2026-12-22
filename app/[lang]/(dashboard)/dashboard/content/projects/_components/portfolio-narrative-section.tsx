@@ -15,6 +15,7 @@ import {
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import type {
   StoryCodeBlock,
@@ -623,6 +624,11 @@ export function PortfolioNarrativeSection({
             </div>
 
             {/* Resize Controls */}
+            <ImageDisplayControls
+              slotKey={`project:${id}:narrative:${sectionRole}`}
+              imageUrl={sectionImage.src || ''}
+              defaults={{ width: `${sectionImage.widthPercent ?? 100}%`, aspectRatio: 'auto', fit: 'cover', position: 'center' }}
+            />
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 p-3 bg-white rounded-xl border border-slate-200">
               {/* Width Presets & Slider */}
               <div className="lg:col-span-2 space-y-2">

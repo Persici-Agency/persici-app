@@ -22,6 +22,8 @@ import {
   TbLayoutList,
 } from 'react-icons/tb';
 import { MediaPickerModal } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import type { AiEffectLevel, AiProviderId } from '@/lib/ai-types';
 import {
@@ -65,6 +67,7 @@ export function TeamMemberEditorModal({
   onSaved,
 }: TeamMemberEditorModalProps) {
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
   const [form, setForm] = useState<TeamMemberDetail>(() =>
     normalizeTeamMember(initialMember)
   );
@@ -401,6 +404,16 @@ export function TeamMemberEditorModal({
       const data = await res.json();
       if (!res.ok || !data?.success || !data.member) {
         throw new Error(data?.error || 'Failed to save team member');
+      }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error(
+            isRtl
+              ? 'تم حفظ العضو لكن تعذر حفظ بعض إعدادات عرض الصور.'
+              : 'Member saved, but some image display settings failed to save.'
+          );
+        }
       }
       onSaved(data.member, isNew);
     } catch (err) {
@@ -753,7 +766,6 @@ export function TeamMemberEditorModal({
                     </div>
                   </div>
                 </div>
-
                 {/* Quality Toggle for Avatar */}
                 <div className="flex items-center justify-between gap-2 text-[10px]">
                   <span className="text-slate-500 font-semibold">
@@ -927,6 +939,14 @@ export function TeamMemberEditorModal({
                     className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono focus:bg-white focus:border-persici-crimson outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="lg:col-span-12">
+                <ImageDisplayControls
+                  slotKey={`team:${form.id || 'draft'}:avatar`}
+                  imageUrl={form.avatar}
+                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top' }}
+                />
               </div>
             </div>
           </div>

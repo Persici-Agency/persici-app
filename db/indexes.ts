@@ -213,4 +213,14 @@ export const DECLARED_INDEXES: CollectionIndexSpec[] = [
     keys: { provider: 1, createdAt: -1 },
     options: { name: 'idx_ai_usage_provider_created' },
   },
+  {
+    collection: COLLECTIONS.IMAGE_DISPLAY,
+    keys: { slotKey: 1 },
+    options: { name: 'idx_image_display_slot_key_unique', unique: true },
+  },
+  {
+    collection: COLLECTIONS.IMAGE_DISPLAY,
+    keys: { imageUrl: 1 },
+    options: { name: 'idx_image_display_url' },
+  },
 ];

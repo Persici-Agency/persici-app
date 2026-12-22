@@ -22,6 +22,7 @@ export function AvatarSocialProof({
   starsClassName,
   labelClassName,
   size = 'sm',
+  slotPrefix,
 }: SocialProofProps) {
   const sizeClass = typeof size === 'string' ? sizeClasses[size] || sizeClasses.sm : '';
   const inlineSizeStyle = typeof size === 'number' ? { width: `${size}px`, height: `${size}px` } : undefined;
@@ -50,6 +51,7 @@ export function AvatarSocialProof({
             return (
               <div
                 key={typeof item !== 'string' && item.id ? item.id : index}
+                data-image-slot={slotPrefix ? `${slotPrefix}:avatar:${index}` : undefined}
                 style={inlineSizeStyle}
                 className={cn(
                   'relative overflow-hidden rounded-full border-2 border-white shrink-0',

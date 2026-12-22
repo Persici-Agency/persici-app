@@ -106,7 +106,10 @@ export function ApproachSection({
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left Column: Team Image */}
         <FadeUp delay={0} duration={800} distance={28} className="relative lg:col-span-6">
-          <div className="relative aspect-[4/3] sm:aspect-[1.15/1] overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-black/5 shadow-2xl bg-black/5">
+          <div
+            data-image-slot="page:home:approachTeamImage"
+            className="relative aspect-[4/3] sm:aspect-[1.15/1] overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-black/5 shadow-2xl bg-black/5"
+          >
             <Image
               src={teamImage}
               alt="Persici eCommerce growth team"

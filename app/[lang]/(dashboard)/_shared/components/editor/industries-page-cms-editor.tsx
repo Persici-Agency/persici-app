@@ -24,6 +24,7 @@ import {
   TbWorld,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { SectionAccordion } from './section-accordion';
 import { RichTextEditor } from './rich-text-editor';
@@ -1477,6 +1478,12 @@ export function IndustriesPageCmsEditor({
                         <span>Pick R2</span>
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:${slug}:storyCard:${idx}`}
+                      imageUrl={cardImg}
+                      compact
+                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center' }}
+                    />
                   </div>
                 </div>
               );
@@ -1703,7 +1710,7 @@ export function IndustriesPageCmsEditor({
                   className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl bg-white font-arabic"
                 />
               </div>
-              <div>
+              <div className="md:col-span-3">
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Hero Image Asset (R2)
                 </label>
@@ -1726,6 +1733,11 @@ export function IndustriesPageCmsEditor({
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:${slug}:heroImage`}
+                  imageUrl={hubData.heroImage || ''}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -2090,7 +2102,7 @@ export function IndustriesPageCmsEditor({
                         className="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg font-arabic"
                       />
                     </div>
-                    <div>
+                    <div className="sm:col-span-3">
                       <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Icon URL
                       </label>
@@ -2120,6 +2132,12 @@ export function IndustriesPageCmsEditor({
                           Pick R2
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:${slug}:offeringIcon:${idx}`}
+                        imageUrl={item.icon || ''}
+                        compact
+                        defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                      />
                     </div>
                   </div>
 
@@ -2256,6 +2274,11 @@ export function IndustriesPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:whyItMatters`}
+                imageUrl={hubData.whyItMattersImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             {/* Proof-Point Metrics */}
@@ -2424,6 +2447,11 @@ export function IndustriesPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:benefitsImage`}
+                imageUrl={hubData.benefitsImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             <div className="space-y-3">
@@ -2650,6 +2678,11 @@ export function IndustriesPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:deliveryImage`}
+                imageUrl={hubData.deliveryImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             <div className="space-y-3">
@@ -3296,7 +3329,7 @@ export function IndustriesPageCmsEditor({
                 className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-xl bg-white"
               />
             </div>
-            <div>
+            <div className="md:col-span-4">
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                 Hero Image (R2)
               </label>
@@ -3328,6 +3361,11 @@ export function IndustriesPageCmsEditor({
                   Pick R2
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:heroImage`}
+                imageUrl={featData.hero.image}
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+              />
             </div>
           </div>
 
@@ -3743,7 +3781,7 @@ export function IndustriesPageCmsEditor({
                       className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg"
                     />
                   </div>
-                  <div>
+                  <div className="sm:col-span-2 lg:col-span-4">
                     <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                       Slide Image (R2)
                     </label>
@@ -3773,6 +3811,12 @@ export function IndustriesPageCmsEditor({
                         R2
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:${slug}:futureStrip:${idx}`}
+                      imageUrl={slide.image}
+                      compact
+                      defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                    />
                   </div>
                 </div>
 
@@ -4426,7 +4470,7 @@ export function IndustriesPageCmsEditor({
                       ))}
                     </select>
                   </div>
-                  <div>
+                  <div className="sm:col-span-2 lg:col-span-4">
                     <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                       Icon Asset (R2)
                     </label>
@@ -4456,6 +4500,12 @@ export function IndustriesPageCmsEditor({
                         R2
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:${slug}:offeringIcon:${idx}`}
+                      imageUrl={card.icon}
+                      compact
+                      defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                    />
                   </div>
                 </div>
 
@@ -4693,6 +4743,11 @@ export function IndustriesPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:whyItMatters`}
+              imageUrl={featData.whyItMatters.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
@@ -4896,6 +4951,11 @@ export function IndustriesPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:benefitsStrip`}
+              imageUrl={featData.benefitsStrip.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="space-y-3">
@@ -5814,6 +5874,11 @@ export function IndustriesPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:deliveryImage`}
+              imageUrl={featData.delivery.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="space-y-3">

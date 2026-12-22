@@ -22,6 +22,7 @@ export interface ShapedImageContainerProps {
   aspectRatio?: string; // e.g. 'aspect-4/3', 'aspect-16/10', 'aspect-4/5', 'aspect-21/9'
   className?: string;
   imageClassName?: string;
+  slotKey?: string;
   children?: React.ReactNode;
 }
 
@@ -62,6 +63,7 @@ export function ShapedImageContainer({
   aspectRatio = 'aspect-4/3',
   className = '',
   imageClassName = '',
+  slotKey,
   children,
 }: ShapedImageContainerProps) {
   const rawId = useId();
@@ -70,7 +72,10 @@ export function ShapedImageContainer({
   const pathData = SHAPE_PATHS[shape] || SHAPE_PATHS['sapient-tab-tl'];
 
   return (
-    <div className={`relative group/shaped ${className}`}>
+    <div
+      data-image-slot={slotKey || undefined}
+      className={`relative group/shaped ${className}`}
+    >
       {/* Hidden SVG def containing normalized clipPath */}
       <svg
         width="0"
@@ -87,6 +92,7 @@ export function ShapedImageContainer({
 
       {/* Clipped Visual Container */}
       <div
+        data-shaped-inner=""
         className={`relative w-full ${aspectRatio} overflow-hidden bg-slate-100 transition-transform duration-500 will-change-transform`}
         style={{
           clipPath: `url(#${clipId})`,

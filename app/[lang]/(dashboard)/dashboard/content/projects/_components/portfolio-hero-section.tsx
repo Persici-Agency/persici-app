@@ -17,6 +17,7 @@ import {
   TbGauge,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
@@ -462,6 +463,11 @@ export function PortfolioHeroSection({
             </p>
           </div>
         </div>
+        <ImageDisplayControls
+          slotKey={`project:${story.slug || story.id || 'draft'}:heroImage`}
+          imageUrl={story.heroImage || ''}
+          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+        />
 
         {/* 4B. Feature Image Slider Toggle & Settings */}
         <div className="mt-4 pt-4 border-t border-slate-200/80 space-y-4">
@@ -879,7 +885,7 @@ export function PortfolioHeroSection({
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     {slider.images.map((img, sIdx) => (
                       <div
                         key={sIdx}
@@ -957,6 +963,12 @@ export function PortfolioHeroSection({
                             <TbPhoto className="w-3.5 h-3.5" />
                           </button>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`project:${story.slug || story.id || 'draft'}:heroSlider:${sIdx}`}
+                          imageUrl={img.src}
+                          compact
+                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                        />
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <div>
@@ -1083,7 +1095,7 @@ export function PortfolioHeroSection({
           {isRtl ? 'فيديو واجهة المشروع (Hero Video Reel - Optional)' : 'Hero Video Reel (Optional)'}
         </label>
         <div className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-3">
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                 {isRtl ? 'رابط الفيديو (MP4 / WebM)' : 'Video URL (MP4 / WebM)'}
@@ -1129,6 +1141,12 @@ export function PortfolioHeroSection({
                   <span>{isRtl ? 'بوستر' : 'Pick Poster'}</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`project:${story.slug || story.id || 'draft'}:heroVideoPoster`}
+                imageUrl={story.heroVideoPoster || ''}
+                compact
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+              />
             </div>
           </div>
         </div>

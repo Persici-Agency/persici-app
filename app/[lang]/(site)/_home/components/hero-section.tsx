@@ -120,6 +120,7 @@ export function HeroSection({ lang, dict, content, className }: HeroSectionProps
               ratingLabel={ratingLabel}
               size="lg"
               starsClassName="text-xl"
+              slotPrefix="page:home:hero"
             />
           </div>
         </FadeUp>

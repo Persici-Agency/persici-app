@@ -512,6 +512,7 @@ function SiteTrackingInjectorInner({
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              data-image-display-ignore="true"
               height="1"
               width="1"
               style={{ display: 'none' }}
@@ -528,6 +529,7 @@ function SiteTrackingInjectorInner({
           <noscript>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              data-image-display-ignore="true"
               height="1"
               width="1"
               style={{ display: 'none' }}

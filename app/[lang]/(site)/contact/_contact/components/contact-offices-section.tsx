@@ -91,7 +91,10 @@ export function ContactOfficesSection({
               >
                 <div className="group relative h-full flex flex-col justify-between rounded-3xl border border-black/10 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:border-persici-crimson/30 transition-all duration-300">
                   {/* Card Top: Photography Chassis with Pill Badge */}
-                  <div className="relative w-full h-52 sm:h-56 overflow-hidden bg-slate-100">
+                  <div
+                    data-image-slot={`communication:office:${idx}`}
+                    className="relative w-full h-52 sm:h-56 overflow-hidden bg-slate-100"
+                  >
                     <Image
                       src={image}
                       alt={`${city}, ${country}`}

@@ -18,6 +18,7 @@ import {
   TbLayersSubtract,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   extractHowWeDoItFeatureSlug,
@@ -1412,7 +1413,7 @@ export function HowWeDoItPageCmsEditor({
                   className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl bg-white font-arabic"
                 />
               </div>
-              <div>
+              <div className="md:col-span-3">
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Hero Image Asset (R2)
                 </label>
@@ -1435,6 +1436,11 @@ export function HowWeDoItPageCmsEditor({
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:${slug}:heroImage`}
+                  imageUrl={hubData.heroImage || ''}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -2042,6 +2048,11 @@ export function HowWeDoItPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:deliveryImage`}
+                imageUrl={hubData.deliveryImage || ''}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             <div className="space-y-3 pt-2">
@@ -2700,6 +2711,11 @@ export function HowWeDoItPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:heroImage`}
+              imageUrl={featData.hero.image || ''}
+              defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           {/* SEO Metadata */}
@@ -3229,6 +3245,11 @@ export function HowWeDoItPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:whyItMatters`}
+              imageUrl={featData.whyItMatters.image || ''}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
         </div>
       </SectionAccordion>
@@ -3334,6 +3355,11 @@ export function HowWeDoItPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:benefitsStrip`}
+              imageUrl={featData.benefitsStrip.image || ''}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="space-y-3 pt-2">

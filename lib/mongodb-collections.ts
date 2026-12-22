@@ -21,6 +21,7 @@ export const COLLECTIONS = {
   NAVIGATION: 'navigation_menus',
   SETTINGS: 'system_settings',
   AI_USAGE_LOGS: 'ai_usage_logs',
+  IMAGE_DISPLAY: 'image_display_settings',
 } as const;
 
 export type CollectionName = (typeof COLLECTIONS)[keyof typeof COLLECTIONS];

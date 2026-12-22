@@ -167,7 +167,10 @@ export function InsightsBlogNewsletterSection({
           {/* Right Column: Red Spiral Staircase Architectural Visual */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <FadeUp delay={200} duration={850} distance={30}>
-              <div className="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 group">
+              <div
+                data-image-slot="page:insights:newsletter"
+                className="relative w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 group"
+              >
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
