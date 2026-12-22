@@ -105,7 +105,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
       ar: 'احجز استشارة استراتيجية',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Distinctive Brand Positioning & Omnichannel Market Narrative',
@@ -236,7 +236,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
       en: 'In an era of ad fatigue and platform volatility, disjointed campaigns, inconsistent agency retainers, and isolated creative executions fail to move the commercial needle. Sustainable brand momentum requires full-funnel coherence—where brand identity, compelling storytelling, precision paid acquisition, and behavioral data operate in synchronized harmony.',
       ar: 'في عصر يعاني فيه الجمهور من التشبع الإعلاني، لم تعد الحملات المنعزلة والرسائل غير المترابطة قادرة على تحقيق نمو حقيقي. النجاح التسويقي المستدام يتطلب تناغماً شاملاً لكامل مسار التحويل، حيث تعمل الهوية الفريدة، والسرد الإبداعي، والاستحواذ الإعلاني الموجه، وتحليلات السلوك كمنظومة متصلة تصنع تأثيراً لا يُنسى.',
     },
-    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '3.8x',
     metric1Label: {
       en: 'Average Increase in Return on Ad Spend (ROAS)',
@@ -254,7 +254,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
       en: 'Strategic Advantages of Full-Funnel Marketing & Communications',
       ar: 'المزايا الاستراتيجية لاستراتيجيات التسويق والاتصال المتكاملة',
     },
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Unified Omnichannel Narrative', ar: 'سرد موحد عبر كافة القنوات' },
@@ -448,7 +448,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
       en: 'A rigorous four-stage framework that transforms abstract brand positioning into measurable market share and sustainable revenue.',
       ar: 'منهجية دقيقة من أربع مراحل تحول التموضع النظري للعلامة إلى حصة سوقية ملموسة وأرباح مستدامة.',
     },
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: { en: 'Audience Intelligence & Cultural Blueprint', ar: 'ذكاء الجمهور والمخطط الثقافي' },
@@ -498,7 +498,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
         en: 'In an AI-mediated privacy landscape, algorithmic ad platforms favor compelling storytelling and high watch-times over granular manual audience toggles.',
         ar: 'في ظل تحديات الخصوصية الحالية وخوارزميات الذكاء الاصطناعي، تكافئ المنصات الإعلانية السرد المشوق وزمن المشاهدة الطويل بدلاً من الاستهدافات اليدوية المعقدة.',
       },
-      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/creative-is-the-new-targeting',
     },
     {
@@ -517,7 +517,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
         en: 'How modern enterprises break down the artificial divide between top-of-funnel brand building and bottom-of-funnel conversion engineering.',
         ar: 'كيف تكسر المؤسسات الكبرى الحاجز المصطنع بين بناء العلامة التجارية في أعلى المسار وتحقيق المبيعات المباشرة في أسفله.',
       },
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/full-funnel-omnichannel-roas',
     },
     {
@@ -536,7 +536,7 @@ export const marketingCommunicationsData: MarketingCommunicationsData = {
         en: 'Navigating dialects, cultural symbolism, and social consumer nuances across Saudi Arabia, the UAE, and Kuwait for lasting commercial impact.',
         ar: 'التعامل بذكاء مع اللهجات، والرموز الثقافية، وتطلعات المستهلك في السعودية والإمارات والكويت لصنع أثر تجاري لا يُنسى.',
       },
-      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/gcc-cultural-resonance-marketing',
     },
   ],

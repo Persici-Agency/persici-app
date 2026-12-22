@@ -110,7 +110,7 @@ export const crmManagementData: CrmManagementData = {
       ar: 'احجز تدقيق منظومة إدارة علاقات العملاء',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Certified Braze, Salesforce & Klaviyo Enterprise Architecture',
@@ -325,7 +325,7 @@ export const crmManagementData: CrmManagementData = {
       en: 'In an era where digital ad costs (CAC) continue to escalate, treating your existing customer base with generic, blast communications is catastrophic. Disconnected customer databases, irrelevant mass marketing emails, and disjointed channel touchpoints alienate buyers and inflate unsubscribes. Modern CRM management connects your entire customer lifecycle—combining real-time behavioral data, automated multi-channel messaging, and predictive intelligence to build enduring emotional bonds and turn everyday interactions into compounding lifetime value.',
       ar: 'في عصر تتصاعد فيه تكاليف استقطاب العملاء الجدد (CAC) باستمرار، فإن التعامل مع قاعدة عملائك الحالية برسائل جماعية عامة يمثل خطأ استراتيجياً فادحاً. إن تشتت قواعد البيانات، والرسائل الترويجية العشوائية، وغياب التنسيق بين القنوات يؤدي إلى نفور العملاء وارتفاع معدلات إلغاء الاشتراك. تربط إدارة علاقات العملاء الحديثة دورة حياة العميل بالكامل—دامجة البيانات السلوكية الفورية، والأتمتة متعددة القنوات، والذكاء التنبؤي لبناء علاقات وجدانية متينة ومضاعفة القيمة الدائمة للعملاء.',
     },
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
     metric1Val: 'Up to 480%',
     metric1Label: {
       en: 'Measurable Enterprise Marketing ROI Lift',
@@ -343,7 +343,7 @@ export const crmManagementData: CrmManagementData = {
       en: 'Strategic CRM Outcomes That Maximize Revenue & Accelerate Retention',
       ar: 'نتائج استراتيجية ملموسة تعظم الإيرادات وتسرع نمو ولاء العملاء',
     },
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -635,7 +635,7 @@ export const crmManagementData: CrmManagementData = {
       en: 'A battle-tested methodology that replaces manual campaign blasting with automated, data-driven lifecycle orchestration built for compounding returns.',
       ar: 'منهجية مثبتة تستبدل الإرسال اليدوي العشوائي بأتمتة ذكية متكاملة لدورة حياة العميل تحقق عوائد تراكمية مستدامة.',
     },
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -699,7 +699,7 @@ export const crmManagementData: CrmManagementData = {
       },
       date: '2026-03-06',
       readTime: '8 min read',
-      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/modern-crm-playbook-braze-roi',
     },
     {
@@ -720,7 +720,7 @@ export const crmManagementData: CrmManagementData = {
       },
       date: '2026-02-26',
       readTime: '7 min read',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/whatsapp-business-api-gcc-omnichannel',
     },
   ],

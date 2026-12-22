@@ -23,7 +23,7 @@ export const digitalTransformationFrameworkData = {
       en: 'SPEED Framework',
       ar: 'إطار SPEED الموحد',
     },
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
     ctaText: {
       en: 'Explore Framework',
       ar: 'استكشف إطار العمل',
@@ -112,7 +112,7 @@ export const digitalTransformationFrameworkData = {
       en: 'Innovation doesn’t end when a product launches — it only begins there. Every service, every touchpoint should keep evolving, adapting, and improving. As technologies like generative AI reshape what is possible, organizations that stay digital at the core gain the freedom to reinvent continuously.',
       ar: 'لا ينتهي الابتكار بإطلاق المنتج — بل يبدأ من هناك. كل خدمة وكل نقطة اتصال يجب أن تستمر في التطور والتكيف والتحسين. ومع إعادة تشكيل التقنيات الحديثة كذكاء التوليد الاصطناعي لما هو ممكن، تكتسب المؤسسات الرقمية في جوهرها حرية إعادة الابتكار باستمرار.',
     },
-    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -120,7 +120,7 @@ export const digitalTransformationFrameworkData = {
       en: '5 Core Transformative Value Drivers',
       ar: 'خمسة محركات استراتيجية لإطلاق القيمة',
     },
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {

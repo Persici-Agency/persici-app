@@ -837,7 +837,7 @@ export const careersHubData: CareersHubData = {
     },
     photos: [
       {
-        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
         title: {
           en: 'Engineering Sprint & AI Hackathon',
           ar: 'جلسة برمجة مكثفة وماراثون الذكاء الاصطناعي',
@@ -848,7 +848,7 @@ export const careersHubData: CareersHubData = {
         },
       },
       {
-        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=90',
         title: {
           en: 'Creative Review & Brand Motion Studio',
           ar: 'مراجعة الهويات الإبداعية واستوديو الحركة',
@@ -859,7 +859,7 @@ export const careersHubData: CareersHubData = {
         },
       },
       {
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1920&q=90',
         title: {
           en: 'Cross-Disciplinary Strategy Sync',
           ar: 'مزامنة استراتيجية متعددة التخصصات',
@@ -870,7 +870,7 @@ export const careersHubData: CareersHubData = {
         },
       },
       {
-        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=90',
         title: {
           en: 'Global All-Hands & Strategy Retreat',
           ar: 'الملتقى الاستراتيجي السنوي للفريق',

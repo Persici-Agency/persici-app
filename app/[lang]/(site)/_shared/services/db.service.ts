@@ -491,7 +491,7 @@ export function insightDetailToInsightItem(detail: InsightDetail): ContentCardIt
     date: detail.date || { en: '2026', ar: '٢٠٢٦' },
     image:
       detail.coverImage ||
-      'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1920&q=90',
     href: `/insights/${detail.slug}`,
   };
 }

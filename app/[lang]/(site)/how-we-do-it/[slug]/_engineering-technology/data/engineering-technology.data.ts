@@ -23,7 +23,7 @@ export const engineeringTechnologyData = {
       en: 'Our Better How',
       ar: 'منهجيتنا الأفضل في التنفيذ',
     },
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
     ctaText: {
       en: 'Explore Engineering Capabilities',
       ar: 'استكشف القدرات الهندسية',
@@ -124,7 +124,7 @@ export const engineeringTechnologyData = {
       en: 'Legacy systems slow organizations down, increasing technical debt and exposing operations to outages. Our modern engineering approach breaks these constraints, transforming technology into an adaptable engine of continuous market differentiation.',
       ar: 'تتسبب الأنظمة القديمة المتشابكة في إبطاء وتيرة العمل ومضاعفة الديون التقنية وتعريض العمليات للمخاطر. تكسر منهجيتنا الهندسية الحديثة هذه القيود، محولة التكنولوجيا إلى محرك مرن للريادة والتفوق في السوق.',
     },
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -132,7 +132,7 @@ export const engineeringTechnologyData = {
       en: 'The Engineering Excellence Advantage',
       ar: 'مزايا التميز الهندسي من بيرسيشي',
     },
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {

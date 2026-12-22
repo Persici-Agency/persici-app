@@ -63,7 +63,7 @@ export function SolutionsHeroSection({
   const heroImageSrc =
     image ||
     content?.heroImage ||
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80';
+    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=90';
 
   const tagText =
     typeof tag === 'string'

@@ -110,7 +110,7 @@ export const publicSectorData: PublicSectorData = {
       ar: 'استشر خبراء القطاع الحكومي',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Unified Citizen Life-Event Portals & Proactive Service Delivery',
@@ -145,7 +145,7 @@ export const publicSectorData: PublicSectorData = {
         en: 'Realities of Public Sector 01',
         ar: 'واقع القطاع الحكومي 01',
       },
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -160,7 +160,7 @@ export const publicSectorData: PublicSectorData = {
         en: 'Realities of Public Sector 02',
         ar: 'واقع القطاع الحكومي 02',
       },
-      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -175,7 +175,7 @@ export const publicSectorData: PublicSectorData = {
         en: 'Realities of Public Sector 03',
         ar: 'واقع القطاع الحكومي 03',
       },
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -190,7 +190,7 @@ export const publicSectorData: PublicSectorData = {
         en: 'Realities of Public Sector 04',
         ar: 'واقع القطاع الحكومي 04',
       },
-      image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -426,7 +426,7 @@ export const publicSectorData: PublicSectorData = {
       en: 'Citizen expectations for public services have been irreversibly reshaped by consumer technology. Today, residents expect governmental interactions to be as intuitive, fast, and accessible as ordering on an app. Siloed bureaucratic agencies, fragmented legacy databases, and paper documentation create frustration and inflate operational overhead. Persici partners with ministries and regional authorities to engineer human-centered civic ecosystems that safeguard national data sovereignty while delivering seamless, world-class citizen experiences.',
       ar: 'أعادت التكنولوجيا الاستهلاكية صياغة توقعات المواطنين تجاه الخدمات الحكومية. يتوقع المواطن والمقيم اليوم أن تكون معاملاته الحكومية بنفس السلاسة والسرعة التي يختبرها في التطبيقات الحديثة. إن البيروقراطية المجزأة والأنظمة القديمة تسبب هدر الوقت وتكبد ميزانيات ضخمة. تتشارك بيرسيشي مع الوزارات والهيئات الحكومية لهندسة منظومات رقمية تتمحور حول الإنسان، وتحمي السيادة الرقمية للبيانات، وتقدم خدمات مدنية بمقاييس عالمية رائدة.',
     },
-    image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -434,7 +434,7 @@ export const publicSectorData: PublicSectorData = {
       en: 'Strategic Outcomes for Government Authorities',
       ar: 'المكتسبات الاستراتيجية للجهات والمؤسسات الحكومية',
     },
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Frictionless Citizen Journeys', ar: 'رحلات مواطنين سلسة ومؤتمتة' },
@@ -645,7 +645,7 @@ export const publicSectorData: PublicSectorData = {
       en: 'A phased governance framework built for public entity compliance, risk mitigation, and visible civic milestone delivery.',
       ar: 'إطار حوكمة مرحلي مصمم لمطابقة اللوائح الحكومية، وإدارة المخاطر، وتحقيق إنجازات ملموسة تعزز خدمة المواطنين.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -707,7 +707,7 @@ export const publicSectorData: PublicSectorData = {
       },
       slug: 'sovereign-government-cloud-architecture',
       href: '/insights/sovereign-government-cloud-architecture',
-      image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-15',
     },
     {
@@ -726,7 +726,7 @@ export const publicSectorData: PublicSectorData = {
       },
       slug: 'designing-proactive-citizen-portals',
       href: '/insights/designing-proactive-citizen-portals',
-      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-28',
     },
     {
@@ -745,7 +745,7 @@ export const publicSectorData: PublicSectorData = {
       },
       slug: 'inter-agency-data-mesh-playbook',
       href: '/insights/inter-agency-data-mesh-playbook',
-      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-10',
     },
   ],

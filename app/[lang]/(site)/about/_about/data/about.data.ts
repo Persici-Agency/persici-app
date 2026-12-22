@@ -180,7 +180,7 @@ export const aboutPageData: AboutPageData = {
       en: 'From digital customer experience reinvention to modern cloud engineering and enterprise AI integration, our multidisciplinary squads solve the toughest growth challenges with measurable business outcomes.',
       ar: 'من إعادة ابتكار تجربة العملاء الرقمية إلى هندسة السحابة الحديثة ودمج الذكاء الاصطناعي المؤسسي، تعالج فرقنا متعددة التخصصات أصعب تحديات النمو لتحقيق نتائج ملموسة وقابلة للقياس.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     stats: [
       {
         code: '01',
@@ -257,7 +257,7 @@ export const aboutPageData: AboutPageData = {
       ar: 'استكشف قصص نجاح عملائنا',
       href: '/client-stories',
     },
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80',
+    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1920&q=90',
     bgImage: '/about/heritage-bg.jpg',
   },
 
@@ -289,7 +289,7 @@ export const aboutPageData: AboutPageData = {
       ar: 'استكشف منهجيتنا',
       href: '/how-we-do-it',
     },
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=90',
     floatingBadge: {
       en: 'Active Strategic Squads',
       ar: 'تحالفات استراتيجية نشطة',
@@ -320,7 +320,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Founded as a boutique advisory bridging growth marketing, user experience, and measurable digital ROI for pioneering ventures.',
           ar: 'انطلقت بيرسيشي كبيت استشاري يدمج بين تسويق النمو، تجربة المستخدم، والعائد الرقمي الملموس للشركات الرائدة.',
         },
-        image: 'https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2020',
@@ -332,7 +332,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Expanded into high-velocity performance engineering and enterprise headless commerce during the global digital inflection point.',
           ar: 'التوسع نحو هندسة الأداء العالي والتجارة الإلكترونية المعيارية لمواكبة نقطة التحول الرقمي العالمية.',
         },
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2022',
@@ -344,7 +344,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Inaugurated dedicated headquarters in Dubai and Riyadh, cementing deep regional footprint across the GCC transformation landscape.',
           ar: 'تدشين مقار رئيسية في دبي والرياض لترسيخ التواجد الإقليمي والمساهمة الفاعلة في مسيرة التحول بالخليج العربي.',
         },
-        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2023',
@@ -356,7 +356,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Pioneered agile delivery squads and end-to-end modern software engineering, scaling cross-functional enterprise transformations.',
           ar: 'إطلاق فرق العمل الرشيقة وهندسة البرمجيات المتكاملة لقيادة برامج التحول المؤسسي الشاملة.',
         },
-        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2024',
@@ -368,7 +368,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Integrated generative AI copilots, machine intelligence, and automated marketing workflows across our client portfolio.',
           ar: 'دمج نماذج الذكاء الاصطناعي التوليدي، التحليلات التنبؤية، وسير العمل المؤتمت عبر مختلف قطاعات العملاء.',
         },
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2025',
@@ -380,7 +380,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Engineered sovereign data infrastructures, microservices, and modern headless systems for enterprise-grade scalability.',
           ar: 'بناء بنى سحابية سيادية ونظم ميكروخدمية معيارية تضمن التوسع المؤسسي الموثوق والمرونة القصوى.',
         },
-        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90',
       },
       {
         year: '2026',
@@ -392,7 +392,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Empowering industry champions to anticipate disruptions and build living digital ecosystems powered by human creativity and AI.',
           ar: 'تمكين رواد الصناعة من استباق المتغيرات وبناء منظومات رقمية ذكية حية تقودها الإبداعات البشرية وتدعمها تقنيات الذكاء الاصطناعي.',
         },
-        image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80',
+        image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
       },
     ],
   },
@@ -441,7 +441,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Modern Office Environment',
           ar: 'بيئة عمل عصرية',
         },
-        image: 'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=1920&q=90',
         aspect: 'portrait-tall',
       },
       {
@@ -454,7 +454,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Cross-Functional Squads',
           ar: 'فرق عمل متكاملة',
         },
-        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1920&q=90',
         aspect: 'landscape',
       },
       {
@@ -467,7 +467,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Advanced Engineering Sprints',
           ar: 'تطوير برمجي متقدم',
         },
-        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=90',
         aspect: 'landscape',
       },
       {
@@ -480,7 +480,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Social Connection & Cafe Area',
           ar: 'مساحات التواصل الاجتماعي والتفاعل',
         },
-        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=85',
+        image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1920&q=90',
         aspect: 'panoramic-wide',
       },
     ],
@@ -520,7 +520,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Rethinking business models, operating frameworks, and customer journey orchestration to outpace market disruptions.',
           ar: 'إعادة صياغة نماذج الأعمال وأطر العمل التشغيلية وتنسيق رحلة العميل للتفوق على متغيرات السوق.',
         },
-        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=90',
       },
       {
         id: 'pillar-2',
@@ -542,7 +542,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Crafting brand narratives and frictionless digital touchpoints that convert first-time visitors into brand champions.',
           ar: 'صياغة هويات بصرية ونقاط تواصل رقمية سلسة تحول الزوار إلى سفراء مخلصين للعلامة التجارية.',
         },
-        image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1920&q=90',
       },
       {
         id: 'pillar-3',
@@ -564,7 +564,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Building secure, resilient, cloud-native architectures that empower continuous deployment and limitless scale.',
           ar: 'بناء بنى سحابية مرنة وآمنة تمكّن النشر البرمجي المستمر والتوسع المؤسسي اللامحدود.',
         },
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90',
       },
       {
         id: 'pillar-4',
@@ -586,7 +586,7 @@ export const aboutPageData: AboutPageData = {
           en: 'Embedding intelligent machine automation and custom LLM copilots directly into high-leverage operational flows.',
           ar: 'دمج الأتمتة الذكية والأنظمة الوكيلة ونماذج الذكاء الاصطناعي المخصصة في العمليات التشغيلية الحيوية.',
         },
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=90',
       },
     ],
   },

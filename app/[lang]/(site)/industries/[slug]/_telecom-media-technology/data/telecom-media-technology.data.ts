@@ -110,7 +110,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       ar: 'احجز جلسة استراتيجية لقطاع التقنية والاتصالات',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: '5G Programmable Network APIs & Telco-as-a-Platform Enablement',
@@ -145,7 +145,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
         en: 'Realities of TMT 01',
         ar: 'واقع قطاع الاتصالات 01',
       },
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -160,7 +160,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
         en: 'Realities of TMT 02',
         ar: 'واقع قطاع الاتصالات 02',
       },
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -175,7 +175,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
         en: 'Realities of TMT 03',
         ar: 'واقع قطاع الاتصالات 03',
       },
-      image: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -190,7 +190,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
         en: 'Realities of TMT 04',
         ar: 'واقع قطاع الاتصالات 04',
       },
-      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -426,7 +426,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       en: 'The TMT industry sits at the epicenter of the global digital economy, yet faces severe margin pressure from capital-intensive 5G rollouts, rising customer acquisition costs, and aggressive streaming competition. Winning operators and tech brands are those that transcend dumb-pipe connectivity to become agile software platforms. Persici empowers TMT leaders with sovereign architectures, AI-driven subscriber operations, and media monetization pipelines that transform network investments into high-margin enterprise software revenue.',
       ar: 'يقع قطاع الاتصالات والإعلام والتقنية في قلب الاقتصاد الرقمي العالمي، ولكنه يواجه ضغوطاً متزايدة على الهوامش بسبب النفقات الرأسمالية الضخمة لشبكات 5G، وارتفاع تكلفة استقطاب المشتركين، والمنافسة الشرسة في البث. المشغلون والشركات الرائدة هم من يتحولون من مجرد ناقل للبيانات إلى منصات برمجية رشيقة. تمكن بيرسيشي قادة القطاع بمعماريات سيادية، وعمليات ذكية للمشتركين، ومسارات عوائد رقمية تحول استثمارات الشبكات إلى أرباح تشغيلية مستدامة.',
     },
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -434,7 +434,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       en: 'Proven Strategic Impact for TMT Enterprises',
       ar: 'أثر استراتيجي ملموس لكبرى شركات الاتصالات والإعلام',
     },
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Drastic Churn Reduction', ar: 'خفض حاد في معدلات مغادرة المشتركين' },
@@ -645,7 +645,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       en: 'A rigorous delivery methodology built to navigate complex carrier regulations, legacy IT dependencies, and zero-downtime cutovers.',
       ar: 'منهجية تنفيذ صارمة مصممة للتعامل مع اللوائح التنظيمية، وتبعية الأنظمة القديمة، والتحول التقني دون توقف الخدمة ثانية واحدة.',
     },
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -707,7 +707,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       },
       slug: 'monetizing-5g-network-api-marketplaces',
       href: '/insights/monetizing-5g-network-api-marketplaces',
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-12',
     },
     {
@@ -726,7 +726,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       },
       slug: 'the-zero-churn-telco-machine-learning',
       href: '/insights/the-zero-churn-telco-machine-learning',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-20',
     },
     {
@@ -745,7 +745,7 @@ export const telecomMediaTechnologyData: TelecomMediaTechnologyData = {
       },
       slug: 'modernizing-monolithic-bss-oss-roadmap',
       href: '/insights/modernizing-monolithic-bss-oss-roadmap',
-      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-05',
     },
   ],
