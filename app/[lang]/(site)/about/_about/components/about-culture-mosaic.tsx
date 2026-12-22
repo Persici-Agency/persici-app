@@ -26,7 +26,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
         <FadeUp delay={100} duration={800} distance={20}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-4 items-stretch">
             {/* Column 1: 1 Tall Portrait Photo (Spans 5 of 12 columns, full height) */}
-            <div className="lg:col-span-5 relative min-h-[380px] sm:min-h-[460px] lg:min-h-[600px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group">
+            <div
+              data-image-slot="page:about:culture:0"
+              className="lg:col-span-5 relative min-h-[380px] sm:min-h-[460px] lg:min-h-[600px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group"
+            >
               <Image
                 src={photo1.image}
                 alt={photo1.title ? (photo1.title[isAr ? 'ar' : 'en'] || photo1.title.en) : 'Persici workspace'}
@@ -41,7 +44,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
               {/* Top Row: 2 Photos (Colleague collaboration & Tech sprint) */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 lg:gap-4 flex-1">
                 {/* Photo 2: 7 columns width */}
-                <div className="sm:col-span-7 relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group">
+                <div
+                  data-image-slot="page:about:culture:1"
+                  className="sm:col-span-7 relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group"
+                >
                   <Image
                     src={photo2.image}
                     alt={photo2.title ? (photo2.title[isAr ? 'ar' : 'en'] || photo2.title.en) : 'Persici co-workers'}
@@ -52,7 +58,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
                 </div>
 
                 {/* Photo 3: 5 columns width */}
-                <div className="sm:col-span-5 relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group">
+                <div
+                  data-image-slot="page:about:culture:2"
+                  className="sm:col-span-5 relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 group"
+                >
                   <Image
                     src={photo3.image}
                     alt={photo3.title ? (photo3.title[isAr ? 'ar' : 'en'] || photo3.title.en) : 'Persici engineering'}
@@ -64,7 +73,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
               </div>
 
               {/* Bottom Row: 1 Panoramic Photo spanning full width */}
-              <div className="relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 flex-1 group">
+              <div
+                data-image-slot="page:about:culture:3"
+                className="relative min-h-[220px] sm:min-h-[260px] lg:min-h-[285px] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-100 shadow-xs border border-black/5 flex-1 group"
+              >
                 <Image
                   src={photo4.image}
                   alt={photo4.title ? (photo4.title[isAr ? 'ar' : 'en'] || photo4.title.en) : 'Persici community hub'}

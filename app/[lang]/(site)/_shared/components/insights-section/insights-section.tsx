@@ -210,6 +210,7 @@ export function InsightsSection({
       {resolvedBgType === 'image' && backgroundImage && (
         <>
           <div
+            data-image-bg-slot="section:insights:bgImage"
             className="absolute inset-0 bg-cover bg-center bg-no-repeat z-0"
             style={{ backgroundImage: `url(${backgroundImage})` }}
           />

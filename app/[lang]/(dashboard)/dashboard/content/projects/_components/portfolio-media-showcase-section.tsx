@@ -32,6 +32,7 @@ import {
   TbArrowForwardUp,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
@@ -870,7 +871,7 @@ export function PortfolioMediaShowcaseSection({
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-3">
                       <div>
                         <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                           {isRtl ? 'رابط ملف الفيديو (MP4 / WebM)' : 'Video File URL (MP4 / WebM)'}
@@ -924,6 +925,12 @@ export function PortfolioMediaShowcaseSection({
                             <TbPhoto className="w-3.5 h-3.5" />
                           </button>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`project:${story.slug || story.id || 'draft'}:videoPoster:${vIdx}`}
+                          imageUrl={vid.posterUrl || ''}
+                          compact
+                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                        />
                       </div>
                     </div>
                   </div>
@@ -1171,6 +1178,12 @@ export function PortfolioMediaShowcaseSection({
                           <TbPhoto className="w-3.5 h-3.5" />
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`project:${story.slug || story.id || 'draft'}:mockup:${mIdx}`}
+                        imageUrl={mockup.image}
+                        compact
+                        defaults={{ fit: 'cover', position: 'center' }}
+                      />
                     </div>
 
                     {mockup.mediaType === 'video' && (
@@ -1223,7 +1236,7 @@ export function PortfolioMediaShowcaseSection({
                   : 'Interactive App Demo Video (Optional)'}
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                   {isRtl ? 'رابط ملف الفيديو (MP4 / WebM)' : 'Demo Video URL'}
@@ -1294,6 +1307,12 @@ export function PortfolioMediaShowcaseSection({
                     <TbPhoto className="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`project:${story.slug || story.id || 'draft'}:demoPoster`}
+                  imageUrl={showcase.demoVideoPoster || ''}
+                  compact
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
           </div>
@@ -1999,7 +2018,7 @@ export function PortfolioMediaShowcaseSection({
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 gap-3.5">
             {gallery.map((img, gIdx) => (
               <div
                 key={gIdx}
@@ -2099,6 +2118,12 @@ export function PortfolioMediaShowcaseSection({
                     <TbPhoto className="w-3.5 h-3.5" />
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`project:${story.slug || story.id || 'draft'}:gallery:${gIdx}`}
+                  imageUrl={img.src}
+                  compact
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>

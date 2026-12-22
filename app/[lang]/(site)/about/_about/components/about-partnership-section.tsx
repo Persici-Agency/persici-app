@@ -107,6 +107,7 @@ export function AboutPartnershipSection({ data, lang }: AboutPartnershipSectionP
             >
               <div className="relative">
                 <ShapedImageContainer
+                  slotKey="page:about:partnership"
                   shape="sapient-tab-tl"
                   src={data.image}
                   alt={title}

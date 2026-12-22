@@ -428,7 +428,10 @@ export function SwiperWrapper<T = unknown>({
   if (!hasContent) return null;
 
   return (
-    <div className={cn('relative w-full overflow-hidden py-3', className)}>
+    <div
+      data-image-display-ignore="true"
+      className={cn('relative w-full overflow-hidden py-3', className)}
+    >
       {showTitle && title && (
         typeof title === 'string' ? (
           <p

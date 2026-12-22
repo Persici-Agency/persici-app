@@ -137,7 +137,10 @@ export function InsightsHeroSection({ lang, hero }: InsightsHeroSectionProps) {
                 <div className="absolute -inset-4 rounded-3xl bg-linear-to-tr from-persici-crimson/25 via-persici-crimson/10 to-amber-500/20 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Hero Award Image Container */}
-                <div className="relative w-[280px] h-[360px] sm:w-[340px] sm:h-[430px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-950 group-hover:scale-[1.01] transition-transform duration-500">
+                <div
+                  data-image-slot="page:insights:hero"
+                  className="relative w-[280px] h-[360px] sm:w-[340px] sm:h-[430px] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-slate-950 group-hover:scale-[1.01] transition-transform duration-500"
+                >
                   <Image
                     src={heroImageSrc}
                     alt={heroImageAlt}

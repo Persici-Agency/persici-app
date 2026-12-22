@@ -143,6 +143,7 @@ export function GrowthServicesSection({ lang, dict, content }: GrowthServicesSec
               ratingLabel={ratingText}
               size="lg"
               starsClassName="text-xl"
+              slotPrefix="page:home:growthServices"
             />
           </div>
         </div>

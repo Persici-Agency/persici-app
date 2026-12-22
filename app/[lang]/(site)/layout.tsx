@@ -6,6 +6,9 @@ import { getPublicTrackingConfig } from '@/lib/tracking-server';
 import { getCommunicationConfigFromDb } from '@/lib/communication-server';
 import { JsonLd } from '@/app/[lang]/_components/json-ld';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo/json-ld';
+import { getAllImageDisplayConfigsFromDb } from '@/lib/image-display-server';
+import { SiteImageDisplayStyles } from '@/app/[lang]/(site)/_shared/components/image-display/site-image-display-styles';
+import { SiteImageDisplayRuntime } from '@/app/[lang]/(site)/_shared/components/image-display/site-image-display-runtime';
 import type { Locale } from '@/app/[lang]/_lib/i18n';
 
 export default async function SiteLayout({
@@ -18,18 +21,22 @@ export default async function SiteLayout({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const [dict, headerNav, footerNav, trackingConfig, commConfig] = await Promise.all([
-    getDictionary(lang),
-    getHeaderNavigationFromDb(),
-    getFooterNavigationFromDb(),
-    getPublicTrackingConfig(),
-    getCommunicationConfigFromDb(),
-  ]);
+  const [dict, headerNav, footerNav, trackingConfig, commConfig, imageDisplayConfigs] =
+    await Promise.all([
+      getDictionary(lang),
+      getHeaderNavigationFromDb(),
+      getFooterNavigationFromDb(),
+      getPublicTrackingConfig(),
+      getCommunicationConfigFromDb(),
+      getAllImageDisplayConfigsFromDb(),
+    ]);
 
   const locale = lang as Locale;
 
   return (
     <>
+      <SiteImageDisplayStyles configs={imageDisplayConfigs} />
+      <SiteImageDisplayRuntime configs={imageDisplayConfigs} />
       <JsonLd data={buildOrganizationJsonLd(locale)} />
       <JsonLd data={buildWebSiteJsonLd(locale)} />
       <SiteTrackingInjector config={trackingConfig} position="body_top" lang={lang} />

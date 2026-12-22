@@ -40,6 +40,8 @@ import {
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import {
   DEFAULT_COMMUNICATION_CONFIG,
   inferSocialIconKey,
@@ -131,6 +133,7 @@ export default function CommunicationSocialPage() {
   const params = useParams<{ lang?: string }>();
   const lang = params?.lang === 'ar' ? 'ar' : 'en';
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
 
   const [config, setConfig] = useState<CommunicationSocialConfig>(DEFAULT_COMMUNICATION_CONFIG);
   const [loading, setLoading] = useState(true);
@@ -205,6 +208,16 @@ export default function CommunicationSocialPage() {
       const data = await res.json();
       if (!res.ok || !data?.success) {
         throw new Error(data?.error || `HTTP ${res.status}`);
+      }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error(
+            isRtl
+              ? 'تم حفظ البيانات لكن تعذر حفظ بعض إعدادات عرض الصور.'
+              : 'Data saved, but some image display settings failed to save.'
+          );
+        }
       }
       if (data.config) {
         setConfig(data.config);
@@ -1261,7 +1274,8 @@ export default function CommunicationSocialPage() {
                     </div>
 
                     {/* Office Photo + R2 Picker */}
-                    <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                       {office.image ? (
                         <Image
                           src={office.image}
@@ -1298,6 +1312,12 @@ export default function CommunicationSocialPage() {
                         <TbPhoto className="w-4 h-4" />
                         <span>{isRtl ? 'اختر من مكتبة R2' : 'Browse R2 Media'}</span>
                       </button>
+                    </div>
+                    <ImageDisplayControls
+                      slotKey={`communication:office:${idx}`}
+                      imageUrl={office.image}
+                      defaults={{ width: '100%', height: '224px', fit: 'cover', position: 'center' }}
+                    />
                     </div>
                   </div>
                 )}

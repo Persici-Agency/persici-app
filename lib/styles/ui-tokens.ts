@@ -24,6 +24,13 @@ export const UI_TOKENS = {
     'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200/80 whitespace-nowrap',
   mediaPillUnused:
     'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200/80 whitespace-nowrap',
+  imgControlLabel: 'block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1',
+  imgControlInput:
+    'w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-persici-crimson/20 focus:border-persici-crimson',
+  imgControlChip:
+    'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-white border border-slate-200 text-slate-700',
+  imgControlChipActive:
+    'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-persici-crimson/10 border border-persici-crimson/25 text-persici-crimson',
 } as const;
 
 export type UiTokenKey = keyof typeof UI_TOKENS;

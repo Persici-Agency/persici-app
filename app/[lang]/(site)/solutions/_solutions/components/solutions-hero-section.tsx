@@ -12,6 +12,7 @@ export interface SolutionsHeroSectionProps {
   tag?: string | { en: string; ar: string };
   secondaryTag?: string | { en: string; ar: string };
   image?: string;
+  imageSlotKey?: string;
   visual?: React.ReactNode;
   ctaText?: string | { en: string; ar: string };
   ctaHref?: string;
@@ -26,6 +27,7 @@ export function SolutionsHeroSection({
   tag,
   secondaryTag,
   image,
+  imageSlotKey,
   visual,
   ctaText,
   ctaHref,
@@ -143,7 +145,10 @@ export function SolutionsHeroSection({
         } w-full lg:w-[50%] xl:w-[52%] pointer-events-none overflow-hidden select-none`}
         aria-hidden="true"
       >
-        <div className="relative h-full w-full">
+        <div
+          data-image-slot={imageSlotKey || undefined}
+          className="relative h-full w-full"
+        >
           <Image
             src={heroImageSrc}
             alt={heroTitle}
