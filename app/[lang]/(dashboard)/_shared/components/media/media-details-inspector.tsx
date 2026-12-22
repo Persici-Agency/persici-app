@@ -43,6 +43,7 @@ export interface MediaDetailsInspectorProps {
   isRtl?: boolean;
   lang?: string;
   mode?: 'standalone' | 'picker';
+  hasBulkBar?: boolean;
 }
 
 export function MediaDetailsInspector({
@@ -58,6 +59,7 @@ export function MediaDetailsInspector({
   isRtl = false,
   lang,
   mode = 'standalone',
+  hasBulkBar = false,
 }: MediaDetailsInspectorProps) {
   const resolvedLang = lang || (isRtl ? 'ar' : 'en');
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -303,11 +305,15 @@ export function MediaDetailsInspector({
   return (
     <div
       className={`bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col h-fit ${
-        mode === 'picker' ? 'max-h-[calc(92vh-9rem)]' : 'max-h-[calc(100vh-7rem)]'
+        mode === 'picker'
+          ? hasBulkBar
+            ? 'max-h-[calc(92vh-12rem)]'
+            : 'max-h-[calc(92vh-8.5rem)]'
+          : 'max-h-[calc(100vh-7rem)]'
       } overflow-hidden`}
     >
       {/* Inspector Header */}
-      <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+      <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <span className="w-2.5 h-2.5 rounded-full bg-persici-crimson" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 truncate">
@@ -763,7 +769,7 @@ export function MediaDetailsInspector({
       </div>
 
       {/* Inspector Footer Actions */}
-      <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+      <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
         <a
           href={item.url}
           target="_blank"
