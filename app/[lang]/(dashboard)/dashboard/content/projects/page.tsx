@@ -24,6 +24,7 @@ import {
   TbTrash,
   TbSpacingVertical,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
 import type {
   ImageUploadQualityMode,
@@ -1584,7 +1585,7 @@ export default function ProjectsManagerPage() {
   });
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className={UI_TOKENS.dashboardPageContainer} dir={isRtl ? 'rtl' : 'ltr'}>
       {/* 1. Page Master Header */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
@@ -1616,7 +1617,7 @@ export default function ProjectsManagerPage() {
             href={getHref(`/${lang}/dashboard/content/projects/categories`)}
             className="flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 rounded-xl text-xs font-semibold transition-colors"
           >
-            <TbCategory className="w-4 h-4 text-persici-crimson" />
+            <TbCategory className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'التصنيفات' : 'Categories'}</span>
           </Link>
 
@@ -1630,7 +1631,7 @@ export default function ProjectsManagerPage() {
                 : 'Customize spacing across all Client Story Detail pages'
             }
           >
-            <TbSpacingVertical className="w-4 h-4 text-persici-crimson" />
+            <TbSpacingVertical className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'مسافات صفحات القصص' : 'Detail Page Spacing'}</span>
           </button>
 
@@ -1639,7 +1640,7 @@ export default function ProjectsManagerPage() {
             className="flex items-center gap-2 px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs"
             title="Edit Client Stories Hub Page Hero & Section Titles"
           >
-            <TbLayout className="w-4 h-4 text-persici-crimson" />
+            <TbLayout className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'تعديل عناوين صفحة قصص العملاء' : 'Edit Hub Page Sections'}</span>
           </Link>
 

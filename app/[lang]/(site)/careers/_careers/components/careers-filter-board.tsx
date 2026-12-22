@@ -8,6 +8,7 @@ import {
   TbBriefcase,
   TbRotateClockwise,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import {
@@ -122,7 +123,7 @@ export function CareersFilterBoard({ openings, data, lang }: CareersFilterBoardP
             {/<[a-z][\s\S]*>/i.test(subtitleText) ? (
               <div
                 className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: subtitleText }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitleText) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed">
@@ -285,7 +286,7 @@ export function CareersFilterBoard({ openings, data, lang }: CareersFilterBoardP
                         /<[a-z][\s\S]*>/i.test(jobSummary) ? (
                           <div
                             className="font-secondary text-xs sm:text-sm text-foreground/70 leading-relaxed mb-4 line-clamp-2 max-w-4xl"
-                            dangerouslySetInnerHTML={{ __html: jobSummary }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(jobSummary) }}
                           />
                         ) : (
                           <p className="font-secondary text-xs sm:text-sm text-foreground/70 leading-relaxed mb-4 line-clamp-2 max-w-4xl">

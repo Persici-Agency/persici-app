@@ -8,6 +8,8 @@ import { SolutionsVectorDiagram } from '@/app/[lang]/(site)/solutions/_solutions
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { TbPlayerPause, TbPlayerPlay } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface IndustriesOfferingsGridProps {
   offerings: IndustryOfferingItem[];
@@ -35,13 +37,13 @@ export function IndustriesOfferingsGrid({
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-persici-crimson/10 text-persici-crimson text-xs font-semibold uppercase tracking-wider mb-4">
             {badge || (isRtl ? 'القطاعات المتخصصة' : 'Target Industries')}
           </div>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -118,7 +120,7 @@ export function IndustriesOfferingsGrid({
                       {itemDesc.includes('<') && itemDesc.includes('>') ? (
                         <div
                           className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 font-normal [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                          dangerouslySetInnerHTML={{ __html: itemDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                         />
                       ) : (
                         <p className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 font-normal">

@@ -1,4 +1,5 @@
 import React from 'react';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ProseTextProps {
   content?: string;
@@ -23,7 +24,7 @@ export function ProseText({ content, fallback = '', className = '' }: ProseTextP
   return (
     <div
       className={`prose prose-sm sm:prose-base max-w-none text-foreground/80 leading-relaxed font-normal [&_p]:mb-3 [&_ul]:list-disc [&_ul]:ms-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:ms-5 [&_ol]:mb-3 [&_li]:mb-1 [&_strong]:font-semibold [&_strong]:text-foreground [&_a]:text-primary [&_a]:underline [&_blockquote]:border-s-4 [&_blockquote]:border-primary/40 [&_blockquote]:ps-4 [&_blockquote]:italic ${className}`}
-      dangerouslySetInnerHTML={{ __html: rawHtml }}
+      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(rawHtml) }}
     />
   );
 }

@@ -9,6 +9,7 @@ import {
   type ClientStoryDetailSpacingConfig,
   type StoryVideoItem,
 } from '../../../_client-stories/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { VideoPlayer } from '@shared/components/video-player';
 import { StoryGalleryShowcase } from './story-gallery-showcase';
 import {
@@ -144,7 +145,7 @@ export function StoryMediaShowcase({
                 <div
                   style={{ marginTop: `${spacingConfig.deliverablesTitleToDescGap}px` }}
                   className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic [&_u]:underline"
-                  dangerouslySetInnerHTML={{ __html: normalizedDesc }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(normalizedDesc) }}
                 />
               );
             }

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { sectionContainer, badgePill } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { AboutHeroData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutHeroSectionProps {
   data: AboutHeroData;
@@ -93,7 +94,7 @@ export function AboutHeroSection({ data, lang }: AboutHeroSectionProps) {
             {hasHtml(subtitle) ? (
               <div
                 className="font-secondary text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed font-normal max-w-3xl mb-10 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                dangerouslySetInnerHTML={{ __html: subtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
               />
             ) : (
               <p className="font-secondary text-lg sm:text-xl lg:text-2xl text-slate-600 leading-relaxed font-normal max-w-3xl mb-10">

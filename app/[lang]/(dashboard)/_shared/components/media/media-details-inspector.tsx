@@ -19,6 +19,7 @@ import {
   TbFolderPlus,
   TbLink,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   MediaItem,
   FolderOption,
@@ -382,7 +383,7 @@ export function MediaDetailsInspector({
               onClick={() => onOpenMoveCopy(item, 'move')}
               className="py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             >
-              <TbFolderShare className="w-4 h-4 text-persici-crimson" />
+              <TbFolderShare className={UI_TOKENS.crimsonIconSm} />
               <span>{isRtl ? 'نقل إلى مجلد' : 'Move to Folder'}</span>
             </button>
             <button

@@ -1,5 +1,6 @@
 import 'server-only';
 import { getDb, getCollection, COLLECTIONS } from '@/lib/mongodb';
+import { encryptSecret, decryptSecret } from '@/lib/crypto/encryption';
 import {
   AI_PROVIDER_IDS,
   MODEL_PRICING_CATALOG,
@@ -89,8 +90,17 @@ export async function getAiConfig(skipCache = false): Promise<AiSystemConfig> {
     console.warn('[ai-server] getAiConfig fallback to defaults:', err);
   }
 
-  // Hydrate empty API keys from env variables if configured on server
+  // Decrypt stored API keys in memory and hydrate empty keys from env variables
   for (const pid of AI_PROVIDER_IDS) {
+    if (normalized.providers[pid].apiKey) {
+      try {
+        normalized.providers[pid].apiKey = decryptSecret(normalized.providers[pid].apiKey);
+      } catch (decErr) {
+        console.warn(`[ai-server] Failed to decrypt stored API key for ${pid}:`, decErr);
+        normalized.providers[pid].apiKey = '';
+        normalized.providers[pid].hasApiKey = false;
+      }
+    }
     if (!normalized.providers[pid].apiKey) {
       const envKey = getEnvApiKey(pid);
       if (envKey) {
@@ -154,6 +164,19 @@ export async function saveAiConfig(
     updatedBy: updatedBy || existing.updatedBy,
   });
 
+  // Encrypt provider API keys at rest before persisting to MongoDB
+  const configForDb: AiSystemConfig = {
+    ...nextConfig,
+    providers: { ...nextConfig.providers },
+  };
+  for (const pid of AI_PROVIDER_IDS) {
+    const providerCfg = nextConfig.providers[pid];
+    configForDb.providers[pid] = {
+      ...providerCfg,
+      apiKey: providerCfg.apiKey ? encryptSecret(providerCfg.apiKey) : '',
+    };
+  }
+
   try {
     const db = await getDb();
     if (db) {
@@ -162,7 +185,7 @@ export async function saveAiConfig(
         {
           $set: {
             key: CONFIG_KEY,
-            config: nextConfig,
+            config: configForDb,
             updatedAt: new Date(),
           },
           $setOnInsert: {
@@ -1373,6 +1396,59 @@ function parseRobustJson<T = Record<string, unknown>>(rawText: string): T {
  * Executes a structured JSON generation request using the configured (or overridden) provider, model, and effect level,
  * auto-healing retired models on 404/decommissioned errors and recording token & cost telemetry in `ai_usage_logs`.
  */
+export async function enforceAiSpendCaps(): Promise<void> {
+  const dailyCapRaw = Number(process.env.AI_DAILY_SPEND_CAP_USD);
+  const monthlyCapRaw = Number(process.env.AI_MONTHLY_SPEND_CAP_USD);
+  const dailyCap = Number.isFinite(dailyCapRaw) && dailyCapRaw > 0 ? dailyCapRaw : 10;
+  const monthlyCap = Number.isFinite(monthlyCapRaw) && monthlyCapRaw > 0 ? monthlyCapRaw : 100;
+
+  try {
+    const col = await getCollection(COLLECTIONS.AI_USAGE_LOGS);
+    if (!col) return;
+
+    const now = new Date();
+    const startOfDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    const startOfMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+
+    const [dailyAgg, monthlyAgg] = await Promise.all([
+      col
+        .aggregate<{ total: number }>([
+          { $match: { createdAt: { $gte: startOfDay } } },
+          { $group: { _id: null, total: { $sum: { $ifNull: ['$estimatedCostUsd', 0] } } } },
+        ])
+        .toArray(),
+      col
+        .aggregate<{ total: number }>([
+          { $match: { createdAt: { $gte: startOfMonth } } },
+          { $group: { _id: null, total: { $sum: { $ifNull: ['$estimatedCostUsd', 0] } } } },
+        ])
+        .toArray(),
+    ]);
+
+    const dailySpend = Number(dailyAgg[0]?.total || 0);
+    const monthlySpend = Number(monthlyAgg[0]?.total || 0);
+
+    if (dailySpend >= dailyCap) {
+      throw new Error(
+        `AI spend cap reached: daily usage ($${dailySpend.toFixed(2)}) reached limit ($${dailyCap.toFixed(2)}).`
+      );
+    }
+    if (monthlySpend >= monthlyCap) {
+      throw new Error(
+        `AI spend cap reached: monthly usage ($${monthlySpend.toFixed(2)}) reached limit ($${monthlyCap.toFixed(2)}).`
+      );
+    }
+  } catch (err) {
+    if (err instanceof Error && err.message.startsWith('AI spend cap reached:')) {
+      throw err;
+    }
+    console.warn('[ai-server] Spend cap check warning:', err);
+  }
+}
+
+/**
+ * Core AI invocation pipeline with automatic model healing and spend cap checks.
+ */
 export async function generateStructuredAiJson<T = Record<string, unknown>>(params: {
   systemPrompt: string;
   userPrompt: string;
@@ -1418,6 +1494,8 @@ export async function generateStructuredAiJson<T = Record<string, unknown>>(para
       `No API key configured for ${provider}. Please add your ${provider} API key in Dashboard -> AI Studio & Models.`
     );
   }
+
+  await enforceAiSpendCaps();
 
   const startedAt = Date.now();
   let rawText = '';

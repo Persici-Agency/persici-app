@@ -4,6 +4,9 @@ import { Header, Footer, FloatingAppointmentWidget, SiteTrackingInjector, AdminT
 import { getHeaderNavigationFromDb, getFooterNavigationFromDb } from '@/lib/navigation-server';
 import { getPublicTrackingConfig } from '@/lib/tracking-server';
 import { getCommunicationConfigFromDb } from '@/lib/communication-server';
+import { JsonLd } from '@/app/[lang]/_components/json-ld';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo/json-ld';
+import type { Locale } from '@/app/[lang]/_lib/i18n';
 
 export default async function SiteLayout({
   children,
@@ -23,8 +26,12 @@ export default async function SiteLayout({
     getCommunicationConfigFromDb(),
   ]);
 
+  const locale = lang as Locale;
+
   return (
     <>
+      <JsonLd data={buildOrganizationJsonLd(locale)} />
+      <JsonLd data={buildWebSiteJsonLd(locale)} />
       <SiteTrackingInjector config={trackingConfig} position="body_top" lang={lang} />
       <AdminTopBar lang={lang} />
       <Header lang={lang} dict={dict} navData={headerNav} />

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { fetchProjectsList } from '../services';
 import { sectionContainer, sectionPaddingY } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 function resolveLoc(val: unknown, isAr: boolean): string {
   if (!val) return '';
@@ -57,7 +58,7 @@ export async function WorkGridSection({ lang }: { lang: string }) {
                 {description.includes('<') && description.includes('>') ? (
                   <div
                     className="mt-2 text-xs leading-relaxed text-foreground/70 sm:text-sm [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                    dangerouslySetInnerHTML={{ __html: description }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
                   />
                 ) : (
                   <p className="mt-2 text-xs leading-relaxed text-foreground/70 sm:text-sm">

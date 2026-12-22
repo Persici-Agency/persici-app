@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { resolveBilingualText, type ClientStoryDetail } from '../types';
 import { TbArrowRight, TbArrowLeft, TbTrendingUp } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ClientStoriesCardProps {
   story: ClientStoryDetail;
@@ -80,7 +81,7 @@ export function ClientStoriesCard({ story, lang, className = '' }: ClientStories
             return (
               <div
                 className="mt-3 text-sm text-slate-600 leading-relaxed line-clamp-3 [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic [&_u]:underline"
-                dangerouslySetInnerHTML={{ __html: normalizedSummary }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(normalizedSummary) }}
               />
             );
           }

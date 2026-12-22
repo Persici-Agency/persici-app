@@ -4,6 +4,7 @@ import React from 'react';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp, CountUp, HomeButton } from '@shared';
 import type { CareersHubData } from '../data/careers.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface CareersHeroSectionProps {
   data: CareersHubData['hero'];
@@ -44,7 +45,7 @@ export function CareersHeroSection({ data, lang }: CareersHeroSectionProps) {
             {/<[a-z][\s\S]*>/i.test(data.description[isAr ? 'ar' : 'en'] || '') ? (
               <div
                 className="font-secondary text-base sm:text-lg lg:text-xl text-foreground/70 leading-relaxed max-w-3xl mx-auto mb-10 sm:mb-12"
-                dangerouslySetInnerHTML={{ __html: data.description[isAr ? 'ar' : 'en'] }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.description[isAr ? 'ar' : 'en']) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg lg:text-xl text-foreground/70 leading-relaxed max-w-3xl mx-auto mb-10 sm:mb-12">

@@ -6,6 +6,7 @@ import type { SolutionsPageContent, ReviewItem } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { reviewsList } from '@shared/data';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ClientReviewSectionProps {
   content?: SolutionsPageContent;
@@ -241,7 +242,7 @@ export function ClientReviewSection({
           {/<[a-z][\s\S]*>/i.test(cleanQuoteText) ? (
             <blockquote
               className="font-mono ltr:border-l-4 rtl:border-r-4 border-persici-crimson ltr:pl-4 rtl:pr-4 text-xl sm:text-2xl lg:text-2xl font-normal sm:font-medium tracking-tight text-slate-900 leading-relaxed text-left rtl:text-right"
-              dangerouslySetInnerHTML={{ __html: `&ldquo;${cleanQuoteText}&rdquo;` }}
+              dangerouslySetInnerHTML={{ __html: `&ldquo;${sanitizeCmsHtml(cleanQuoteText)}&rdquo;` }}
             />
           ) : (
             <blockquote className="font-mono ltr:border-l-4 rtl:border-r-4 border-persici-crimson ltr:pl-4 rtl:pr-4 text-xl sm:text-2xl lg:text-2xl font-normal sm:font-medium tracking-tight text-slate-900 leading-relaxed text-left rtl:text-right">

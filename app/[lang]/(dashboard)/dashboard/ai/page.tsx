@@ -19,6 +19,7 @@ import {
   TbBolt,
   TbChartBar,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   AI_PROVIDER_IDS,
   AI_PROVIDERS_META,
@@ -342,7 +343,7 @@ export default function AiStudioSettingsPage({
   const dailyPct = dailyLimit > 0 ? Math.min(100, Math.round((dailyUsed / dailyLimit) * 100)) : 0;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className={UI_TOKENS.dashboardPageContainer} dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Toast Notification */}
       {toast && (
         <div
@@ -372,7 +373,7 @@ export default function AiStudioSettingsPage({
                 : 'Persici Intelligence • Multi-Provider AI Studio'}
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isRtl
               ? 'إعدادات الذكاء الاصطناعي، النماذج، والرصيد'
               : 'AI Provider Settings, Auto-Models & Credit Telemetry'}
@@ -722,7 +723,7 @@ export default function AiStudioSettingsPage({
               <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                    <TbKey className="w-4 h-4 text-persici-crimson" />
+                    <TbKey className={UI_TOKENS.crimsonIconSm} />
                     <span>
                       {isRtl
                         ? `4. مفتاح الربط API Key (${activeProviderMeta.shortName})`
@@ -948,7 +949,7 @@ export default function AiStudioSettingsPage({
         <div className="lg:col-span-4 space-y-4">
           <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
-              <TbChartBar className="w-4 h-4 text-persici-crimson" />
+              <TbChartBar className={UI_TOKENS.crimsonIconSm} />
               <span>{isRtl ? 'مقارنة جميع المنصات الست' : 'All 6 Supported AI Platforms'}</span>
             </h3>
 

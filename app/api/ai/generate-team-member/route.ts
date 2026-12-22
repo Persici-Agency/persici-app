@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
 import { generateStructuredAiJson } from '@/lib/ai-server';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import type { AiEffectLevel, AiProviderId } from '@/lib/ai-types';
 import {
   normalizeTeamBlock,
@@ -41,6 +42,17 @@ export async function POST(request: NextRequest) {
     const user = await getSessionUser();
     if (!user || !isRoleAllowed(user.role, ['admin', 'editor', 'author', 'hr'])) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 403 });
+    }
+
+    const rate = checkRateLimit('ai-team-member', `${user.id || user.email}:${getClientIp(request)}`, {
+      limit: 20,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Rate limit exceeded. Please wait before generating again.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
     }
 
     const body = (await request.json().catch(() => ({}))) as GenerateTeamRequestBody;

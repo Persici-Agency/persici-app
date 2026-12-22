@@ -13,6 +13,7 @@ import {
   TbAlertCircle,
   TbKey,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export default function SettingsPage({
   params,
@@ -99,14 +100,14 @@ export default function SettingsPage({
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-persici-crimson mb-1">
             <span>System Preferences</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">System & Security Settings</h1>
+          <h1 className={UI_TOKENS.dashboardPageHeading}>System & Security Settings</h1>
           <p className="text-sm text-slate-500 mt-1">
             Configure administrative credentials, review cloud connectivity, and purge production ISR caches.
           </p>

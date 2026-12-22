@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { ContactChannelItem, LocalizedString } from '../data/contact.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface ContactDirectChannelsSectionProps {
   channels: ContactChannelItem[];
@@ -59,7 +60,7 @@ export function ContactDirectChannelsSection({
             {hasHtml(sectionSubtitle) ? (
               <div
                 className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: sectionSubtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(sectionSubtitle) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -103,7 +104,7 @@ export function ContactDirectChannelsSection({
                     {hasHtml(chDesc) ? (
                       <div
                         className="font-secondary text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6 [&_a]:text-persici-crimson [&_a]:underline"
-                        dangerouslySetInnerHTML={{ __html: chDesc }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(chDesc) }}
                       />
                     ) : (
                       <p className="font-secondary text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">

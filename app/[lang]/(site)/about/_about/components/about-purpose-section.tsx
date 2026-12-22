@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp, CountUp } from '@shared';
 import type { AboutPurposeData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutPurposeSectionProps {
   data: AboutPurposeData;
@@ -39,7 +40,7 @@ export function AboutPurposeSection({ data, lang }: AboutPurposeSectionProps) {
             {hasHtml(desc1) ? (
               <div
                 className="font-secondary text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed font-normal max-w-3xl mx-auto mb-4 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                dangerouslySetInnerHTML={{ __html: desc1 }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc1) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed font-normal max-w-3xl mx-auto mb-4">
@@ -53,7 +54,7 @@ export function AboutPurposeSection({ data, lang }: AboutPurposeSectionProps) {
               {hasHtml(desc2) ? (
                 <div
                   className="font-secondary text-sm sm:text-base text-slate-500 leading-relaxed font-normal max-w-2xl mx-auto [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                  dangerouslySetInnerHTML={{ __html: desc2 }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(desc2) }}
                 />
               ) : (
                 <p className="font-secondary text-sm sm:text-base text-slate-500 leading-relaxed font-normal max-w-2xl mx-auto">

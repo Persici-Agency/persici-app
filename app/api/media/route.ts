@@ -22,139 +22,25 @@ import {
 } from '@/lib/media-url-sync';
 import { buildMergedFoldersList } from '@/lib/media-folders';
 import {
+  BLOCKED_UPLOAD_EXTENSIONS,
+  validateFileMagicBytes,
+  isSvgSafe,
+} from '@/lib/security/upload-validation';
+import {
   normalizeFolderPath,
   type MediaItem,
-  type MediaType,
   type MediaUrlSyncReport,
 } from '@/app/[lang]/(dashboard)/_shared/components/media/types';
+import {
+  type MediaDbRecord,
+  detectMediaType,
+  extractFolderFromKey,
+  buildHydratedMediaItem,
+  mergeSyncReports,
+} from '@/lib/media/media-helpers';
 import path from 'node:path';
 
 export const runtime = 'nodejs';
-
-interface MediaDbRecord {
-  _id?: unknown;
-  key?: string;
-  url?: string;
-  filename?: string;
-  size?: number;
-  lastModified?: Date | string;
-  mediaType?: MediaType;
-  format?: string;
-  thumbnailUrl?: string | null;
-  alt?: string;
-  title?: string;
-  caption?: string;
-  folder?: string;
-  uploadedBy?: string;
-  width?: number;
-  height?: number;
-}
-
-function detectMediaType(keyOrFilename: string, mime?: string): MediaType {
-  if (mime) {
-    if (mime.startsWith('image/')) return 'image';
-    if (mime.startsWith('video/')) return 'video';
-    if (mime.startsWith('audio/')) return 'audio';
-    if (
-      mime.includes('pdf') ||
-      mime.includes('word') ||
-      mime.includes('officedocument') ||
-      mime.includes('text') ||
-      mime.includes('sheet') ||
-      mime.includes('presentation') ||
-      mime.includes('document')
-    ) {
-      return 'document';
-    }
-    if (mime.includes('zip') || mime.includes('compressed') || mime.includes('tar') || mime.includes('archive')) {
-      return 'archive';
-    }
-  }
-
-  const ext = path.extname(keyOrFilename).toLowerCase().replace(/^\./, '');
-  if (['jpg', 'jpeg', 'png', 'webp', 'avif', 'svg', 'gif', 'bmp', 'ico', 'tif', 'tiff'].includes(ext)) {
-    return 'image';
-  }
-  if (['mp4', 'webm', 'mov', 'avi', 'mkv', 'ogv', 'm4v', '3gp'].includes(ext)) {
-    return 'video';
-  }
-  if (['mp3', 'wav', 'ogg', 'aac', 'm4a', 'flac', 'wma', 'aiff'].includes(ext)) {
-    return 'audio';
-  }
-  if (['pdf', 'doc', 'docx', 'txt', 'csv', 'xls', 'xlsx', 'ppt', 'pptx', 'rtf', 'odt', 'ods', 'odp'].includes(ext)) {
-    return 'document';
-  }
-  if (['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz'].includes(ext)) {
-    return 'archive';
-  }
-  return 'other';
-}
-
-function extractFolderFromKey(key: string): string {
-  return key.includes('/') ? key.substring(0, key.lastIndexOf('/')) : '';
-}
-
-function buildHydratedMediaItem(
-  key: string,
-  url: string,
-  size: number,
-  lastModified: Date | string | undefined,
-  meta: MediaDbRecord = {}
-): MediaItem {
-  const detected = detectMediaType(key);
-  const ext = path.extname(key).toLowerCase().replace(/^\./, '');
-  const filename = path.basename(key);
-  const physicalFolder = extractFolderFromKey(key);
-  const effectiveFolder =
-    typeof meta.folder === 'string' && meta.folder !== '' ? meta.folder : physicalFolder;
-
-  return {
-    key,
-    url,
-    filename: (meta.filename || filename) as string,
-    size,
-    lastModified,
-    mediaType: meta.mediaType || detected,
-    format: meta.format || ext || 'file',
-    thumbnailUrl: meta.thumbnailUrl || (detected === 'image' ? url : null),
-    alt: (meta.alt || '') as string,
-    title: (meta.title || '') as string,
-    caption: (meta.caption || '') as string,
-    folder: effectiveFolder,
-    physicalFolder,
-    isVirtualFolder: Boolean(meta.folder && meta.folder !== physicalFolder),
-    uploadedBy: (meta.uploadedBy || '') as string,
-    width: meta.width || undefined,
-    height: meta.height || undefined,
-  };
-}
-
-function mergeSyncReports(reports: MediaUrlSyncReport[]): {
-  updatedDocumentsCount: number;
-  totalReplacements: number;
-  updatedCollections: Array<{ collection: string; count: number }>;
-} {
-  const colCounts = new Map<string, number>();
-  let updatedDocumentsCount = 0;
-  let totalReplacements = 0;
-
-  for (const r of reports) {
-    updatedDocumentsCount += r.updatedDocumentsCount;
-    totalReplacements += r.totalReplacements;
-    for (const c of r.updatedCollections) {
-      colCounts.set(c.collection, (colCounts.get(c.collection) || 0) + c.count);
-    }
-  }
-
-  return {
-    updatedDocumentsCount,
-    totalReplacements,
-    updatedCollections: Array.from(colCounts.entries()).map(([collection, count]) => ({
-      collection,
-      count,
-    })),
-  };
-}
 
 /**
  * GET /api/media
@@ -163,6 +49,14 @@ function mergeSyncReports(reports: MediaUrlSyncReport[]): {
  */
 export async function GET(request: NextRequest) {
   try {
+    const authUser = await getSessionUser();
+    if (!authUser || !isRoleAllowed(authUser.role, ['admin', 'editor', 'author', 'media buying', 'hr'])) {
+      return NextResponse.json(
+        { error: 'Unauthorized. An authenticated dashboard session is required.' },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(request.url);
     const usagesFor = searchParams.get('usagesFor');
 
@@ -327,7 +221,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('[API /api/media GET] Error:', error);
     return NextResponse.json(
-      { error: 'Failed to retrieve media items', details: String(error) },
+      { error: 'Failed to retrieve media items' },
       { status: 500 }
     );
   }
@@ -376,9 +270,39 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'No file was provided in the request.' }, { status: 400 });
     }
 
+    const fileExt = path.extname(file.name).toLowerCase();
+    if (BLOCKED_UPLOAD_EXTENSIONS.has(fileExt)) {
+      return NextResponse.json(
+        { error: `File extension "${fileExt}" is not permitted.` },
+        { status: 415 }
+      );
+    }
+
+    const mediaType = detectMediaType(file.name, file.type);
+    const maxBytes = mediaType === 'video' || mediaType === 'archive' ? 50 * 1024 * 1024 : 15 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      return NextResponse.json(
+        { error: `Uploaded file exceeds the ${Math.round(maxBytes / (1024 * 1024))}MB limit.` },
+        { status: 413 }
+      );
+    }
+
     const arrayBuffer = await file.arrayBuffer();
     const fileBuffer = Buffer.from(arrayBuffer);
-    const mediaType = detectMediaType(file.name, file.type);
+
+    if (fileExt === '.svg' && !isSvgSafe(fileBuffer)) {
+      return NextResponse.json(
+        { error: 'SVG file rejected because it contains active scripts or unsafe markup.' },
+        { status: 400 }
+      );
+    }
+
+    if (!validateFileMagicBytes(fileBuffer, fileExt)) {
+      return NextResponse.json(
+        { error: 'File content does not match the declared file extension.' },
+        { status: 415 }
+      );
+    }
 
     let uploadResult: {
       url: string;
@@ -466,7 +390,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('[API /api/media POST] Error:', error);
     return NextResponse.json(
-      { error: 'Failed to process and upload asset', details: String(error) },
+      { error: 'Failed to process and upload asset' },
       { status: 500 }
     );
   }
@@ -1052,7 +976,7 @@ export async function PUT(request: NextRequest) {
   } catch (error) {
     console.error('[API /api/media PUT] Error:', error);
     return NextResponse.json(
-      { error: 'Failed to update media item', details: String(error) },
+      { error: 'Failed to update media item' },
       { status: 500 }
     );
   }

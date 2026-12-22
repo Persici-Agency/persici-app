@@ -9,6 +9,7 @@ import { InsightsInfiniteGrid } from './insights-infinite-grid';
 import { InsightsBlogNewsletterSection } from './insights-blog-newsletter-section';
 import { FadeUp } from '@shared/components';
 import { HomeContactSection } from '../../../_home/components/home-contact-section';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightsHubViewProps {
   insights: InsightDetail[];
@@ -71,7 +72,7 @@ export function InsightsHubView({
                   {isSubtitleHtml ? (
                     <div
                       className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto [&_p]:mb-2 [&_p:last-child]:mb-0"
-                      dangerouslySetInnerHTML={{ __html: exploreSubtitle }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(exploreSubtitle) }}
                     />
                   ) : (
                     <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">

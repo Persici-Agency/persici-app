@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter, useSearchParams, useParams } from 'next/navigation';
 import { TbLock, TbMail, TbArrowRight, TbEye, TbEyeOff, TbShieldCheck } from 'react-icons/tb';
 import { Logo } from '@dashboard-shared/components';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export default function DashboardLoginPage() {
   const router = useRouter();
@@ -141,12 +142,12 @@ export default function DashboardLoginPage() {
               >
                 {showPassword ? (
                   <>
-                    <TbEyeOff className="w-4 h-4 text-persici-crimson" />
+                    <TbEyeOff className={UI_TOKENS.crimsonIconSm} />
                     <span>Hide</span>
                   </>
                 ) : (
                   <>
-                    <TbEye className="w-4 h-4 text-persici-crimson" />
+                    <TbEye className={UI_TOKENS.crimsonIconSm} />
                     <span>Show</span>
                   </>
                 )}

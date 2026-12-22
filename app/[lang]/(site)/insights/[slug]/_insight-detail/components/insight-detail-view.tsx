@@ -9,6 +9,7 @@ import { InsightStickyRailNav } from './insight-sticky-rail-nav';
 import { InsightAiOverview } from './insight-ai-overview';
 import { InsightFeedbackWidget } from './insight-feedback-widget';
 import { HomeContactSection } from '../../../../_home/components/home-contact-section';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightDetailViewProps {
   insight: InsightDetail;
@@ -91,7 +92,7 @@ export function InsightDetailView({
                           <div
                             key={pIdx}
                             className="[&_p]:mb-4 [&_p:last-child]:mb-0 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6"
-                            dangerouslySetInnerHTML={{ __html: para }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(para) }}
                           />
                         ) : (
                           <p key={pIdx}>{para}</p>
@@ -105,7 +106,7 @@ export function InsightDetailView({
                         {/<[a-z][\s\S]*>/i.test(callout) ? (
                           <div
                             className="font-serif italic text-base sm:text-lg text-slate-900 leading-relaxed [&_p]:mb-0"
-                            dangerouslySetInnerHTML={{ __html: callout }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(callout) }}
                           />
                         ) : (
                           <p className="font-serif italic text-base sm:text-lg text-slate-900 leading-relaxed">
@@ -124,7 +125,7 @@ export function InsightDetailView({
                             {/<[a-z][\s\S]*>/i.test(item) ? (
                               <span
                                 className="leading-relaxed"
-                                dangerouslySetInnerHTML={{ __html: item }}
+                                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(item) }}
                               />
                             ) : (
                               <span className="leading-relaxed">{item}</span>

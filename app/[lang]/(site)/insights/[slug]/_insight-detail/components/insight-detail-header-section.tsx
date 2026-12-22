@@ -19,6 +19,7 @@ import {
   TbBrandX,
   TbBrandFacebook,
 } from 'react-icons/tb';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightDetailHeaderSectionProps {
   insight: InsightDetail;
@@ -254,7 +255,7 @@ export function InsightDetailHeaderSection({
               {isSubtitleHtml ? (
                 <div
                   className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-                  dangerouslySetInnerHTML={{ __html: subtitle }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
                 />
               ) : (
                 <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">

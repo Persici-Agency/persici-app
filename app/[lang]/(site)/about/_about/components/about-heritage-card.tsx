@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { AboutHeritageData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutHeritageCardProps {
   data: AboutHeritageData;
@@ -52,7 +53,7 @@ export function AboutHeritageCard({ data, lang }: AboutHeritageCardProps) {
                 {hasHtml(description) ? (
                   <div
                     className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl mb-10 [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                    dangerouslySetInnerHTML={{ __html: description }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
                   />
                 ) : (
                   <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl mb-10">

@@ -8,50 +8,27 @@ import {
   GATE_COOKIE_NAME,
 } from '@/lib/auth/jwt';
 import type { UserRole } from '@/lib/auth/rbac';
+import { checkRateLimit, resetRateLimit, getClientIp } from '@/lib/security/rate-limit';
 
 export const runtime = 'nodejs';
 
-// Simple in-memory rate limiter for login brute-force prevention
-const loginAttempts = new Map<string, { count: number; firstAttempt: number }>();
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_WINDOW = 15 * 60 * 1000; // 15 minutes
 
-function checkRateLimit(ip: string): { allowed: boolean; remainingWait?: number } {
-  const now = Date.now();
-  const record = loginAttempts.get(ip);
-  if (!record) {
-    loginAttempts.set(ip, { count: 1, firstAttempt: now });
-    return { allowed: true };
-  }
-
-  if (now - record.firstAttempt > LOCKOUT_WINDOW) {
-    loginAttempts.set(ip, { count: 1, firstAttempt: now });
-    return { allowed: true };
-  }
-
-  if (record.count >= MAX_ATTEMPTS) {
-    const remainingWait = Math.ceil((LOCKOUT_WINDOW - (now - record.firstAttempt)) / 1000 / 60);
-    return { allowed: false, remainingWait };
-  }
-
-  record.count += 1;
-  return { allowed: true };
-}
-
-function resetRateLimit(ip: string) {
-  loginAttempts.delete(ip);
-}
-
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    const rateCheck = checkRateLimit(ip);
+    const ip = getClientIp(request);
+    const rateCheck = checkRateLimit('auth-login', ip, {
+      limit: MAX_ATTEMPTS,
+      windowMs: LOCKOUT_WINDOW,
+    });
     if (!rateCheck.allowed) {
+      const waitMinutes = Math.max(1, Math.ceil(rateCheck.retryAfterSeconds / 60));
       return NextResponse.json(
         {
-          error: `Too many failed login attempts. Please try again in ${rateCheck.remainingWait} minutes.`,
+          error: `Too many failed login attempts. Please try again in ${waitMinutes} minutes.`,
         },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rateCheck.retryAfterSeconds) } }
       );
     }
 
@@ -98,7 +75,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Login successful — reset rate limiter
-    resetRateLimit(ip);
+    resetRateLimit('auth-login', ip);
 
     // Update lastLogin in MongoDB
     await db.collection(COLLECTIONS.USERS).updateOne(

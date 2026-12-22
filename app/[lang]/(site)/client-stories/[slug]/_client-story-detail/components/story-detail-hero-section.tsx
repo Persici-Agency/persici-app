@@ -4,6 +4,7 @@ import {
   resolveBilingualText,
   type ClientStoryDetail,
 } from '../../../_client-stories/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer } from '@shared/constants';
 import { TbChevronRight, TbChevronLeft, TbBriefcase } from 'react-icons/tb';
 
@@ -89,7 +90,7 @@ export function StoryDetailHeroSection({ story, lang }: StoryDetailHeroSectionPr
                 return (
                   <div
                     className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal max-w-4xl [&_p]:inline [&_strong]:font-semibold [&_strong]:text-slate-800 [&_b]:font-semibold [&_b]:text-slate-800 [&_em]:italic [&_i]:italic [&_u]:underline"
-                    dangerouslySetInnerHTML={{ __html: normalizedLead }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(normalizedLead) }}
                   />
                 );
               }

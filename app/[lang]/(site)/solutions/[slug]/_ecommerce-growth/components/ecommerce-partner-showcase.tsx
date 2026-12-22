@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { VideoPlayer } from '@shared/components/video-player';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface EcommercePartnerItem {
   name: string;
@@ -47,16 +49,16 @@ export function EcommercePartnerShowcase({
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase bg-red-50 text-persici-crimson border border-red-100 mb-4">
             {badge}
           </span>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {/<[a-z][\s\S]*>/i.test(description || '') ? (
             <div
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: description }}
+              className={UI_TOKENS.sectionSubtitleRich}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(description) }}
             />
           ) : (
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className={UI_TOKENS.sectionSubtitleSlate}>
               {description}
             </p>
           )}

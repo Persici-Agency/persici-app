@@ -5,23 +5,11 @@ import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { sendContactFormNotification } from '@/lib/email';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
+import { contactLeadSchema } from '@/lib/validation/leads';
 import type { ContactFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
-
-// Simple submission rate limiter per IP: max 6 requests per 10 minutes
-const submissionIps = new Map<string, { count: number; timestamp: number }>();
-function checkSubmissionRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = submissionIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    submissionIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 6) return false;
-  record.count += 1;
-  return true;
-}
 
 function sanitizeAttribution(raw: unknown): LeadAttributionInfo | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
@@ -123,41 +111,49 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkSubmissionRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('contact-submit', ip, { limit: 6, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a few minutes before submitting again.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 
-    const body = (await request.json().catch(() => null)) as
-      | (ContactFormData & { recaptchaToken?: string; attribution?: unknown })
-      | null;
-
-    if (!body || !body.email || !body.name) {
-      return NextResponse.json(
-        { error: 'Name and email are required fields.' },
-        { status: 400 }
-      );
+    const rawBody = await request.json().catch(() => null);
+    const parsed = contactLeadSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message || 'Invalid contact inquiry payload.';
+      return NextResponse.json({ error: firstIssue }, { status: 400 });
     }
+    const body = parsed.data;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address.' },
-        { status: 400 }
-      );
-    }
-
-    // Optional server-side reCAPTCHA verification if token provided and secret configured
+    // Fail-closed server-side reCAPTCHA verification when secret is configured
     const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
-    if (recaptchaSecret && body.recaptchaToken) {
-      try {
-        const verifyRes = await fetch(
-          `https://www.google.com/recaptcha/api/siteverify?secret=${recaptchaSecret}&response=${body.recaptchaToken}`,
-          { method: 'POST' }
+    if (recaptchaSecret) {
+      const recaptchaToken = (body.recaptchaToken || '').trim();
+      if (!recaptchaToken) {
+        return NextResponse.json(
+          { error: 'reCAPTCHA verification is required.' },
+          { status: 400 }
         );
+      }
+      try {
+        const verifyBody = new URLSearchParams({
+          secret: recaptchaSecret,
+          response: recaptchaToken,
+        });
+        const verifyRes = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: verifyBody.toString(),
+        });
+        if (!verifyRes.ok) {
+          return NextResponse.json(
+            { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+            { status: 503 }
+          );
+        }
         const verifyData = await verifyRes.json();
         if (!verifyData.success) {
           return NextResponse.json(
@@ -167,19 +163,23 @@ export async function POST(request: NextRequest) {
         }
       } catch (recaptchaErr) {
         console.warn('[API /api/contact] reCAPTCHA verify warning:', recaptchaErr);
+        return NextResponse.json(
+          { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+          { status: 503 }
+        );
       }
     }
 
     const contactData: ContactFormData = {
-      name: body.name.trim().slice(0, 100),
-      email: body.email.trim().toLowerCase().slice(0, 150),
-      message: (body.message || '').trim().slice(0, 3000),
-      phone: (body.phone || '').trim().slice(0, 50),
-      subject: (body.subject || 'General Inquiry').trim().slice(0, 200),
-      company: (body.company || '').trim().slice(0, 150),
-      country: (body.country || '').trim().slice(0, 100),
-      jobTitle: (body.jobTitle || '').trim().slice(0, 100),
-      reason: (body.reason || '').trim().slice(0, 100),
+      name: body.name,
+      email: body.email.toLowerCase(),
+      message: body.message,
+      phone: body.phone,
+      subject: body.subject || 'General Inquiry',
+      company: body.company,
+      country: body.country,
+      jobTitle: body.jobTitle,
+      reason: body.reason,
       attribution: sanitizeAttribution(body.attribution),
     };
 

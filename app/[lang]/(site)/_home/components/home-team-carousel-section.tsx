@@ -7,6 +7,7 @@ import { FadeUp } from '@shared';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { getMemberFullName, type TeamMemberDetail } from '@/lib/team-types';
 import type { HomeTeamSectionContent } from '@shared/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface HomeTeamCarouselSectionProps {
   lang: string;
@@ -163,7 +164,7 @@ export function HomeTeamCarouselSection({
       {/* SEO Structured Data for Persici Team Specialists */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
 
       {/* Subtle Ambient Decoration */}
@@ -189,7 +190,7 @@ export function HomeTeamCarouselSection({
               {/<[a-z][\s\S]*>/i.test(subtitle) ? (
                 <div
                   className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl [&_p]:mb-1.5 [&_p:last-child]:mb-0"
-                  dangerouslySetInnerHTML={{ __html: subtitle }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
                 />
               ) : (
                 <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl">

@@ -8,6 +8,7 @@ import {
   type ClientStoryDetail,
   type ClientStoryDetailSpacingConfig,
 } from '../../../_client-stories/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer } from '@shared/constants';
 import { CountUp } from '@shared/components/count-up';
 import { StoryHeroImageSlider, type StoryHeroSlideItem } from './story-hero-image-slider';
@@ -130,7 +131,7 @@ export function StorySummaryStatsSection({
                 {isHtmlSummary ? (
                   <span
                     className="inline [&_p]:inline [&_div]:inline [&_strong]:font-semibold [&_strong]:text-slate-800 [&_b]:font-semibold [&_b]:text-slate-800 [&_em]:italic [&_i]:italic [&_u]:underline"
-                    dangerouslySetInnerHTML={{ __html: displaySummary }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(displaySummary) }}
                   />
                 ) : (
                   <span>{displaySummary}</span>
