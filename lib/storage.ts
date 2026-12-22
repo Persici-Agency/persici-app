@@ -96,9 +96,9 @@ export async function optimizeImageBuffer(
   const mode: ImageQualityMode = options.qualityMode || 'high-webp';
   const isHighQuality = mode === 'high-webp';
 
-  const maxWidth = options.maxWidth ?? (isHighQuality ? 3840 : 1920);
-  const maxHeight = options.maxHeight ?? (isHighQuality ? 16380 : 1920);
-  const quality = options.quality ?? (isHighQuality ? 94 : 75);
+  const maxWidth = options.maxWidth ?? (isHighQuality ? 3840 : 2560);
+  const maxHeight = options.maxHeight ?? (isHighQuality ? 16380 : 2560);
+  const quality = options.quality ?? (isHighQuality ? 94 : 88);
 
   let pipeline = sharp(inputBuffer).rotate(); // auto-orient based on EXIF
 
@@ -114,7 +114,7 @@ export async function optimizeImageBuffer(
   const outputBuffer = await pipeline
     .webp({
       quality,
-      alphaQuality: isHighQuality ? 100 : 85,
+      alphaQuality: isHighQuality ? 100 : 95,
       smartSubsample: isHighQuality,
       effort: 6,
     })

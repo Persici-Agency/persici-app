@@ -31,6 +31,7 @@ import {
   TbGauge,
   TbArrowForwardUp,
 } from 'react-icons/tb';
+import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
@@ -902,6 +903,7 @@ export function PortfolioMediaShowcaseSection({
                           {isRtl ? 'صورة الغلاف (Poster WebP)' : 'Cut Poster URL'}
                         </label>
                         <div className="flex gap-2">
+                          <ImagePreviewThumb src={vid.posterUrl || ''} size="sm" />
                           <input
                             type="text"
                             value={vid.posterUrl || ''}
@@ -1148,6 +1150,7 @@ export function PortfolioMediaShowcaseSection({
                         {isRtl ? 'رابط ملف الصورة / GIF' : 'Image / Full-Motion GIF Asset URL'}
                       </label>
                       <div className="flex gap-2">
+                        <ImagePreviewThumb src={mockup.image} size="sm" />
                         <input
                           type="text"
                           value={mockup.image}
@@ -1261,6 +1264,7 @@ export function PortfolioMediaShowcaseSection({
                   {isRtl ? 'صورة غلاف الفيديو (اختياري)' : 'Demo Video Poster URL (Optional)'}
                 </label>
                 <div className="flex gap-2">
+                  <ImagePreviewThumb src={showcase.demoVideoPoster || ''} size="sm" />
                   <input
                     type="text"
                     value={showcase.demoVideoPoster || ''}

@@ -285,7 +285,11 @@ export function MediaDetailsInspector({
   );
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col h-full overflow-hidden">
+    <div
+      className={`bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col h-fit ${
+        mode === 'picker' ? 'max-h-[calc(92vh-9rem)]' : 'max-h-[calc(100vh-7rem)]'
+      } overflow-hidden`}
+    >
       {/* Inspector Header */}
       <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
         <div className="flex items-center gap-2 min-w-0">
@@ -304,7 +308,7 @@ export function MediaDetailsInspector({
       </div>
 
       {/* Inspector Body Scrollable */}
-      <div className="p-5 overflow-y-auto space-y-5 flex-1 text-xs">
+      <div className="p-5 overflow-y-auto scrollbar-thin space-y-5 min-h-0 text-xs">
         {/* Interactive Thumbnail Preview Canvas */}
         <div
           onClick={() => onOpenPreview(item)}

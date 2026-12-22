@@ -101,6 +101,7 @@ export function MediaStorageBrowser({
   // Selection, Bulk Multi-Select, Modals & Inspector
   const [selectedItem, setSelectedItem] = useState<MediaItem | null>(null);
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
   const [selectedItemsMap, setSelectedItemsMap] = useState<Record<string, MediaItem>>({});
   const [previewItem, setPreviewItem] = useState<MediaItem | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -393,6 +394,78 @@ export function MediaStorageBrowser({
       alert('Failed to delete folder.');
     } finally {
       setDeletingFolderId(null);
+    }
+  };
+
+  const handleBulkDeleteSelected = async () => {
+    if (selectedKeys.length === 0 || bulkDeleting) return;
+    const count = selectedKeys.length;
+    const confirmMsg = isRtl
+      ? `هل أنت متأكد من حذف ${count} ملف نهائيًا من Cloudflare R2 وقاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.`
+      : `Are you sure you want to permanently delete ${count} selected file(s) from Cloudflare R2 and the database? This cannot be undone.`;
+    if (!confirm(confirmMsg)) return;
+
+    setBulkDeleting(true);
+    try {
+      const res = await fetch('/api/media', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ keys: selectedKeys }),
+      });
+      const data = await res.json();
+      const deletedList: string[] = Array.isArray(data.deletedKeys) ? data.deletedKeys : [];
+      const failedList: Array<{ key: string }> = Array.isArray(data.failedKeys) ? data.failedKeys : [];
+
+      if (deletedList.length > 0) {
+        const deletedSet = new Set(deletedList);
+        setItems((prev) => prev.filter((x) => !deletedSet.has(x.key)));
+        setSelectedKeys((prev) => prev.filter((k) => !deletedSet.has(k)));
+        if (selectedItem && deletedSet.has(selectedItem.key)) setSelectedItem(null);
+        if (previewItem && deletedSet.has(previewItem.key)) setPreviewItem(null);
+        showNotice(
+          isRtl
+            ? `تم حذف ${deletedList.length} ملف${failedList.length > 0 ? ` (تعذر حذف ${failedList.length})` : ''}.`
+            : `Deleted ${deletedList.length} file(s)${failedList.length > 0 ? ` (${failedList.length} failed)` : ''}.`
+        );
+        await fetchMedia();
+        onMediaMutated?.();
+      } else {
+        alert(data.error || (isRtl ? 'تعذر حذف الملفات المحددة.' : 'Failed to delete selected files.'));
+      }
+    } catch (err) {
+      console.error('Bulk delete failed:', err);
+      alert(isRtl ? 'حدث خطأ أثناء حذف الملفات.' : 'Failed to delete selected files.');
+    } finally {
+      setBulkDeleting(false);
+    }
+  };
+
+  const handleSingleDelete = async (item: MediaItem, e: React.MouseEvent) => {
+    e.stopPropagation();
+    const confirmMsg = isRtl
+      ? `هل أنت متأكد من حذف الملف "${item.key}" نهائيًا من Cloudflare R2 وقاعدة البيانات؟`
+      : `Are you sure you want to permanently delete "${item.key}" from Cloudflare R2 and database?`;
+    if (!confirm(confirmMsg)) return;
+
+    try {
+      const res = await fetch(`/api/media?key=${encodeURIComponent(item.key)}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        alert(data.error || (isRtl ? 'تعذر حذف الملف.' : 'Failed to delete file.'));
+        return;
+      }
+      setItems((prev) => prev.filter((x) => x.key !== item.key));
+      setSelectedKeys((prev) => prev.filter((k) => k !== item.key));
+      if (selectedItem?.key === item.key) setSelectedItem(null);
+      if (previewItem?.key === item.key) setPreviewItem(null);
+      showNotice(isRtl ? `تم حذف "${item.filename}".` : `Deleted "${item.filename}".`);
+      await fetchMedia();
+      onMediaMutated?.();
+    } catch (err) {
+      console.error('Delete failed:', err);
+      alert(isRtl ? 'تعذر حذف الملف.' : 'Could not delete file.');
     }
   };
 
@@ -1278,6 +1351,23 @@ export function MediaStorageBrowser({
             </button>
             <button
               type="button"
+              onClick={() => void handleBulkDeleteSelected()}
+              disabled={bulkDeleting}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold transition-colors cursor-pointer"
+            >
+              <TbTrash className="w-4 h-4" />
+              <span>
+                {bulkDeleting
+                  ? isRtl
+                    ? 'جارٍ الحذف...'
+                    : 'Deleting...'
+                  : isRtl
+                  ? 'حذف المحدد'
+                  : 'Delete Selected'}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={() => setSelectedKeys([])}
               className="px-3 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 font-medium transition-colors cursor-pointer"
             >
@@ -1288,7 +1378,7 @@ export function MediaStorageBrowser({
       )}
 
       {/* Main Grid/List + Inspector Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-[420px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-[420px] items-start">
         {/* Left Column: Media Browser Items */}
         <div className={`${selectedItem ? 'lg:col-span-8' : 'lg:col-span-12'} flex flex-col transition-all min-w-0`}>
           {loading ? (
@@ -1423,6 +1513,15 @@ export function MediaStorageBrowser({
                               title={isRtl ? 'نسخ إلى مجلد' : 'Copy to Folder'}
                             >
                               <TbCopyPlus className="w-4 h-4 text-slate-800" />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={(e) => void handleSingleDelete(item, e)}
+                              className="p-2 bg-red-600/95 hover:bg-red-700 text-white rounded-xl text-xs font-semibold shadow transition-transform hover:scale-105 cursor-pointer"
+                              title={isRtl ? 'حذف الملف' : 'Delete File'}
+                            >
+                              <TbTrash className="w-4 h-4" />
                             </button>
 
                             {mode === 'picker' && (multiple || onSelect) && (
@@ -1602,6 +1701,15 @@ export function MediaStorageBrowser({
                                     title={isRtl ? 'نسخ إلى مجلد' : 'Copy to Folder'}
                                   >
                                     <TbCopyPlus className="w-4 h-4" />
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={(e) => void handleSingleDelete(item, e)}
+                                    className="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors cursor-pointer"
+                                    title={isRtl ? 'حذف الملف' : 'Delete File'}
+                                  >
+                                    <TbTrash className="w-4 h-4" />
                                   </button>
 
                                   {mode === 'picker' && (multiple || onSelect) && (
@@ -1799,7 +1907,11 @@ export function MediaStorageBrowser({
 
         {/* Right Column: Attachment Details Inspector Drawer */}
         {selectedItem && (
-          <div className="lg:col-span-4 h-full">
+          <div
+            className={`lg:col-span-4 self-start h-fit lg:sticky ${
+              mode === 'picker' ? 'lg:top-0' : 'lg:top-24'
+            } z-20`}
+          >
             <MediaDetailsInspector
               key={selectedItem.key}
               item={selectedItem}

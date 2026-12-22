@@ -23,7 +23,7 @@ export const experienceTransformationData = {
       en: 'Human-Centered Design',
       ar: 'التصميم المتمحور حول الإنسان',
     },
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90',
     ctaText: {
       en: 'Explore Experience Capabilities',
       ar: 'استكشف قدرات التجربة',
@@ -112,7 +112,7 @@ export const experienceTransformationData = {
       en: 'Many organizations assume their customer journeys are seamless, but telemetry and customer churn reveal a different reality. As expectations continuously accelerate, great experiences are no longer a luxury—they are the primary driver of customer lifetime value and enterprise retention.',
       ar: 'تفترض العديد من المنظمات أن رحلات عملائها خالية من العوائق، لكن البيانات ومعدلات مغادرة العملاء تكشف واقعاً مختلفاً. ومع تسارع تطلعات الجمهور، لم تعد التجارب الاستثنائية ترفاً—بل هي المحرك الأول لقيمة العميل مدى الحياة واستدامة النمو.',
     },
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -120,7 +120,7 @@ export const experienceTransformationData = {
       en: 'Measurable Experience Outcomes',
       ar: 'نتائج تجربة قابلة للقياس والتحقق',
     },
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {

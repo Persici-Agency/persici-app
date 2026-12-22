@@ -110,7 +110,7 @@ export const customerEngagementData: CustomerEngagementData = {
       ar: 'احجز تدقيق استراتيجية ولاء العملاء',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'AI-Powered Personalization & Dynamic Content at Scale',
@@ -337,7 +337,7 @@ export const customerEngagementData: CustomerEngagementData = {
       en: 'In a cookieless, hyper-competitive digital landscape, acquiring a new customer costs up to 7x more than retaining an existing one. Generic blasts and disconnected touchpoints erode brand trust and trigger immediate unsubscribes. Persici transforms customer engagement into an authentic, data-driven conversation—delivering relevant value at the exact micro-moment of customer intent.',
       ar: 'في سوق رقمي سريع التغير وبلا ملفات تعريف ارتباط خارجية، تبلغ تكلفة اكتساب عميل جديد 7 أضعاف تكلفة الحفاظ على عميل حالي. الرسائل العامة والتفاعلات المجزأة تقوض ثقة المستهلك وتؤدي إلى فقدان فوري للعملاء. تحول بيرسيشي تفاعل العملاء إلى حوار استراتيجي مدعوم بالبيانات، يمنح العميل القيمة التي ينتظرها في اللحظة المناسبة بالضبط.',
     },
-    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '+340%',
     metric1Label: {
       en: 'Repeat Purchase Frequency Lift',
@@ -355,7 +355,7 @@ export const customerEngagementData: CustomerEngagementData = {
       en: 'The Persici Customer Engagement Advantage',
       ar: 'المزايا الاستراتيجية لهندسة تفاعل العملاء مع بيرسيشي',
     },
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -646,7 +646,7 @@ export const customerEngagementData: CustomerEngagementData = {
       en: 'A high-velocity engagement methodology built around clean data pipelines, behavioural journey mapping, and continuous algorithmic optimization.',
       ar: 'منهجية عمل سريعة ودقيقة تبدأ بتدقيق وتطهير البيانات، ورسم مسارات السلوك، وإطلاق منصات الأتمتة والتحسين المستمر لمعدلات الاحتفاظ.',
     },
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -709,7 +709,7 @@ export const customerEngagementData: CustomerEngagementData = {
       },
       date: '2026-03-01',
       readTime: '6 min read',
-      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/first-party-identity-graph',
     },
     {
@@ -729,7 +729,7 @@ export const customerEngagementData: CustomerEngagementData = {
       },
       date: '2026-02-18',
       readTime: '5 min read',
-      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/personalization-without-creepiness',
     },
     {
@@ -749,7 +749,7 @@ export const customerEngagementData: CustomerEngagementData = {
       },
       date: '2026-02-04',
       readTime: '7 min read',
-      image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/modern-loyalty-flywheel',
     },
   ],

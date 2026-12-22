@@ -110,7 +110,7 @@ export const healthData: HealthData = {
       ar: 'استشر خبراء التقنيات الصحية',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'FHIR R4 & HL7 Interoperable Electronic Health Record (EHR) Pipelines',
@@ -145,7 +145,7 @@ export const healthData: HealthData = {
         en: 'Realities of Health 01',
         ar: 'واقع قطاع الصحة 01',
       },
-      image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -160,7 +160,7 @@ export const healthData: HealthData = {
         en: 'Realities of Health 02',
         ar: 'واقع قطاع الصحة 02',
       },
-      image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -175,7 +175,7 @@ export const healthData: HealthData = {
         en: 'Realities of Health 03',
         ar: 'واقع قطاع الصحة 03',
       },
-      image: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -190,7 +190,7 @@ export const healthData: HealthData = {
         en: 'Realities of Health 04',
         ar: 'واقع قطاع الصحة 04',
       },
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -426,7 +426,7 @@ export const healthData: HealthData = {
       en: 'Healthcare systems around the world face a critical trilemma: rising clinical costs, clinician burnout, and an aging population with surging chronic disease rates. Fragmented hospital databases and proprietary medical devices prevent doctors from seeing the full clinical picture, resulting in redundant tests, delayed diagnoses, and administrative fatigue. Persici collaborates with hospital networks, life sciences giants, and regional health authorities to build open, secure, and human-centered digital health platforms that elevate clinical outcomes and expand life-saving care access.',
       ar: 'تواجه المنظومات الصحية حول العالم تحديات معقدة: ارتفاع التكاليف العلاجية، وإجهاد الكوادر الطبية، وتزايد الأمراض المزمنة. إن قواعد بيانات المستشفيات المنعزلة والأجهزة الطبية المغلقة تحرم الأطباء من الرؤية السريرية الشاملة، مما يؤدي إلى تكرار الفحوصات غير الضرورية، وتأخر التشخيص، واستنزاف الوقت الإداري. تتشارك بيرسيشي مع كبرى المستشفيات ومجموعات علوم الحياة والهيئات الصحية لبناء منصات طبية مفتوحة وآمنة ومتمحورة حول الإنسان ترفع كفاءة العلاج وتوسع سبل الرعاية المنقذة للحياة.',
     },
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -434,7 +434,7 @@ export const healthData: HealthData = {
       en: 'Transformational Value for Healthcare Enterprises',
       ar: 'القيمة التشغيلية والسريرية للمؤسسات الصحية',
     },
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Accelerated Clinical Turnaround', ar: 'تسريع دورة العمل السريري' },
@@ -645,7 +645,7 @@ export const healthData: HealthData = {
       en: 'A patient-safety first delivery framework designed for strict regulatory compliance, minimal clinical interruption, and validated medical efficacy.',
       ar: 'منهجية تنفيذ تضع سلامة المرضى في المقام الأول، مصممة لمطابقة أدق الاشتراطات التنظيمية وضمان استمرار العمل السريري دون انقطاع.',
     },
-    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -707,7 +707,7 @@ export const healthData: HealthData = {
       },
       slug: 'fhir-revolution-regional-healthcare-interoperability',
       href: '/insights/fhir-revolution-regional-healthcare-interoperability',
-      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-10',
     },
     {
@@ -726,7 +726,7 @@ export const healthData: HealthData = {
       },
       slug: 'connected-care-at-scale-chronic-disease',
       href: '/insights/connected-care-at-scale-chronic-disease',
-      image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-22',
     },
     {
@@ -745,7 +745,7 @@ export const healthData: HealthData = {
       },
       slug: 'sovereign-health-clouds-gcc-compliance',
       href: '/insights/sovereign-health-clouds-gcc-compliance',
-      image: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-04',
     },
   ],

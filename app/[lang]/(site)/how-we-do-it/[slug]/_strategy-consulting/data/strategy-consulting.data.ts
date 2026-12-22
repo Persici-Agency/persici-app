@@ -23,7 +23,7 @@ export const strategyConsultingData = {
       en: 'Advisory Capabilities',
       ar: 'القدرات الاستشارية',
     },
-    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1920&q=90',
     ctaText: {
       en: 'Book a Strategic Session',
       ar: 'احجز جلسة استراتيجية',
@@ -124,7 +124,7 @@ export const strategyConsultingData = {
       en: 'Turning business ambition into an actionable roadmap requires combining market intelligence with pragmatic execution. We don\'t deliver theoretical slide decks; we engineer living growth systems that align leadership, operations, and technology around validated financial outcomes.',
       ar: 'يتطلب تحويل الطموح إلى خارطة طريق واقعية مزج استخبارات السوق بالتنفيذ العملي الدقيق. نحن لا نكتفي بتقديم عروض تقديمية نظرية؛ بل نبني منظومات نمو حية توحد القيادة والعمليات والتقنية حول نتائج مالية مثبتة.',
     },
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -132,7 +132,7 @@ export const strategyConsultingData = {
       en: 'Why Partner With Persici Advisory',
       ar: 'لماذا تختار شراكة بيرسيشي للاستشارات الاستراتيجية',
     },
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
