@@ -18,6 +18,8 @@ export interface MediaItem {
   uploadedBy?: string;
   width?: number;
   height?: number;
+  usageCount?: number;
+  usages?: MediaUrlUsageItem[];
 }
 
 export type SortOption =
@@ -27,6 +29,22 @@ export type SortOption =
   | 'size-asc'
   | 'name-asc'
   | 'name-desc';
+
+export type UsageFilterOption = 'all' | 'used' | 'unused';
+export type MediaPageSize = 12 | 24 | 48 | 96;
+export type MediaGridCols = 2 | 3 | 4 | 5 | 6;
+export type MediaViewMode = 'grid' | 'list';
+export type MediaPaginationMode = 'paged' | 'infinite';
+
+export interface MediaBrowserPreferences {
+  viewMode: MediaViewMode;
+  gridCols: MediaGridCols;
+  pageSize: MediaPageSize;
+  paginationMode: MediaPaginationMode;
+  sort: SortOption;
+  includeSubfolders: boolean;
+  usageFilter: UsageFilterOption;
+}
 
 export interface FolderOption {
   id: string;
@@ -143,6 +161,10 @@ export interface MediaUrlUsageItem {
   documentId: string;
   label: string;
   occurrences: number;
+  collectionLabelEn?: string;
+  collectionLabelAr?: string;
+  fieldPaths?: string[];
+  editHref?: string;
 }
 
 export interface MediaUrlUsageSummary {
