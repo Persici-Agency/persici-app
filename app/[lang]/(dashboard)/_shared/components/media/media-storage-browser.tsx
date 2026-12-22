@@ -1035,7 +1035,7 @@ export function MediaStorageBrowser({
 
   return (
     <div
-      className={`flex flex-col h-full ${className}`}
+      className={`relative flex flex-col min-h-full ${className}`}
       onDragOver={(e) => {
         e.preventDefault();
         setIsDragOver(true);
@@ -1623,7 +1623,7 @@ export function MediaStorageBrowser({
       )}
 
       {/* Main Grid/List + Inspector Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-[420px] items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 grow min-h-[420px] items-start">
         {/* Left Column: Media Browser Items */}
         <div className={`${selectedItem ? 'lg:col-span-8' : 'lg:col-span-12'} flex flex-col transition-all min-w-0`}>
           {loading ? (
@@ -2211,7 +2211,11 @@ export function MediaStorageBrowser({
         {selectedItem && (
           <div
             className={`lg:col-span-4 self-start h-fit lg:sticky ${
-              mode === 'picker' ? 'lg:top-0' : 'lg:top-24'
+              mode === 'picker'
+                ? selectedKeys.length > 0
+                  ? 'lg:top-16'
+                  : 'lg:top-2'
+                : 'lg:top-24'
             } z-20`}
           >
             <MediaDetailsInspector
@@ -2221,6 +2225,7 @@ export function MediaStorageBrowser({
               onClose={() => setSelectedItem(null)}
               onSelect={onSelect}
               mode={mode}
+              hasBulkBar={mode === 'picker' && selectedKeys.length > 0}
               isRtl={isRtl}
               lang={lang}
               onOpenPreview={(i) => setPreviewItem(i)}

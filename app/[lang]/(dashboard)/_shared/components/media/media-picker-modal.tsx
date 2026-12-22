@@ -82,7 +82,7 @@ export function MediaPickerModal({
         </div>
 
         {/* Modal Browser Canvas */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50/60">
+        <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 bg-slate-50/60">
           <MediaStorageBrowser
             mode="picker"
             multiple={multiple}
