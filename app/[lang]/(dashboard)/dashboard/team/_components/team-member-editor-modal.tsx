@@ -23,6 +23,7 @@ import {
 } from 'react-icons/tb';
 import { MediaPickerModal } from '@dashboard-shared/components';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import type { AiEffectLevel, AiProviderId } from '@/lib/ai-types';
 import {
@@ -66,6 +67,7 @@ export function TeamMemberEditorModal({
   onSaved,
 }: TeamMemberEditorModalProps) {
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
   const [form, setForm] = useState<TeamMemberDetail>(() =>
     normalizeTeamMember(initialMember)
   );
@@ -402,6 +404,16 @@ export function TeamMemberEditorModal({
       const data = await res.json();
       if (!res.ok || !data?.success || !data.member) {
         throw new Error(data?.error || 'Failed to save team member');
+      }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error(
+            isRtl
+              ? 'تم حفظ العضو لكن تعذر حفظ بعض إعدادات عرض الصور.'
+              : 'Member saved, but some image display settings failed to save.'
+          );
+        }
       }
       onSaved(data.member, isNew);
     } catch (err) {

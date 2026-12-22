@@ -185,4 +185,23 @@ describe('Image display validation & CSS generation', () => {
     assert.equal(autoNatural.wrapperStyle.height, '180px');
     assert.equal(autoNatural.ratioLabel, '1000×2000');
   });
+
+  it('uses explicit save-only drafts and gates multi-image selector on multiple images', () => {
+    const contextPath = path.join(
+      process.cwd(),
+      'app/[lang]/(dashboard)/_shared/components/media/image-display-admin-context.tsx'
+    );
+    const contextSource = fs.readFileSync(contextPath, 'utf8');
+    assert.ok(contextSource.includes('savePendingChanges'));
+    assert.ok(contextSource.includes('discardDraft'));
+    assert.equal(contextSource.includes('keepalive: true'), false);
+
+    const controlsPath = path.join(
+      process.cwd(),
+      'app/[lang]/(dashboard)/_shared/components/media/image-display-controls.tsx'
+    );
+    const controlsSource = fs.readFileSync(controlsPath, 'utf8');
+    assert.ok(controlsSource.includes('const isMultiImage = validImages.length > 1;'));
+    assert.ok(controlsSource.includes('{isMultiImage && ('));
+  });
 });

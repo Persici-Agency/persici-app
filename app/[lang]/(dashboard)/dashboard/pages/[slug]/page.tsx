@@ -12,6 +12,7 @@ import {
 } from '@dashboard-shared/components/editor/client-logos-editor';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-admin-context';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import {
   TbDeviceFloppy,
@@ -84,6 +85,7 @@ export default function UniversalPageCmsEditor() {
   const slug = (params?.slug as string) || 'home';
   const lang = (params?.lang as string) || 'en';
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
 
   const [loading, setLoading] = useState(true);
   const [savingAll, setSavingAll] = useState(false);
@@ -1464,6 +1466,12 @@ export default function UniversalPageCmsEditor() {
       if (!res.ok || data.success === false) {
         throw new Error(data.error || data.message || 'Failed to save page.');
       }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error('Page content saved, but some image display settings failed to save.');
+        }
+      }
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3500);
     } catch (err: unknown) {
@@ -1642,6 +1650,7 @@ export default function UniversalPageCmsEditor() {
             />
 
             <SocialProofEditor
+              slotPrefix="page:home:hero"
               data={{
                 stars: pageData.heroStars ?? 5,
                 scoreTextEn: pageData.heroScoreTextEn || pageData.hero?.ratingLabel?.en || '5.0 Rating from 100+ Enterprise Partners',
@@ -2385,6 +2394,18 @@ export default function UniversalPageCmsEditor() {
                   <p className="text-xs text-slate-400 italic py-1">No custom avatars added. Fallback avatars are shown on the live site.</p>
                 )}
               </div>
+              {(pageData.growthServicesAvatars || []).length > 0 && (
+                <ImageDisplayControls
+                  slotKey="page:home:growthServices:avatar:0"
+                  imageUrl={pageData.growthServicesAvatars?.[0] || ''}
+                  images={(pageData.growthServicesAvatars || []).map((url: string, idx: number) => ({
+                    slotKey: `page:home:growthServices:avatar:${idx}`,
+                    imageUrl: url,
+                    label: `#${idx + 1}`,
+                  }))}
+                  defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                />
+              )}
             </div>
 
             {/* Bottom Conversion Banner */}

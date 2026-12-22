@@ -9,6 +9,7 @@ import {
   TbChevronUp,
   TbPhoto,
   TbRotateClockwise,
+  TbArrowBackUp,
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
@@ -51,9 +52,16 @@ export interface ImageDisplayDefaultsHint {
   position?: string;
 }
 
+export interface ImageDisplaySlotOption {
+  slotKey: string;
+  imageUrl: string;
+  label?: string;
+}
+
 export interface ImageDisplayControlsProps {
   slotKey: string;
   imageUrl?: string;
+  images?: ImageDisplaySlotOption[];
   renderMode?: ImageRenderMode;
   defaults?: ImageDisplayDefaultsHint;
   showContainerFit?: boolean;
@@ -64,6 +72,7 @@ export interface ImageDisplayControlsProps {
 export function ImageDisplayControls({
   slotKey,
   imageUrl,
+  images,
   renderMode = 'image',
   defaults,
   showContainerFit,
@@ -74,17 +83,34 @@ export function ImageDisplayControls({
   const isRtl = params?.lang === 'ar';
   const ctx = useImageDisplayAdmin();
   const [expanded, setExpanded] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [naturalDims, setNaturalDims] = useState<{
     url: string;
     w: number;
     h: number;
   } | null>(null);
 
+  const validImages = Array.isArray(images)
+    ? images.filter((img) => Boolean(img?.slotKey))
+    : [];
+  const isMultiImage = validImages.length > 1;
+  const safeIndex = isMultiImage ? Math.min(selectedIndex, validImages.length - 1) : 0;
+  const activeSlotKey = isMultiImage ? validImages[safeIndex].slotKey : slotKey;
+  const activeImageUrl = isMultiImage
+    ? validImages[safeIndex].imageUrl || ''
+    : imageUrl || '';
+
   const allowContainerFit = showContainerFit ?? renderMode === 'image';
   const config: ImageDisplayConfig = ctx
-    ? ctx.getConfig(slotKey, renderMode, imageUrl)
-    : createDefaultImageDisplayConfig(slotKey, renderMode, imageUrl);
-  const status = ctx ? ctx.getSlotStatus(slotKey) : 'idle';
+    ? ctx.getConfig(activeSlotKey, renderMode, activeImageUrl)
+    : createDefaultImageDisplayConfig(activeSlotKey, renderMode, activeImageUrl);
+  const status = ctx ? ctx.getSlotStatus(activeSlotKey) : 'idle';
+  const slotDirty = ctx ? ctx.isSlotDirty(activeSlotKey) : false;
+  const groupDirtyCount = isMultiImage && ctx
+    ? validImages.filter((img) => ctx.isSlotDirty(img.slotKey)).length
+    : slotDirty
+    ? 1
+    : 0;
   const isDefault = isImageDisplayDefault(config);
   const hasAnyOverride =
     !isDefault ||
@@ -97,15 +123,20 @@ export function ImageDisplayControls({
     ctx.updateConfig({
       ...config,
       ...patch,
-      slotKey,
+      slotKey: activeSlotKey,
       renderMode,
-      imageUrl: imageUrl || config.imageUrl || '',
+      imageUrl: activeImageUrl || config.imageUrl || '',
     });
   };
 
   const handleReset = () => {
     if (!ctx) return;
-    ctx.resetConfig(slotKey, renderMode);
+    ctx.resetConfig(activeSlotKey, renderMode);
+  };
+
+  const handleRevert = () => {
+    if (!ctx) return;
+    ctx.discardDraft(activeSlotKey);
   };
 
   const activeChips: string[] = [];
@@ -138,7 +169,7 @@ export function ImageDisplayControls({
     defaults?.position || 'center',
   ].filter(Boolean);
 
-  const cleanUrl = typeof imageUrl === 'string' ? imageUrl.trim() : '';
+  const cleanUrl = typeof activeImageUrl === 'string' ? activeImageUrl.trim() : '';
   const activeNaturalDims =
     cleanUrl && naturalDims?.url === cleanUrl ? naturalDims : null;
   const preview = resolvePreviewStyles(config, {
@@ -211,12 +242,23 @@ export function ImageDisplayControls({
         </button>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {groupDirtyCount > 0 && status !== 'saving' && (
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200/80">
+              {isRtl
+                ? groupDirtyCount > 1
+                  ? `غير محفوظ (${groupDirtyCount})`
+                  : 'غير محفوظ'
+                : groupDirtyCount > 1
+                ? `Unsaved (${groupDirtyCount})`
+                : 'Unsaved'}
+            </span>
+          )}
           {status === 'saving' && (
             <span className="text-[10px] font-semibold text-slate-500">
               {isRtl ? 'جارٍ الحفظ...' : 'Saving...'}
             </span>
           )}
-          {status === 'saved' && (
+          {status === 'saved' && groupDirtyCount === 0 && (
             <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-emerald-700">
               <TbCheck className="w-3 h-3" />
               <span>{isRtl ? 'تم الحفظ' : 'Saved'}</span>
@@ -226,6 +268,18 @@ export function ImageDisplayControls({
             <span className="text-[10px] font-bold text-red-600">
               {isRtl ? 'خطأ بالحفظ' : 'Save failed'}
             </span>
+          )}
+
+          {slotDirty && (
+            <button
+              type="button"
+              onClick={handleRevert}
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors cursor-pointer"
+              title={isRtl ? 'تراجع عن التعديلات غير المحفوظة' : 'Revert unsaved changes'}
+            >
+              <TbArrowBackUp className="w-3 h-3" />
+              <span>{isRtl ? 'تراجع' : 'Revert'}</span>
+            </button>
           )}
 
           {hasAnyOverride && (
@@ -258,6 +312,76 @@ export function ImageDisplayControls({
       {/* Expanded Control Grid */}
       {expanded && (
         <div className="border-t border-slate-200/80 bg-white p-3 space-y-3">
+          {/* Multi-Image Selector (ONLY shown when multiple images exist in this slot group) */}
+          {isMultiImage && (
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <span className={UI_TOKENS.imgControlLabel}>
+                {isRtl
+                  ? `اختر الصورة للتعديل (${validImages.length})`
+                  : `Select image to customize (${validImages.length})`}
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {validImages.map((imgOpt, idx) => {
+                  const isActive = idx === safeIndex;
+                  const optDirty = ctx ? ctx.isSlotDirty(imgOpt.slotKey) : false;
+                  const optCustom = ctx
+                    ? ctx.hasSavedOverride(imgOpt.slotKey) ||
+                      !isImageDisplayDefault(ctx.getConfig(imgOpt.slotKey, renderMode, imgOpt.imageUrl))
+                    : false;
+                  return (
+                    <button
+                      key={imgOpt.slotKey}
+                      type="button"
+                      onClick={() => setSelectedIndex(idx)}
+                      className={`relative flex items-center gap-1.5 p-1 pe-2 rounded-xl border transition-all cursor-pointer ${
+                        isActive
+                          ? 'border-persici-crimson bg-persici-crimson/5 ring-2 ring-persici-crimson/20 shadow-xs'
+                          : 'border-slate-200 bg-white hover:border-slate-300'
+                      }`}
+                      title={imgOpt.label || `#${idx + 1}`}
+                    >
+                      {imgOpt.imageUrl ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={imgOpt.imageUrl}
+                          alt={imgOpt.label || `Image ${idx + 1}`}
+                          className="w-8 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
+                        />
+                      ) : (
+                        <span className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                          <TbPhoto className="w-4 h-4" />
+                        </span>
+                      )}
+                      <span
+                        className={`text-[10px] font-bold ${
+                          isActive ? 'text-persici-crimson' : 'text-slate-700'
+                        }`}
+                      >
+                        {imgOpt.label || `#${idx + 1}`}
+                      </span>
+                      {(optDirty || optCustom) && (
+                        <span
+                          className={`w-2 h-2 rounded-full absolute -top-1 -end-1 ring-2 ring-white ${
+                            optDirty ? 'bg-amber-500' : 'bg-emerald-500'
+                          }`}
+                          title={
+                            optDirty
+                              ? isRtl
+                                ? 'تعديلات غير محفوظة'
+                                : 'Unsaved changes'
+                              : isRtl
+                              ? 'إعدادات مخصصة محفوظة'
+                              : 'Custom saved settings'
+                          }
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
             {/* Interactive Live Mini-Preview */}
             <div className="lg:col-span-4 space-y-1.5">
@@ -715,13 +839,13 @@ export function ImageDisplayControls({
           </div>
 
           <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-100">
-            <span className="font-mono truncate" title={slotKey}>
-              {slotKey}
+            <span className="font-mono truncate" title={activeSlotKey}>
+              {activeSlotKey}
             </span>
             <span>
               {isRtl
-                ? 'يتم الحفظ وتطبيق التعديل على الموقع تلقائياً'
-                : 'Changes auto-save and apply live'}
+                ? 'يتم حفظ وتطبيق التعديلات فقط عند الضغط على "Save Section" أو "Save & Publish".'
+                : 'Changes are saved only when you click "Save Section" or "Save & Publish".'}
             </span>
           </div>
         </div>

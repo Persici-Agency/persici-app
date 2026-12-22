@@ -34,6 +34,7 @@ import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor, MediaPickerModal } from '@dashboard-shared/components';
 import { ImagePreviewThumb } from '@dashboard-shared/components/media/image-preview-thumb';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import type {
   InsightDetail,
   InsightSection,
@@ -162,6 +163,7 @@ export default function InsightsManagerPage() {
   );
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const imageDisplay = useImageDisplayAdmin();
   const [toast, setToast] = useState<string | null>(null);
 
   // Filters
@@ -389,6 +391,9 @@ export default function InsightsManagerPage() {
       });
 
       if (res.ok) {
+        if (imageDisplay) {
+          await imageDisplay.savePendingChanges();
+        }
         showToast(
           isCreating
             ? 'New insight created & published to database!'
