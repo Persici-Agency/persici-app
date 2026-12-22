@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { TbChevronDown, TbChevronUp, TbCheck, TbDeviceFloppy } from 'react-icons/tb';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 
 export interface SectionAccordionProps {
   number?: string | number;
@@ -29,12 +30,19 @@ export function SectionAccordion({
   const [isOpen, setIsOpen] = useState(defaultOpen ?? isOpenDefault);
   const desc = description ?? subtitle;
   const [justSaved, setJustSaved] = useState(false);
+  const imageDisplay = useImageDisplayAdmin();
 
   const handleSave = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!onSave) return;
     try {
       await onSave();
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error('Failed to save image display settings');
+        }
+      }
       setJustSaved(true);
       setTimeout(() => setJustSaved(false), 2500);
     } catch {

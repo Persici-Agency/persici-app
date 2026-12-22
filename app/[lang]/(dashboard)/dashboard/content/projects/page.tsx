@@ -26,6 +26,7 @@ import {
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import type {
   ImageUploadQualityMode,
   MediaItem,
@@ -288,6 +289,7 @@ export default function ProjectsManagerPage() {
     useState<ClientStoryDetail | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [persistedSlug, setPersistedSlug] = useState<string | null>(null);
+  const imageDisplay = useImageDisplayAdmin();
   const [activeTocSection, setActiveTocSection] = useState('sec-meta');
 
   const [localDraftsMap, setLocalDraftsMap] = useState<Record<string, LocalStoryDraftEntry>>({});
@@ -1360,6 +1362,9 @@ export default function ProjectsManagerPage() {
       });
 
       if (res.ok) {
+        if (imageDisplay) {
+          await imageDisplay.savePendingChanges();
+        }
         const cleanPublished: ClientStoryDetail = {
           ...stripDraftMeta(payloadToSave),
           status: 'published',

@@ -11,6 +11,8 @@ import {
   normalizeLogosList,
 } from '@dashboard-shared/components/editor/client-logos-editor';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-admin-context';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import {
   TbDeviceFloppy,
@@ -83,6 +85,7 @@ export default function UniversalPageCmsEditor() {
   const slug = (params?.slug as string) || 'home';
   const lang = (params?.lang as string) || 'en';
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
 
   const [loading, setLoading] = useState(true);
   const [savingAll, setSavingAll] = useState(false);
@@ -1463,6 +1466,12 @@ export default function UniversalPageCmsEditor() {
       if (!res.ok || data.success === false) {
         throw new Error(data.error || data.message || 'Failed to save page.');
       }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error('Page content saved, but some image display settings failed to save.');
+        }
+      }
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3500);
     } catch (err: unknown) {
@@ -1641,6 +1650,7 @@ export default function UniversalPageCmsEditor() {
             />
 
             <SocialProofEditor
+              slotPrefix="page:home:hero"
               data={{
                 stars: pageData.heroStars ?? 5,
                 scoreTextEn: pageData.heroScoreTextEn || pageData.hero?.ratingLabel?.en || '5.0 Rating from 100+ Enterprise Partners',
@@ -1783,7 +1793,7 @@ export default function UniversalPageCmsEditor() {
               </div>
 
               {/* Video and Cover URLs */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              <div className="space-y-3 pt-2">
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1">Video Cover Poster (R2)</label>
                   <div className="flex gap-2">
@@ -1803,6 +1813,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Pick Poster</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:home:partnerShowcaseCover`}
+                    imageUrl={pageData.partnerShowcaseCover || pageData.partnerShowcase?.videoCoverImage || ''}
+                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  />
                 </div>
 
                 <div>
@@ -1974,6 +1989,14 @@ export default function UniversalPageCmsEditor() {
                           </div>
                         </div>
                       </div>
+
+                      <div className="sm:col-span-12">
+                        <ImageDisplayControls
+                          slotKey={`page:home:partnerTestimonial:${idx}`}
+                          imageUrl={t.avatar || ''}
+                          defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                        />
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -2122,52 +2145,65 @@ export default function UniversalPageCmsEditor() {
             </div>
 
             {/* Collage Photos */}
-            <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Heritage 3-Photo Collage Images (Dubai, Riyadh, Amman)
-              </span>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {[0, 1, 2].map((idx) => {
-                  const collage = pageData.heritageCollage || [
-                    { src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80', alt: 'Dubai HQ' },
-                    { src: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80', alt: 'Riyadh Hub' },
-                    { src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80', alt: 'Amman Lab' },
-                  ];
-                  const item = collage[idx] || { src: '', alt: `Photo ${idx + 1}` };
-                  return (
-                    <div key={idx} className="space-y-1.5 p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                      <label className="block text-[11px] font-semibold text-slate-600">Photo #{idx + 1} ({idx === 0 ? 'Top Wide' : idx === 1 ? 'Bottom Left' : 'Bottom Right'})</label>
-                      <div className="flex gap-2">
-                        <ImagePreviewThumb src={item.src} size="sm" />
-                        <input
-                          type="text"
-                          value={item.src}
-                          onChange={(e) => {
-                            const updated = [...collage];
-                            updated[idx] = { ...item, src: e.target.value };
-                            setPageData({ ...pageData, heritageCollage: updated });
-                          }}
-                          className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg font-mono text-[11px]"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            openMediaPicker((url) => {
-                              const updated = [...collage];
-                              updated[idx] = { ...item, src: url };
-                              setPageData({ ...pageData, heritageCollage: updated });
-                            }, 'image');
-                          }}
-                          className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-xs font-semibold shrink-0"
-                        >
-                          Pick R2
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            {(() => {
+              const heritageCollageItems = pageData.heritageCollage || [
+                { src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80', alt: 'Dubai HQ' },
+                { src: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=600&q=80', alt: 'Riyadh Hub' },
+                { src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80', alt: 'Amman Lab' },
+              ];
+              return (
+                <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Heritage 3-Photo Collage Images (Dubai, Riyadh, Amman)
+                  </span>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {[0, 1, 2].map((idx) => {
+                      const item = heritageCollageItems[idx] || { src: '', alt: `Photo ${idx + 1}` };
+                      return (
+                        <div key={idx} className="space-y-1.5 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                          <label className="block text-[11px] font-semibold text-slate-600">Photo #{idx + 1} ({idx === 0 ? 'Top Wide' : idx === 1 ? 'Bottom Left' : 'Bottom Right'})</label>
+                          <div className="flex gap-2">
+                            <ImagePreviewThumb src={item.src} size="sm" />
+                            <input
+                              type="text"
+                              value={item.src}
+                              onChange={(e) => {
+                                const updated = [...heritageCollageItems];
+                                updated[idx] = { ...item, src: e.target.value };
+                                setPageData({ ...pageData, heritageCollage: updated });
+                              }}
+                              className="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg font-mono text-[11px]"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                openMediaPicker((url) => {
+                                  const updated = [...heritageCollageItems];
+                                  updated[idx] = { ...item, src: url };
+                                  setPageData({ ...pageData, heritageCollage: updated });
+                                }, 'image');
+                              }}
+                              className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg text-xs font-semibold shrink-0"
+                            >
+                              Pick R2
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <ImageDisplayControls
+                    slotKey="page:home:heritage:0"
+                    images={[0, 1, 2].map((idx) => ({
+                      slotKey: `page:home:heritage:${idx}`,
+                      imageUrl: heritageCollageItems[idx]?.src || '',
+                      label: idx === 0 ? '#1 Top Wide' : idx === 1 ? '#2 Bottom Left' : '#3 Bottom Right',
+                    }))}
+                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  />
+                </div>
+              );
+            })()}
           </SectionAccordion>
 
           {/* ================================================================= */}
@@ -2367,6 +2403,18 @@ export default function UniversalPageCmsEditor() {
                   <p className="text-xs text-slate-400 italic py-1">No custom avatars added. Fallback avatars are shown on the live site.</p>
                 )}
               </div>
+              {(pageData.growthServicesAvatars || []).length > 0 && (
+                <ImageDisplayControls
+                  slotKey="page:home:growthServices:avatar:0"
+                  imageUrl={pageData.growthServicesAvatars?.[0] || ''}
+                  images={(pageData.growthServicesAvatars || []).map((url: string, idx: number) => ({
+                    slotKey: `page:home:growthServices:avatar:${idx}`,
+                    imageUrl: url,
+                    label: `#${idx + 1}`,
+                  }))}
+                  defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                />
+              )}
             </div>
 
             {/* Bottom Conversion Banner */}
@@ -2921,7 +2969,7 @@ export default function UniversalPageCmsEditor() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                         Video Source URL (MP4 / WebM)
@@ -2985,6 +3033,12 @@ export default function UniversalPageCmsEditor() {
                           <span>Pick Image</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:home:videoTestimonial:${idx}`}
+                        imageUrl={item.posterUrl || item.image || ''}
+                        compact
+                        defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -3068,6 +3122,11 @@ export default function UniversalPageCmsEditor() {
                   <span>Pick Photo</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:home:approachTeamImage`}
+                imageUrl={pageData.approachTeamImage || pageData.approach?.teamImage || ''}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             {/* CTAs */}
@@ -3559,6 +3618,14 @@ export default function UniversalPageCmsEditor() {
                         <TbPhoto className="w-3.5 h-3.5" />
                         <span>Pick</span>
                       </button>
+                    </div>
+                    <div className="sm:col-span-3">
+                      <ImageDisplayControls
+                        slotKey={`page:home:review:${idx}`}
+                        imageUrl={rev.avatar || ''}
+                        compact
+                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
 
@@ -4117,6 +4184,11 @@ export default function UniversalPageCmsEditor() {
                   </button>
                 </div>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:about:purpose`}
+                imageUrl={pageData.purpose?.image || aboutPageData.purpose.image || ''}
+                defaults={{ aspectRatio: '21:9', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             {/* Animated Stats Repeater */}
@@ -4473,7 +4545,7 @@ export default function UniversalPageCmsEditor() {
             />
 
             {/* Portrait Image & Architectural Background Image */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-4">
               <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase">
                   Right Column Portrait Image (4:5)
@@ -4515,6 +4587,11 @@ export default function UniversalPageCmsEditor() {
                     </button>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:about:heritage:image`}
+                  imageUrl={pageData.heritage?.image || aboutPageData.heritage.image || ''}
+                  defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                />
               </div>
 
               <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2">
@@ -4558,6 +4635,12 @@ export default function UniversalPageCmsEditor() {
                     </button>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:about:heritage:bg`}
+                  imageUrl={pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || ''}
+                  renderMode="background"
+                  defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -4963,7 +5046,7 @@ export default function UniversalPageCmsEditor() {
             </div>
 
             {/* Shaped Tab Image & Floating Status Badge */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="space-y-4">
               <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase">
                   Shaped Tab Feature Image (4:3)
@@ -5005,6 +5088,11 @@ export default function UniversalPageCmsEditor() {
                     </button>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:about:partnership`}
+                  imageUrl={pageData.partnership?.image || aboutPageData.partnership.image || ''}
+                  defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                />
               </div>
 
               <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2">
@@ -5408,6 +5496,12 @@ export default function UniversalPageCmsEditor() {
                             </button>
                           </div>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`page:about:milestone:${idx}`}
+                          imageUrl={m.image || ''}
+                          compact
+                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                        />
                       </div>
 
                       {/* Milestone Description */}
@@ -5638,6 +5732,11 @@ export default function UniversalPageCmsEditor() {
                   </button>
                 </div>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:about:quoteAvatar`}
+                imageUrl={pageData.quote?.avatar || aboutPageData.quote.avatar || ''}
+                defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+              />
             </div>
           </SectionAccordion>
 
@@ -5758,7 +5857,7 @@ export default function UniversalPageCmsEditor() {
             />
 
             {/* 4 Bento Photos */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4">
               {(pageData.culture?.photos || aboutPageData.culture.photos).slice(0, 4).map((photo: any, idx: number) => {
                 const photosList = [...(pageData.culture?.photos || aboutPageData.culture.photos)];
                 const slotLabels = [
@@ -5815,6 +5914,12 @@ export default function UniversalPageCmsEditor() {
                         </button>
                       </div>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:about:culture:${idx}`}
+                      imageUrl={photo.image || ''}
+                      compact
+                      defaults={{ fit: 'cover', position: 'center' }}
+                    />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
@@ -6232,6 +6337,12 @@ export default function UniversalPageCmsEditor() {
                             </button>
                           </div>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`page:about:pillar:${idx}`}
+                          imageUrl={pillar.image || ''}
+                          compact
+                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                        />
                       </div>
 
                       {/* Pillar Summary */}
@@ -9099,7 +9210,7 @@ export default function UniversalPageCmsEditor() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {(pageData.culture?.photos || []).map(
                   (
                     photo: {
@@ -9187,6 +9298,12 @@ export default function UniversalPageCmsEditor() {
                           <span>R2</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:careers:culture:${idx}`}
+                        imageUrl={photo.image || ''}
+                        compact
+                        defaults={{ fit: 'cover', position: 'center' }}
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -11514,6 +11631,11 @@ export default function UniversalPageCmsEditor() {
                     </button>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:insights:hero`}
+                  imageUrl={pageData.hero?.heroImage || insightsHubPageData.hero.heroImage || ''}
+                  defaults={{ width: '340px', height: '430px', fit: 'cover', position: 'center' }}
+                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
                   <div>
@@ -12417,6 +12539,11 @@ export default function UniversalPageCmsEditor() {
                     </button>
                   </div>
                 </div>
+                <ImageDisplayControls
+                  slotKey="page:insights:newsletter"
+                  imageUrl={pageData.newsletterSection?.image || ''}
+                  defaults={{ width: '380px', height: '380px', fit: 'cover', position: 'center' }}
+                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
@@ -12662,7 +12789,7 @@ export default function UniversalPageCmsEditor() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     <div>
                       <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
                         Media Asset URL (R2)
@@ -12693,6 +12820,12 @@ export default function UniversalPageCmsEditor() {
                           Pick R2
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:${slug}:customSection:${idx}`}
+                        imageUrl={sec.mediaUrl || ''}
+                        compact
+                        defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
                 </div>

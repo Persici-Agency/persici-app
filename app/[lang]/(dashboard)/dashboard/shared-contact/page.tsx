@@ -9,6 +9,8 @@ import {
   normalizeLogosList,
 } from '@dashboard-shared/components/editor/client-logos-editor';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import {
   TbDeviceFloppy,
   TbExternalLink,
@@ -52,6 +54,7 @@ export default function SharedContactManagerPage() {
   const params = useParams();
   const lang = (params?.lang as string) || 'en';
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
 
   const [loading, setLoading] = useState(true);
   const [savingAll, setSavingAll] = useState(false);
@@ -194,6 +197,13 @@ export default function SharedContactManagerPage() {
 
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Failed to save shared contact configuration.');
+
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error('Shared contact saved, but some image display settings failed to save.');
+        }
+      }
 
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3500);
@@ -603,6 +613,12 @@ export default function SharedContactManagerPage() {
             <p className="text-[11px] text-slate-500">
               Standard fallback path is <code className="text-slate-700">/images/footer/footer.gif</code>. You can choose any high-resolution animated loop or image from Cloudflare R2.
             </p>
+            <ImageDisplayControls
+              slotKey="page:shared-contact:bgImage"
+              imageUrl={formData.bgImage || '/images/footer/footer.gif'}
+              renderMode="background"
+              defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="p-4 bg-white border border-slate-200 rounded-xl flex items-center justify-between">

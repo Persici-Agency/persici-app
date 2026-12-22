@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { TbStar, TbTrash, TbPlus, TbPhoto, TbArrowLeft, TbArrowRight } from 'react-icons/tb';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 
 export interface SocialProofConfig {
   stars?: number;
@@ -14,9 +15,15 @@ export interface SocialProofEditorProps {
   data: SocialProofConfig;
   onChange: (updated: SocialProofConfig) => void;
   onOpenMediaPicker?: (callback: (url: string) => void) => void;
+  slotPrefix?: string;
 }
 
-export function SocialProofEditor({ data, onChange, onOpenMediaPicker }: SocialProofEditorProps) {
+export function SocialProofEditor({
+  data,
+  onChange,
+  onOpenMediaPicker,
+  slotPrefix = 'social-proof',
+}: SocialProofEditorProps) {
   const updateField = <K extends keyof SocialProofConfig>(key: K, value: SocialProofConfig[K]) => {
     onChange({ ...data, [key]: value });
   };
@@ -204,6 +211,18 @@ export function SocialProofEditor({ data, onChange, onOpenMediaPicker }: SocialP
             <p className="text-xs text-slate-400 italic py-1">No custom avatars added.</p>
           )}
         </div>
+        {(data.avatars || []).length > 0 && (
+          <ImageDisplayControls
+            slotKey={`${slotPrefix}:avatar:0`}
+            imageUrl={data.avatars?.[0] || ''}
+            images={(data.avatars || []).map((url, idx) => ({
+              slotKey: `${slotPrefix}:avatar:${idx}`,
+              imageUrl: url,
+              label: `#${idx + 1}`,
+            }))}
+            defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+          />
+        )}
       </div>
     </div>
   );

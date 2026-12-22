@@ -67,7 +67,10 @@ export function AboutPurposeSection({ data, lang }: AboutPurposeSectionProps) {
 
         {/* Wide High-Resolution Team Collaboration Image */}
         <FadeUp delay={200} duration={800} distance={24} className="mb-14 sm:mb-20">
-          <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-black/[0.06] bg-slate-100">
+          <div
+            data-image-slot="page:about:purpose"
+            className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-black/[0.06] bg-slate-100"
+          >
             <Image
               src={data.image}
               alt={title}
