@@ -13,6 +13,7 @@ import {
   TbAlertCircle,
   TbFileText,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface CommunicationRecord {
   id: string;
@@ -74,14 +75,14 @@ export default function CareerCommunicationsPage({
   });
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-500 mb-1">
             <span>Talent Acquisition &bull; Audit Trail</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Dispatched HR Emails</h1>
+          <h1 className={UI_TOKENS.dashboardPageHeading}>Dispatched HR Emails</h1>
           <p className="text-sm text-slate-500 mt-1">
             Auditable history of all candidate invitations, offers, and communication sent via hr@persiciagency.com.
           </p>

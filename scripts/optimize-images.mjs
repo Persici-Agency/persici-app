@@ -172,22 +172,22 @@ function formatBytes(bytes) {
 async function main() {
   const config = parseArgs();
 
-  console.log('\n🎨 Persici Image Optimizer');
+  console.log('\n Persici Image Optimizer');
   console.log('========================\n');
-  console.log(`📂 Scanning: ${relative(PROJECT_ROOT, config.inputDir)}`);
-  console.log(`📊 Quality:  ${config.quality}`);
-  console.log(`📐 Max size: ${config.maxWidth}x${config.maxHeight}\n`);
+  console.log(`[DIR] Scanning: ${relative(PROJECT_ROOT, config.inputDir)}`);
+  console.log(`[STATS] Quality:  ${config.quality}`);
+  console.log(` Max size: ${config.maxWidth}x${config.maxHeight}\n`);
 
   // Find all images
   const images = await findImages(config.inputDir, config.inputExtensions);
 
   if (images.length === 0) {
-    console.log('✅ No images found to optimize. Directory is clean!\n');
-    console.log('💡 Tip: Add images to public/images/ and run this script again.\n');
+    console.log('[OK] No images found to optimize. Directory is clean!\n');
+    console.log('[TIP] Tip: Add images to public/images/ and run this script again.\n');
     return;
   }
 
-  console.log(`🔍 Found ${images.length} image(s) to optimize\n`);
+  console.log(`[SCAN] Found ${images.length} image(s) to optimize\n`);
 
   // Ensure backup directory exists
   if (config.backupDir) {
@@ -275,7 +275,7 @@ async function main() {
 
       successCount++;
     } catch (error) {
-      console.error(`  ❌ Failed: ${relativePath} — ${error.message}`);
+      console.error(`  [ERROR] Failed: ${relativePath} — ${error.message}`);
       errorCount++;
     }
   }
@@ -289,17 +289,17 @@ async function main() {
     : '0';
 
   console.log('\n========================');
-  console.log('📊 Summary');
+  console.log('[STATS] Summary');
   console.log('========================');
-  console.log(`  ✅ Optimized: ${successCount} image(s)`);
-  if (errorCount > 0) console.log(`  ❌ Errors:    ${errorCount} image(s)`);
-  console.log(`  📦 Total:     ${formatBytes(totalOriginalSize)} → ${formatBytes(totalOptimizedSize)} (-${totalSavings}%)`);
-  console.log(`  📄 Manifest:  ${relative(PROJECT_ROOT, config.manifestPath)}`);
-  if (config.backupDir) console.log(`  💾 Backups:   ${relative(PROJECT_ROOT, config.backupDir)}/`);
+  console.log(`  [OK] Optimized: ${successCount} image(s)`);
+  if (errorCount > 0) console.log(`  [ERROR] Errors:    ${errorCount} image(s)`);
+  console.log(`  [PACK] Total:     ${formatBytes(totalOriginalSize)} → ${formatBytes(totalOptimizedSize)} (-${totalSavings}%)`);
+  console.log(`  [FILE] Manifest:  ${relative(PROJECT_ROOT, config.manifestPath)}`);
+  if (config.backupDir) console.log(`   Backups:   ${relative(PROJECT_ROOT, config.backupDir)}/`);
   console.log('');
 }
 
 main().catch((error) => {
-  console.error('❌ Fatal error:', error);
+  console.error('[ERROR] Fatal error:', error);
   process.exit(1);
 });

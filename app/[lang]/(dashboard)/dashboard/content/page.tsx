@@ -13,6 +13,7 @@ import {
   TbPlus,
   TbSparkles,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export default function ContentHubPage() {
   const params = useParams();
@@ -98,7 +99,7 @@ export default function ContentHubPage() {
   ];
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
         <div>

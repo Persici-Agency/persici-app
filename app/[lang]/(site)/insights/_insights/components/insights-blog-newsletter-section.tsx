@@ -7,6 +7,7 @@ import { FadeUp } from '@shared/components';
 import { TbCheck, TbLoader2, TbArrowRight, TbArrowLeft } from 'react-icons/tb';
 import type { InsightsHubPageData } from '../types';
 import { insightsHubPageData } from '../data/insights.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface InsightsBlogNewsletterSectionProps {
   lang: string;
@@ -91,7 +92,7 @@ export function InsightsBlogNewsletterSection({
                 {isSubtitleHtml ? (
                   <div
                     className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl [&_p]:mb-2 [&_p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: subtitleText }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitleText) }}
                   />
                 ) : (
                   <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
@@ -151,7 +152,7 @@ export function InsightsBlogNewsletterSection({
                   isPrivacyHtml ? (
                     <div
                       className="mt-4 text-xs text-slate-500 leading-relaxed [&_a]:text-slate-700 [&_a]:underline hover:[&_a]:text-persici-crimson"
-                      dangerouslySetInnerHTML={{ __html: privacyDisclaimer }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(privacyDisclaimer) }}
                     />
                   ) : (
                     <p className="mt-4 text-xs text-slate-500 leading-relaxed">

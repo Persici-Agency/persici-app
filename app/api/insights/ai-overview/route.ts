@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
+import { enforceAiSpendCaps } from '@/lib/ai-server';
 
 export const runtime = 'nodejs';
 
@@ -7,26 +9,14 @@ interface AiOverviewResponse {
   keyTakeaways: string[];
 }
 
-const aiOverviewIps = new Map<string, { count: number; timestamp: number }>();
-function checkAiRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = aiOverviewIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    aiOverviewIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 10) return false;
-  record.count += 1;
-  return true;
-}
-
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkAiRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('ai-overview', ip, { limit: 10, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'AI Overview generation quota exceeded. Please try again in 10 minutes.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 
@@ -45,9 +35,10 @@ export async function POST(request: NextRequest) {
     const isRtl = lang === 'ar';
     const apiKey = process.env.GEMINI_API_KEY;
 
-    // 1. If GEMINI_API_KEY is configured in environment, call Google Gemini 2.5 Flash
+    // 1. If GEMINI_API_KEY is configured in environment and spend cap allows, call Google Gemini 2.5 Flash
     if (apiKey && apiKey.trim() !== '') {
       try {
+        await enforceAiSpendCaps();
         const prompt = `You are an elite AI strategic analyst and editor for Persici, an agency delivering digital engineering, brand architecture, and transformative products.
 Analyze the following article sections and synthesize a high-impact, professional executive overview in ${
           isRtl ? 'Arabic (العربية الفصحى الحديثة)' : 'English'

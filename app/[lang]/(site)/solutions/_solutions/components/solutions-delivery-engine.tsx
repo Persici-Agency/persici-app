@@ -2,6 +2,8 @@ import React from 'react';
 import type { SolutionExecutionPillar } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { ShapedImageContainer, FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface SolutionsDeliveryEngineProps {
   badge?: string | { en: string; ar: string };
@@ -34,7 +36,7 @@ export function SolutionsDeliveryEngine({
       <div className={sectionContainer}>
         {/* Section Header with FadeUp */}
         <FadeUp delay={0} duration={700} distance={20} className="max-w-3xl mb-12 sm:mb-16">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-persici-crimson block mb-3">
+          <span className={UI_TOKENS.sectionEyebrowCrimson}>
             {badgeText}
           </span>
           <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900 leading-tight">
@@ -42,11 +44,11 @@ export function SolutionsDeliveryEngine({
           </h2>
           {/<[a-z][\s\S]*>/i.test(subtitle || '') ? (
             <div
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              className={UI_TOKENS.sectionSubtitleRich}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className={UI_TOKENS.sectionSubtitleSlate}>
               {subtitle}
             </p>
           )}
@@ -99,7 +101,7 @@ export function SolutionsDeliveryEngine({
                       {/<[a-z][\s\S]*>/i.test(pillarDesc || '') ? (
                         <div
                           className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 pl-10 rtl:pl-0 rtl:pr-10 [&_p]:mb-2 [&_p:last-child]:mb-0"
-                          dangerouslySetInnerHTML={{ __html: pillarDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pillarDesc) }}
                         />
                       ) : (
                         <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 pl-10 rtl:pl-0 rtl:pr-10">

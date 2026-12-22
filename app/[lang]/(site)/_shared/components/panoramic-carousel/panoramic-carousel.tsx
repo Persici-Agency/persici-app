@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { PanoramicCard } from '../panoramic-card';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface PanoramicCarouselItem {
   id?: string;
@@ -176,7 +177,7 @@ export function PanoramicCarousel({
                 /<[a-z][\s\S]*>/i.test(subtitle) ? (
                   <div
                     className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl [&_a]:text-persici-crimson [&_a]:underline"
-                    dangerouslySetInnerHTML={{ __html: subtitle }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
                   />
                 ) : (
                   <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">

@@ -13,6 +13,7 @@ import {
   TbShare,
   TbMail,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   DEFAULT_COMMUNICATION_CONFIG,
   type CommunicationSocialConfig,
@@ -144,14 +145,14 @@ export default function FooterBuilderPage() {
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-persici-crimson mb-1">
             <span>Global Navigation</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Footer Columns Builder</h1>
+          <h1 className={UI_TOKENS.dashboardPageHeading}>Footer Columns Builder</h1>
           <p className="text-sm text-slate-500 mt-1">
             Configure global regional office hubs, corporate social links, brand manifesto, and copyright statements.
           </p>
@@ -285,7 +286,7 @@ export default function FooterBuilderPage() {
                   href={`/${lang}/dashboard/communication${passkeySuffix}#emails`}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
                 >
-                  <TbMail className="w-4 h-4 text-persici-crimson" />
+                  <TbMail className={UI_TOKENS.crimsonIconSm} />
                   <span>Edit Emails & Phone</span>
                 </Link>
                 <Link

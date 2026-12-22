@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import type { SolutionExecutionPillar } from '@shared/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface DeliveryVelocitySectionProps {
   title: string;
@@ -59,7 +60,7 @@ export function DeliveryVelocitySection({
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed">
@@ -140,7 +141,7 @@ export function DeliveryVelocitySection({
                     {pDesc.includes('<') && pDesc.includes('>') ? (
                       <div
                         className="text-sm sm:text-base text-slate-600 font-secondary leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                        dangerouslySetInnerHTML={{ __html: pDesc }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(pDesc) }}
                       />
                     ) : (
                       <p className="text-sm sm:text-base text-slate-600 font-secondary leading-relaxed">

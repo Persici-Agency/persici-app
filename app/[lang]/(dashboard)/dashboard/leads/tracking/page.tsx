@@ -26,6 +26,7 @@ import {
   TbLock,
   TbPlayerPlay,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   DEFAULT_TRACKING_CONFIG,
   type TrackingConfig,
@@ -429,7 +430,7 @@ export default function TrackingAndSnippetsPage({
   const ga4IdValid = /^G-[A-Z0-9]+$/i.test(config.ga4.measurementId.trim());
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className={UI_TOKENS.dashboardPageContainer} dir={isAr ? 'rtl' : 'ltr'}>
       {/* Page Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
@@ -441,7 +442,7 @@ export default function TrackingAndSnippetsPage({
                 : 'Media Buying, Pixels & Tag Architecture'}
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isAr
               ? 'إدارة Google Tag Manager، البيكسل، تحليلات جوجل، والأكواد المخصصة'
               : 'Google Tag Manager, Ad Pixels, GA4 & Custom Code Snippets'}

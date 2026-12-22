@@ -4,6 +4,8 @@ import fs from 'node:fs/promises';
 import { saveJobApplicationSubmission } from '@shared/services/db.service';
 import { sendJobApplicationNotification } from '@/lib/email';
 import { isR2Configured, uploadDocumentToR2, toSeoFilename } from '@/lib/storage';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
+import { validateFileMagicBytes } from '@/lib/security/upload-validation';
 import type { JobApplicationFormData } from '@shared/types';
 
 export const runtime = 'nodejs';
@@ -18,6 +20,15 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
  */
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('careers-apply', ip, { limit: 5, windowMs: 15 * 60 * 1000 });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { error: 'Too many applications submitted. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
+    }
+
     const contentType = request.headers.get('content-type') || '';
     let applicationData: JobApplicationFormData;
 
@@ -46,6 +57,54 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return NextResponse.json(
+          { error: 'Please provide a valid email address.' },
+          { status: 400 }
+        );
+      }
+
+      const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+      if (recaptchaSecret) {
+        const recaptchaToken = ((formData.get('recaptchaToken') as string) || '').trim();
+        if (!recaptchaToken) {
+          return NextResponse.json(
+            { error: 'reCAPTCHA verification is required.' },
+            { status: 400 }
+          );
+        }
+        try {
+          const verifyBody = new URLSearchParams({
+            secret: recaptchaSecret,
+            response: recaptchaToken,
+          });
+          const verifyRes = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: verifyBody.toString(),
+          });
+          if (!verifyRes.ok) {
+            return NextResponse.json(
+              { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+              { status: 503 }
+            );
+          }
+          const verifyData = await verifyRes.json();
+          if (!verifyData.success) {
+            return NextResponse.json(
+              { error: 'reCAPTCHA verification failed. Please try again.' },
+              { status: 400 }
+            );
+          }
+        } catch {
+          return NextResponse.json(
+            { error: 'Unable to verify reCAPTCHA right now. Please try again.' },
+            { status: 503 }
+          );
+        }
+      }
+
       let resumeUrl: string | undefined;
       let resumeFileName: string | undefined;
 
@@ -69,6 +128,12 @@ export async function POST(request: NextRequest) {
 
         const arrayBuffer = await resumeFile.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
+        if (!validateFileMagicBytes(buffer, ext)) {
+          return NextResponse.json(
+            { error: 'Uploaded document content does not match its file extension.' },
+            { status: 415 }
+          );
+        }
         resumeFileName = resumeFile.name;
 
         if (isR2Configured()) {
@@ -81,23 +146,26 @@ export async function POST(request: NextRequest) {
             );
             resumeUrl = uploadResult.url;
           } catch (r2Err) {
-            console.error('[API /api/careers/apply] R2 upload failed, falling back to local storage:', r2Err);
+            console.error('[API /api/careers/apply] R2 upload failed, falling back to private local storage:', r2Err);
           }
         }
 
-        // Fallback to local storage if R2 is unconfigured or failed
+        // Fallback to non-public private storage if R2 is unconfigured or unavailable
         if (!resumeUrl) {
           try {
-            const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'resumes');
-            await fs.mkdir(uploadDir, { recursive: true });
+            const privateUploadDir = path.join(process.cwd(), 'private-uploads', 'resumes');
+            await fs.mkdir(privateUploadDir, { recursive: true });
             const sanitizedBase = toSeoFilename(resumeFile.name);
             const localFileName = `${sanitizedBase}-${Date.now()}${ext}`;
-            const targetPath = path.join(uploadDir, localFileName);
+            const targetPath = path.join(privateUploadDir, localFileName);
             await fs.writeFile(targetPath, buffer);
-            resumeUrl = `/uploads/resumes/${localFileName}`;
+            resumeUrl = `private://resumes/${localFileName}`;
           } catch (fsErr) {
-            console.warn('[API /api/careers/apply] Local storage save failed:', fsErr);
-            resumeUrl = `https://storage.persiciagency.com/resumes/${toSeoFilename(resumeFile.name)}-${Date.now()}${ext}`;
+            console.error('[API /api/careers/apply] Private storage save failed:', fsErr);
+            return NextResponse.json(
+              { error: 'Unable to store resume securely right now. Please try again shortly.' },
+              { status: 503 }
+            );
           }
         }
       }

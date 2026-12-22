@@ -5,6 +5,8 @@ import { TbClock } from 'react-icons/tb';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData, CareerProcessStep } from '../data/careers.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export interface CareersProcessSectionProps {
   data: CareersHubData['process'];
@@ -18,7 +20,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
     <section className={`bg-white ${sectionPaddingY} relative overflow-hidden border-b border-black/5`}>
       <div className={sectionContainer}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+        <div className={UI_TOKENS.sectionHeaderCenter}>
           <FadeUp delay={100} duration={600}>
             <span className="inline-block font-mono text-[9.5px] sm:text-xs font-semibold uppercase tracking-wider text-persici-crimson bg-persici-crimson/10 px-3.5 py-1 rounded-full mb-3">
               {data.badge[isAr ? 'ar' : 'en']}
@@ -33,7 +35,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
             {/<[a-z][\s\S]*>/i.test(data.subtitle[isAr ? 'ar' : 'en'] || '') ? (
               <div
                 className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: data.subtitle[isAr ? 'ar' : 'en'] }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(data.subtitle[isAr ? 'ar' : 'en']) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-foreground/70 leading-relaxed">
@@ -69,7 +71,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
                     {/<[a-z][\s\S]*>/i.test(stepDesc) ? (
                       <div
                         className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: stepDesc }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(stepDesc) }}
                       />
                     ) : (
                       <p className="font-secondary text-xs sm:text-sm text-foreground/65 leading-relaxed">

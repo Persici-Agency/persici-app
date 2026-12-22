@@ -2,6 +2,7 @@ import type { Dictionary } from '@dictionaries';
 import { sectionContainer, sectionPaddingY, sectionHeading, bannerStrip, HomeButton, FadeUp, SwiperWrapper, cn } from '@shared';
 import { getHomeReviews } from '../services';
 import type { ReviewItem } from '@shared/types';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export type ReviewsSectionProps = {
   lang: string;
@@ -146,7 +147,7 @@ export function ReviewsSection({ lang, dict, content, reviews: customReviews }: 
           {/* Review Quote */}
           <blockquote className="mt-3.5 text-xs sm:text-sm leading-relaxed text-foreground/80 font-normal line-clamp-4 [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic">
             {resolvedReview.includes('<') && resolvedReview.includes('>') ? (
-              <span dangerouslySetInnerHTML={{ __html: `&ldquo;${resolvedReview}&rdquo;` }} />
+              <span dangerouslySetInnerHTML={{ __html: `&ldquo;${sanitizeCmsHtml(resolvedReview)}&rdquo;` }} />
             ) : (
               <>&ldquo;{resolvedReview}&rdquo;</>
             )}

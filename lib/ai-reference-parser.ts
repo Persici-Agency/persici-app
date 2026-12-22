@@ -30,6 +30,38 @@ function countWords(text: string): number {
   return matches ? matches.length : 0;
 }
 
+function formatExcelCellValue(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  if (value instanceof Date) {
+    return value.toISOString();
+  }
+  if (typeof value === 'object') {
+    const obj = value as Record<string, unknown>;
+    if (Array.isArray(obj.richText)) {
+      return obj.richText
+        .map((part) => (part && typeof part === 'object' ? String((part as { text?: unknown }).text ?? '') : ''))
+        .join('');
+    }
+    if ('result' in obj && obj.result !== undefined) {
+      return formatExcelCellValue(obj.result);
+    }
+    if ('text' in obj && obj.text !== undefined) {
+      return String(obj.text);
+    }
+  }
+  return String(value);
+}
+
+function escapeCsvCell(value: string): string {
+  if (/[",\n\r]/.test(value)) {
+    return `"${value.replace(/"/g, '""')}"`;
+  }
+  return value;
+}
+
 export async function parseReferenceFile(
   buffer: Buffer,
   filename: string,
@@ -46,17 +78,7 @@ export async function parseReferenceFile(
     extractedText = buffer.toString('utf8');
     metaSummary = normalizedExt === 'md' ? 'Markdown Document' : 'Plain Text Document';
   } else if (normalizedExt === 'csv' || mimeType === 'text/csv') {
-    const XLSX = await import('xlsx');
-    const workbook = XLSX.read(buffer, { type: 'buffer' });
-    const parts: string[] = [];
-    for (const sheetName of workbook.SheetNames) {
-      const sheet = workbook.Sheets[sheetName];
-      const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false });
-      if (csv.trim()) {
-        parts.push(`### CSV Data (${sheetName})\n${csv.trim()}`);
-      }
-    }
-    extractedText = parts.join('\n\n') || buffer.toString('utf8');
+    extractedText = buffer.toString('utf8');
     metaSummary = 'CSV Data Table';
   } else if (
     normalizedExt === 'xlsx' ||
@@ -64,18 +86,31 @@ export async function parseReferenceFile(
     mimeType.includes('spreadsheetml') ||
     mimeType.includes('ms-excel')
   ) {
-    const XLSX = await import('xlsx');
-    const workbook = XLSX.read(buffer, { type: 'buffer' });
+    if (normalizedExt === 'xls') {
+      throw new Error(
+        'Legacy binary .xls files are no longer supported for security reasons. Please save the spreadsheet as .xlsx or .csv and re-upload.'
+      );
+    }
+    const ExcelJS = await import('exceljs');
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.load(buffer as unknown as Parameters<typeof workbook.xlsx.load>[0]);
+
     const parts: string[] = [];
-    for (const sheetName of workbook.SheetNames) {
-      const sheet = workbook.Sheets[sheetName];
-      const csv = XLSX.utils.sheet_to_csv(sheet, { blankrows: false });
-      if (csv.trim()) {
-        parts.push(`### Spreadsheet Sheet: ${sheetName}\n${csv.trim()}`);
+    for (const worksheet of workbook.worksheets) {
+      const rows: string[] = [];
+      worksheet.eachRow({ includeEmpty: false }, (row) => {
+        const values = Array.isArray(row.values) ? row.values.slice(1) : [];
+        const line = values.map((cell) => escapeCsvCell(formatExcelCellValue(cell))).join(',');
+        if (line.trim()) {
+          rows.push(line);
+        }
+      });
+      if (rows.length > 0) {
+        parts.push(`### Spreadsheet Sheet: ${worksheet.name}\n${rows.join('\n')}`);
       }
     }
     extractedText = parts.join('\n\n');
-    metaSummary = `Excel Workbook (${workbook.SheetNames.length} sheet${workbook.SheetNames.length === 1 ? '' : 's'})`;
+    metaSummary = `Excel Workbook (${workbook.worksheets.length} sheet${workbook.worksheets.length === 1 ? '' : 's'})`;
   } else if (
     normalizedExt === 'docx' ||
     normalizedExt === 'doc' ||
@@ -88,7 +123,6 @@ export async function parseReferenceFile(
       extractedText = result.value || '';
       metaSummary = 'Microsoft Word Document (.docx)';
     } catch (docxErr) {
-      // Fallback printable string extraction for legacy binary .doc files
       if (normalizedExt === 'doc') {
         const latinText = buffer
           .toString('utf8')
@@ -113,7 +147,7 @@ export async function parseReferenceFile(
     }
   } else {
     throw new Error(
-      `Unsupported reference format ".${normalizedExt}". Please upload PDF (.pdf), Word (.docx/.doc), Excel (.xlsx/.xls/.csv), Markdown (.md), or Text (.txt).`
+      `Unsupported reference format ".${normalizedExt}". Please upload PDF (.pdf), Word (.docx/.doc), Excel (.xlsx/.csv), Markdown (.md), or Text (.txt).`
     );
   }
 

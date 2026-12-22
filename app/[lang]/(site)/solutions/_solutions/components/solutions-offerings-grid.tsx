@@ -7,6 +7,8 @@ import type { SolutionOfferingItem } from '@shared/types';
 import { SolutionsVectorDiagram } from './solutions-vector-diagram';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface SolutionsOfferingsGridProps {
   offerings: SolutionOfferingItem[];
@@ -29,13 +31,13 @@ export function SolutionsOfferingsGrid({
       <div className={sectionContainer}>
         {/* Section Header with FadeUp */}
         <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {/<[a-z][\s\S]*>/i.test(subtitle || '') ? (
             <div
               className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -112,7 +114,7 @@ export function SolutionsOfferingsGrid({
                       {/<[a-z][\s\S]*>/i.test(itemDesc || '') ? (
                         <div
                           className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5 [&_p]:mb-1"
-                          dangerouslySetInnerHTML={{ __html: itemDesc }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                         />
                       ) : (
                         <p className="text-xs sm:text-[12px] leading-relaxed text-slate-600 line-clamp-3 mb-5">

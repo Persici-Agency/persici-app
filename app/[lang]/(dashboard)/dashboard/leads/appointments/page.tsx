@@ -17,6 +17,7 @@ import {
   TbNotes,
   TbDeviceFloppy,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import type { LeadAttributionInfo } from '@/app/[lang]/(site)/_shared/types';
 
 interface AppointmentRecord {
@@ -215,14 +216,14 @@ export default function AppointmentsPage({
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className={UI_TOKENS.dashboardPageContainer} dir={isAr ? 'rtl' : 'ltr'}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-600 mb-1">
             <span>{isAr ? 'الحجوزات والمواعيد الاستراتيجية' : 'Leads & Appointments'}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isAr ? 'مواعيد الجلسات الاستراتيجية' : 'Strategy Appointments'}
           </h1>
           <p className="text-sm text-slate-500 mt-1">

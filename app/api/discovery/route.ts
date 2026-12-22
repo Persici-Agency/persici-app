@@ -4,22 +4,10 @@ import { saveDiscoverySubmission } from '@shared/services/db.service';
 import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import type { DiscoveryFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
-
-const discoveryIps = new Map<string, { count: number; timestamp: number }>();
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = discoveryIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    discoveryIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 6) return false;
-  record.count += 1;
-  return true;
-}
 
 function sanitizeAttribution(raw: unknown): LeadAttributionInfo | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
@@ -136,11 +124,12 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('discovery-submit', ip, { limit: 6, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait a few moments before trying again.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 

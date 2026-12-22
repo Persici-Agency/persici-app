@@ -5,22 +5,11 @@ import { getDb, COLLECTIONS } from '@/lib/mongodb';
 import { sendAppointmentNotification } from '@/lib/email';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
+import { appointmentLeadSchema } from '@/lib/validation/leads';
 import type { AppointmentFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
-
-const appointmentIps = new Map<string, { count: number; timestamp: number }>();
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const record = appointmentIps.get(ip);
-  if (!record || now - record.timestamp > 10 * 60 * 1000) {
-    appointmentIps.set(ip, { count: 1, timestamp: now });
-    return true;
-  }
-  if (record.count >= 6) return false;
-  record.count += 1;
-  return true;
-}
 
 function sanitizeAttribution(raw: unknown): LeadAttributionInfo | undefined {
   if (!raw || typeof raw !== 'object') return undefined;
@@ -128,42 +117,32 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
-    if (!checkRateLimit(ip)) {
+    const ip = getClientIp(request);
+    const rate = checkRateLimit('appointment-submit', ip, { limit: 6, windowMs: 10 * 60 * 1000 });
+    if (!rate.allowed) {
       return NextResponse.json(
         { error: 'Too many requests. Please wait before booking another session.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 
-    const body = (await request.json().catch(() => null)) as
-      | (AppointmentFormData & { attribution?: unknown })
-      | null;
-
-    if (!body || !body.email || !body.name) {
-      return NextResponse.json(
-        { error: 'Name and email are required fields for appointment booking.' },
-        { status: 400 }
-      );
+    const rawBody = await request.json().catch(() => null);
+    const parsed = appointmentLeadSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message || 'Invalid appointment booking payload.';
+      return NextResponse.json({ error: firstIssue }, { status: 400 });
     }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address.' },
-        { status: 400 }
-      );
-    }
+    const body = parsed.data;
 
     const appointmentData: AppointmentFormData = {
-      name: body.name.trim().slice(0, 100),
-      email: body.email.trim().toLowerCase().slice(0, 150),
-      website: (body.website || '').trim().slice(0, 200),
-      revenue: (body.revenue || '').trim().slice(0, 50),
-      selectedDate: (body.selectedDate || '').trim().slice(0, 80),
-      selectedTime: (body.selectedTime || '').trim().slice(0, 50),
-      phone: (body.phone || '').trim().slice(0, 50),
-      notes: (body.notes || '').trim().slice(0, 2000),
+      name: body.name,
+      email: body.email.toLowerCase(),
+      website: body.website,
+      revenue: body.revenue,
+      selectedDate: body.selectedDate,
+      selectedTime: body.selectedTime,
+      phone: body.phone,
+      notes: body.notes,
       attribution: sanitizeAttribution(body.attribution),
     };
 

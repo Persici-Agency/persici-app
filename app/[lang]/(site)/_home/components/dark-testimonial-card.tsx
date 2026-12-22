@@ -6,6 +6,7 @@ import type { Dictionary } from '@dictionaries';
 import { cn } from '@shared/utils';
 import type { TestimonialItem, DarkTestimonialCardProps } from '@shared/types';
 import { getHomeDefaultTestimonials } from '../services';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export type { TestimonialItem, DarkTestimonialCardProps };
 
@@ -175,7 +176,7 @@ export function DarkTestimonialCard({
             )}
           >
             {typeof current.quote === 'string' && current.quote.includes('<') && current.quote.includes('>') ? (
-              <span dangerouslySetInnerHTML={{ __html: `&ldquo;${current.quote}&rdquo;` }} />
+              <span dangerouslySetInnerHTML={{ __html: `&ldquo;${sanitizeCmsHtml(current.quote)}&rdquo;` }} />
             ) : (
               <>&ldquo;{current.quote}&rdquo;</>
             )}

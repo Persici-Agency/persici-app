@@ -19,6 +19,7 @@ import {
   TbCheck,
   TbExternalLink,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   hasAnyBilingualText,
   normalizeBilingualInput,
@@ -317,7 +318,7 @@ export default function ClientStoryCategoriesPage() {
     : undefined;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className={UI_TOKENS.dashboardPageContainer} dir={isRtl ? 'rtl' : 'ltr'}>
       {/* 1. Master Header */}
       <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
@@ -349,7 +350,7 @@ export default function ClientStoryCategoriesPage() {
             href={getHref(`/${lang}/dashboard/content/projects`)}
             className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs"
           >
-            <TbBriefcase className="w-4 h-4 text-persici-crimson" />
+            <TbBriefcase className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'تعديل قصص العملاء' : 'Edit Client Stories'}</span>
           </Link>
 

@@ -17,6 +17,7 @@ import {
   TbSparkles,
   TbMail,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   MaintenanceConfig,
   DEFAULT_MAINTENANCE_CONFIG,
@@ -303,7 +304,7 @@ export default function MaintenanceDashboardPage({
             <TbTool className="w-4 h-4" />
             <span>{t.badge}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">{t.pageTitle}</h1>
+          <h1 className={UI_TOKENS.dashboardPageHeading}>{t.pageTitle}</h1>
           <p className="text-sm text-slate-500 mt-1 max-w-3xl">{t.pageDesc}</p>
         </div>
 
@@ -849,7 +850,7 @@ export default function MaintenanceDashboardPage({
               <div className="pt-3 border-t border-slate-100 space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <TbMail className="w-4 h-4 text-persici-crimson" />
+                    <TbMail className={UI_TOKENS.crimsonIconSm} />
                     <span className="text-xs font-bold text-slate-900">
                       {isRtl
                         ? 'زر التواصل مع الدعم الفني في صفحة الصيانة'

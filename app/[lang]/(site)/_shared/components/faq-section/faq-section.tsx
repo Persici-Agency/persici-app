@@ -5,6 +5,8 @@ import type { SolutionFaqItem } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { FaqItem } from '../faq-item';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export interface FaqSectionProps {
   faqs: SolutionFaqItem[];
@@ -45,17 +47,17 @@ export function FaqSection({
       <div className={sectionContainer}>
         {/* Section Heading with FadeUp */}
         <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-4xl mx-auto mb-10 sm:mb-14">
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {displayTitle}
           </h2>
           {displaySubtitle &&
             (hasHtml(displaySubtitle) ? (
               <div
                 className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: displaySubtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(displaySubtitle) }}
               />
             ) : (
-              <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+              <p className={UI_TOKENS.sectionSubtitleSlate}>
                 {displaySubtitle}
               </p>
             ))}

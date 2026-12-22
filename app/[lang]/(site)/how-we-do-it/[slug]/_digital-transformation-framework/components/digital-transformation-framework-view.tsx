@@ -10,6 +10,7 @@ import {
   type HowWeDoItFeatureCmsData,
   getDefaultHowWeDoItFeatureCmsData,
 } from '../../../_how-we-do-it/data/how-we-do-it-cms.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import {
   CapabilityCard,
   TechInfrastructureCard,
@@ -82,7 +83,7 @@ export function DigitalTransformationFrameworkView({
             {offeringsSubtitle.includes('<') && offeringsSubtitle.includes('>') ? (
               <div
                 className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                dangerouslySetInnerHTML={{ __html: offeringsSubtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(offeringsSubtitle) }}
               />
             ) : (
               <p className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed">

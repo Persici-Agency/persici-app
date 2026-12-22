@@ -13,6 +13,7 @@ import {
   TbTool,
   TbRoute,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export function DashboardHeader({ lang = 'en', user, dict }: DashboardHeaderProps) {
   const router = useRouter();
@@ -165,7 +166,7 @@ export function DashboardHeader({ lang = 'en', user, dict }: DashboardHeaderProp
           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-persici-crimson bg-slate-50 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors shadow-2xs"
           title={lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية'}
         >
-          <TbGlobe className="w-4 h-4 text-persici-crimson" />
+          <TbGlobe className={UI_TOKENS.crimsonIconSm} />
           <span>{oppositeLangLabel}</span>
         </Link>
 

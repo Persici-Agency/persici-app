@@ -38,6 +38,7 @@ import {
   TbMessageDots,
   TbStarFilled,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
 import {
   DEFAULT_COMMUNICATION_CONFIG,
@@ -444,7 +445,7 @@ export default function CommunicationSocialPage() {
               <TbAddressBook className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">{t.title}</h1>
+              <h1 className={UI_TOKENS.dashboardPageHeading}>{t.title}</h1>
               <p className="text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">{t.subtitle}</p>
               <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span>
@@ -491,14 +492,14 @@ export default function CommunicationSocialPage() {
             href="#emails"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
           >
-            <TbMail className="w-4 h-4 text-persici-crimson" />
+            <TbMail className={UI_TOKENS.crimsonIconSm} />
             <span>{isRtl ? 'النطاق والإيميلات والهاتف' : 'Domain, Emails & Phones'}</span>
           </a>
           <a
             href="#social"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
           >
-            <TbShare className="w-4 h-4 text-persici-crimson" />
+            <TbShare className={UI_TOKENS.crimsonIconSm} />
             <span>
               {isRtl ? 'روابط السوشيال ميديا' : 'Social Media Links'} ({config.socialLinks.length})
             </span>
@@ -507,7 +508,7 @@ export default function CommunicationSocialPage() {
             href="#offices"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
           >
-            <TbBuildingSkyscraper className="w-4 h-4 text-persici-crimson" />
+            <TbBuildingSkyscraper className={UI_TOKENS.crimsonIconSm} />
             <span>
               {isRtl ? 'الفروع والعناوين' : 'Branches & Addresses'} ({config.offices.length})
             </span>
@@ -516,7 +517,7 @@ export default function CommunicationSocialPage() {
             href="#channels"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
           >
-            <TbMessageDots className="w-4 h-4 text-persici-crimson" />
+            <TbMessageDots className={UI_TOKENS.crimsonIconSm} />
             <span>
               {isRtl ? 'قنوات التواصل المباشر' : 'Direct Channels'} ({config.channels.length})
             </span>
@@ -686,7 +687,7 @@ export default function CommunicationSocialPage() {
         <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl border border-slate-200 bg-white">
             <div className="flex items-center gap-2 mb-1.5">
-              <TbPhone className="w-4 h-4 text-persici-crimson" />
+              <TbPhone className={UI_TOKENS.crimsonIconSm} />
               <label className="text-xs font-bold text-slate-800">
                 {isRtl ? 'رقم الهاتف الرئيسي (يظهر في التذييل)' : 'Primary Contact Phone (Footer)'}
               </label>

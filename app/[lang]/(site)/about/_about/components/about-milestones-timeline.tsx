@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { AboutMilestonesData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutMilestonesTimelineProps {
   data: AboutMilestonesData;
@@ -79,7 +80,7 @@ export function AboutMilestonesTimeline({ data, lang }: AboutMilestonesTimelineP
             {hasHtml(subtitle) ? (
               <div
                 className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline"
-                dangerouslySetInnerHTML={{ __html: subtitle }}
+                dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
               />
             ) : (
               <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
@@ -170,7 +171,7 @@ export function AboutMilestonesTimeline({ data, lang }: AboutMilestonesTimelineP
                   {hasHtml(itemDesc) ? (
                     <div
                       className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                      dangerouslySetInnerHTML={{ __html: itemDesc }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                     />
                   ) : (
                     <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-xl">

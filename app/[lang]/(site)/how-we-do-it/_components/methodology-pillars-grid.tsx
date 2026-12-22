@@ -6,6 +6,7 @@ import { TbArrowRight, TbArrowLeft } from 'react-icons/tb';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import type { HowWeDoItOfferingItem } from '@shared/types';
 import { SolutionsVectorDiagram } from '@/app/[lang]/(site)/solutions/_solutions/components/solutions-vector-diagram';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface MethodologyPillarsGridProps {
   offerings: HowWeDoItOfferingItem[];
@@ -38,7 +39,7 @@ export function MethodologyPillarsGrid({
           {subtitle.includes('<') && subtitle.includes('>') ? (
             <div
               className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
             <p className="text-base sm:text-lg text-slate-600 font-secondary leading-relaxed">
@@ -97,7 +98,7 @@ export function MethodologyPillarsGrid({
                   {itemDesc.includes('<') && itemDesc.includes('>') ? (
                     <div
                       className="text-sm sm:text-base text-slate-600 font-secondary leading-relaxed mb-6 [&_p]:inline [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic"
-                      dangerouslySetInnerHTML={{ __html: itemDesc }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(itemDesc) }}
                     />
                   ) : (
                     <p className="text-sm sm:text-base text-slate-600 font-secondary leading-relaxed mb-6">

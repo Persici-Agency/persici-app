@@ -6,6 +6,8 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FeaturedClientStoryCard } from '../featured-client-story-card';
 import { FadeUp } from '../fade-up';
 import { getSolutionsOverviewFeaturedClientStories } from '../../data/featured-client-stories.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export type { StoryMetricItem, FeaturedClientStoryItem };
 
@@ -399,7 +401,7 @@ export function FeaturedClientStories({
           {typeof backgroundCode === 'string' ? (
             <div
               className="w-full h-full"
-              dangerouslySetInnerHTML={{ __html: backgroundCode }}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(backgroundCode) }}
             />
           ) : (
             backgroundCode
@@ -482,7 +484,7 @@ export function FeaturedClientStories({
           <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
             {secBadge && (
               <FadeUp delay={0} duration={700} distance={16}>
-                <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-persici-crimson block mb-3">
+                <span className={UI_TOKENS.sectionEyebrowCrimson}>
                   {secBadge}
                 </span>
               </FadeUp>
@@ -497,7 +499,7 @@ export function FeaturedClientStories({
                 {secSubtitle.includes('<') && secSubtitle.includes('>') ? (
                   <div
                     className="mt-4 text-base sm:text-lg text-slate-600"
-                    dangerouslySetInnerHTML={{ __html: secSubtitle }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(secSubtitle) }}
                   />
                 ) : (
                   <p className="mt-4 text-base sm:text-lg text-slate-600">

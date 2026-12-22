@@ -4,6 +4,7 @@ import React from 'react';
 import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants';
 import { FadeUp, ShapedImageContainer, HomeButton } from '@shared';
 import type { AboutPartnershipData } from '../data/about.data';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 export interface AboutPartnershipSectionProps {
   data: AboutPartnershipData;
@@ -51,7 +52,7 @@ export function AboutPartnershipSection({ data, lang }: AboutPartnershipSectionP
                 {hasHtml(quote) ? (
                   <div
                     className="font-primary text-lg sm:text-xl font-semibold text-persici-black leading-snug"
-                    dangerouslySetInnerHTML={{ __html: quote }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(quote) }}
                   />
                 ) : (
                   <p className="font-primary text-lg sm:text-xl font-semibold text-persici-black leading-snug">
@@ -70,7 +71,7 @@ export function AboutPartnershipSection({ data, lang }: AboutPartnershipSectionP
                     {hasHtml(text) ? (
                       <div
                         className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_a]:text-persici-crimson [&_a]:underline [&_ul]:list-disc [&_ul]:ms-5 [&_ol]:list-decimal [&_ol]:ms-5"
-                        dangerouslySetInnerHTML={{ __html: text }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(text) }}
                       />
                     ) : (
                       <p className="font-secondary text-base sm:text-lg text-slate-600 leading-relaxed font-normal">

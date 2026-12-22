@@ -5,6 +5,8 @@ import type { SupplyChainOfferingItem } from '../data/supply-chain.data';
 import { CapabilityCard } from '@shared';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
+import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface SupplyChainOfferingsGridProps {
   offerings: SupplyChainOfferingItem[];
@@ -25,30 +27,30 @@ export function SupplyChainOfferingsGrid({
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <section id="offerings" className="py-20 sm:py-28 lg:py-32 bg-white relative scroll-mt-24">
+    <section id="offerings" className={UI_TOKENS.normalSectionPaddingY}>
       <div className={sectionContainer}>
         {/* Section Header */}
-        <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-persici-crimson block mb-3">
+        <FadeUp delay={0} duration={700} distance={20} className={UI_TOKENS.sectionHeaderCenter}>
+          <span className={UI_TOKENS.sectionEyebrowCrimson}>
             {badge || (isRtl ? 'القدرات وحلول سلاسل الإمداد' : 'Core Capabilities')}
           </span>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {/<[a-z][\s\S]*>/i.test(subtitle || "") ? (
             <div
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
-              dangerouslySetInnerHTML={{ __html: subtitle }}
+              className={UI_TOKENS.sectionSubtitleRich}
+              dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className={UI_TOKENS.sectionSubtitleSlate}>
               {subtitle}
             </p>
           )}
         </FadeUp>
 
         {/* 6 Cards */}
-        <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
+        <div className={UI_TOKENS.cardGridCentered}>
           {offerings.map((item, idx) => {
             const itemTitle = item.title[lang as 'en' | 'ar'] || item.title.en;
             const itemDesc = item.description[lang as 'en' | 'ar'] || item.description.en;
