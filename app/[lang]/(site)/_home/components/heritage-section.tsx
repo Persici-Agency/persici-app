@@ -125,7 +125,10 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
           <div className="relative grid grid-cols-2 gap-3.5 sm:gap-4.5">
             {/* Top Wide Photo */}
             {collage[0] && (
-              <div className="col-span-2 relative aspect-[16/9] sm:aspect-[16/8.5] overflow-hidden rounded-2xl sm:rounded-3xl border border-black/5 shadow-md">
+              <div
+                data-image-slot="page:home:heritage:0"
+                className="col-span-2 relative aspect-[16/9] sm:aspect-[16/8.5] overflow-hidden rounded-2xl sm:rounded-3xl border border-black/5 shadow-md"
+              >
                 <Image
                   src={collage[0].src}
                   alt={collage[0].alt}
@@ -140,6 +143,7 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
             {collage.slice(1, 3).map((item: any, idx: number) => (
               <div
                 key={item.id || item.src || idx}
+                data-image-slot={`page:home:heritage:${idx + 1}`}
                 className="relative aspect-[4/3] sm:aspect-square overflow-hidden rounded-2xl sm:rounded-3xl border border-black/5 shadow-md"
               >
                 <Image

@@ -22,6 +22,7 @@ import {
   TbLayersSubtract,
 } from 'react-icons/tb';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   extractSolutionFeatureSlug,
@@ -1406,6 +1407,12 @@ export function SolutionsPageCmsEditor({
                               Pick R2
                             </button>
                           </div>
+                          <ImageDisplayControls
+                            slotKey={`page:${slug}:customCard:${idx}`}
+                            imageUrl={item.image || ''}
+                            compact
+                            defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center' }}
+                          />
                         </div>
                       </div>
                     </div>
@@ -1693,6 +1700,11 @@ export function SolutionsPageCmsEditor({
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:${slug}:heroImage`}
+                  imageUrl={hubData.heroImage || ''}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -2087,6 +2099,12 @@ export function SolutionsPageCmsEditor({
                           Pick R2
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:${slug}:offeringIcon:${idx}`}
+                        imageUrl={item.icon || ''}
+                        compact
+                        defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                      />
                     </div>
                   </div>
 
@@ -2223,6 +2241,11 @@ export function SolutionsPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:whyItMatters`}
+                imageUrl={hubData.whyItMattersImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             {/* Proof-Point Metrics */}
@@ -2391,6 +2414,11 @@ export function SolutionsPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:benefitsImage`}
+                imageUrl={hubData.benefitsImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             <div className="space-y-3">
@@ -2617,6 +2645,11 @@ export function SolutionsPageCmsEditor({
                   <span>Pick R2</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:deliveryImage`}
+                imageUrl={hubData.deliveryImage}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             <div className="space-y-3">
@@ -3265,6 +3298,11 @@ export function SolutionsPageCmsEditor({
                   Pick R2
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:${slug}:heroImage`}
+                imageUrl={featData.hero.image}
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+              />
             </div>
           </div>
 
@@ -3595,6 +3633,11 @@ export function SolutionsPageCmsEditor({
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:${slug}:partnerPoster`}
+                  imageUrl={featData.partnerShowcase.video.poster}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -3702,6 +3745,12 @@ export function SolutionsPageCmsEditor({
                         Pick R2
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:${slug}:partnerLogo:${idx}`}
+                      imageUrl={p.logo}
+                      compact
+                      defaults={{ fit: 'contain', position: 'center' }}
+                    />
                   </div>
                 ))}
               </div>
@@ -3987,6 +4036,12 @@ export function SolutionsPageCmsEditor({
                         R2
                       </button>
                     </div>
+                    <ImageDisplayControls
+                      slotKey={`page:${slug}:offeringIcon:${idx}`}
+                      imageUrl={card.icon}
+                      compact
+                      defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                    />
                   </div>
                 </div>
 
@@ -4224,6 +4279,11 @@ export function SolutionsPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:whyItMatters`}
+              imageUrl={featData.whyItMatters.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
@@ -4427,6 +4487,11 @@ export function SolutionsPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:benefitsStrip`}
+              imageUrl={featData.benefitsStrip.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="space-y-3">
@@ -5341,6 +5406,11 @@ export function SolutionsPageCmsEditor({
                 <span>Pick R2</span>
               </button>
             </div>
+            <ImageDisplayControls
+              slotKey={`page:${slug}:deliveryImage`}
+              imageUrl={featData.delivery.image}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+            />
           </div>
 
           <div className="space-y-3">

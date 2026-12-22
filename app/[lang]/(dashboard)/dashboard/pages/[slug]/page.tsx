@@ -11,6 +11,7 @@ import {
   normalizeLogosList,
 } from '@dashboard-shared/components/editor/client-logos-editor';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
+import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import {
   TbDeviceFloppy,
@@ -1803,6 +1804,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Pick Poster</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:home:partnerShowcaseCover`}
+                    imageUrl={pageData.partnerShowcaseCover || pageData.partnerShowcase?.videoCoverImage || ''}
+                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  />
                 </div>
 
                 <div>
@@ -1948,6 +1954,12 @@ export default function UniversalPageCmsEditor() {
                             <span>Pick</span>
                           </button>
                         </div>
+                        <ImageDisplayControls
+                          slotKey={`page:home:partnerTestimonial:${idx}`}
+                          imageUrl={t.avatar || ''}
+                          compact
+                          defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                        />
                       </div>
 
                       <div className="sm:col-span-4">
@@ -2163,6 +2175,12 @@ export default function UniversalPageCmsEditor() {
                           Pick R2
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:home:heritage:${idx}`}
+                        imageUrl={item.src}
+                        compact
+                        defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   );
                 })}
@@ -2985,6 +3003,12 @@ export default function UniversalPageCmsEditor() {
                           <span>Pick Image</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:home:videoTestimonial:${idx}`}
+                        imageUrl={item.posterUrl || item.image || ''}
+                        compact
+                        defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -3068,6 +3092,11 @@ export default function UniversalPageCmsEditor() {
                   <span>Pick Photo</span>
                 </button>
               </div>
+              <ImageDisplayControls
+                slotKey={`page:home:approachTeamImage`}
+                imageUrl={pageData.approachTeamImage || pageData.approach?.teamImage || ''}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              />
             </div>
 
             {/* CTAs */}
@@ -3559,6 +3588,14 @@ export default function UniversalPageCmsEditor() {
                         <TbPhoto className="w-3.5 h-3.5" />
                         <span>Pick</span>
                       </button>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <ImageDisplayControls
+                        slotKey={`page:home:review:${idx}`}
+                        imageUrl={rev.avatar || ''}
+                        compact
+                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
 
@@ -4116,6 +4153,11 @@ export default function UniversalPageCmsEditor() {
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:about:purpose`}
+                  imageUrl={pageData.purpose?.image || aboutPageData.purpose.image || ''}
+                  defaults={{ aspectRatio: '21:9', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
 
@@ -4514,6 +4556,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Pick R2</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:about:heritage:image`}
+                    imageUrl={pageData.heritage?.image || aboutPageData.heritage.image || ''}
+                    defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                  />
                 </div>
               </div>
 
@@ -4557,6 +4604,12 @@ export default function UniversalPageCmsEditor() {
                       <span>Pick R2</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:about:heritage:bg`}
+                    imageUrl={pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || ''}
+                    renderMode="background"
+                    defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center' }}
+                  />
                 </div>
               </div>
             </div>
@@ -5004,6 +5057,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Pick R2</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:about:partnership`}
+                    imageUrl={pageData.partnership?.image || aboutPageData.partnership.image || ''}
+                    defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                  />
                 </div>
               </div>
 
@@ -5407,6 +5465,12 @@ export default function UniversalPageCmsEditor() {
                               <span>Pick R2</span>
                             </button>
                           </div>
+                          <ImageDisplayControls
+                            slotKey={`page:about:milestone:${idx}`}
+                            imageUrl={m.image || ''}
+                            compact
+                            defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                          />
                         </div>
                       </div>
 
@@ -5637,6 +5701,11 @@ export default function UniversalPageCmsEditor() {
                     <span>Pick R2</span>
                   </button>
                 </div>
+                <ImageDisplayControls
+                  slotKey={`page:about:quoteAvatar`}
+                  imageUrl={pageData.quote?.avatar || aboutPageData.quote.avatar || ''}
+                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                />
               </div>
             </div>
           </SectionAccordion>
@@ -5814,6 +5883,12 @@ export default function UniversalPageCmsEditor() {
                           <span>R2</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:about:culture:${idx}`}
+                        imageUrl={photo.image || ''}
+                        compact
+                        defaults={{ fit: 'cover', position: 'center' }}
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -6231,6 +6306,12 @@ export default function UniversalPageCmsEditor() {
                               <span>Pick R2</span>
                             </button>
                           </div>
+                          <ImageDisplayControls
+                            slotKey={`page:about:pillar:${idx}`}
+                            imageUrl={pillar.image || ''}
+                            compact
+                            defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                          />
                         </div>
                       </div>
 
@@ -9187,6 +9268,12 @@ export default function UniversalPageCmsEditor() {
                           <span>R2</span>
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:careers:culture:${idx}`}
+                        imageUrl={photo.image || ''}
+                        compact
+                        defaults={{ fit: 'cover', position: 'center' }}
+                      />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -11513,6 +11600,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Browse R2 Media</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey={`page:insights:hero`}
+                    imageUrl={pageData.hero?.heroImage || insightsHubPageData.hero.heroImage || ''}
+                    defaults={{ width: '340px', height: '430px', fit: 'cover', position: 'center' }}
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
@@ -12416,6 +12508,11 @@ export default function UniversalPageCmsEditor() {
                       <span>Browse R2 Media</span>
                     </button>
                   </div>
+                  <ImageDisplayControls
+                    slotKey="page:insights:newsletter"
+                    imageUrl={pageData.newsletterSection?.image || ''}
+                    defaults={{ width: '380px', height: '380px', fit: 'cover', position: 'center' }}
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -12693,6 +12790,12 @@ export default function UniversalPageCmsEditor() {
                           Pick R2
                         </button>
                       </div>
+                      <ImageDisplayControls
+                        slotKey={`page:${slug}:customSection:${idx}`}
+                        imageUrl={sec.mediaUrl || ''}
+                        compact
+                        defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                      />
                     </div>
                   </div>
                 </div>

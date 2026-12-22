@@ -2,6 +2,7 @@ import { getDictionary, hasLocale } from '@dictionaries';
 import { notFound } from 'next/navigation';
 import { getSessionUser, hasGateAccess } from '@/lib/auth/jwt';
 import { DashboardSidebar, DashboardHeader } from '@dashboard-shared/components';
+import { ImageDisplayAdminProvider } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-admin-context';
 
 export default async function DashboardLayout({
   children,
@@ -48,7 +49,9 @@ export default async function DashboardLayout({
       <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
         <DashboardHeader dict={dict} user={user} lang={lang} />
         <main className="p-4 sm:p-6 md:p-8 flex-1 w-full">
-          <div className="w-full max-w-[1440px] mx-auto">{children}</div>
+          <div className="w-full max-w-[1440px] mx-auto">
+            <ImageDisplayAdminProvider>{children}</ImageDisplayAdminProvider>
+          </div>
         </main>
       </div>
     </div>

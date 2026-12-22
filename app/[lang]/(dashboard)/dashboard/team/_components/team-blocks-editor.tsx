@@ -19,6 +19,7 @@ import {
   TbEyeOff,
 } from 'react-icons/tb';
 import { RichTextEditor } from '@dashboard-shared/components';
+import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import type { ImageUploadQualityMode } from '@dashboard-shared/components/media/types';
 import {
   CODE_LANGUAGES,
@@ -398,6 +399,12 @@ export function TeamBlocksEditor({
                     </button>
                   ))}
                 </div>
+
+                <ImageDisplayControls
+                  slotKey={`team:block:${block.id || idx}`}
+                  imageUrl={block.imageUrl || ''}
+                  defaults={{ width: '85%', aspectRatio: 'auto', fit: 'cover', position: 'center' }}
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input

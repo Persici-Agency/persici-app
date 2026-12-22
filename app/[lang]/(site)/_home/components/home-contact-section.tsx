@@ -242,7 +242,11 @@ export function HomeContactSection({ lang, dict, content }: HomeContactSectionPr
   return (
     <section className={`relative overflow-hidden bg-persici-black ${sectionPaddingY}`}>
       {/* Background Animated Backdrop from GIF */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div
+        data-image-bg-slot="page:shared-contact:bgImage"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
         <Image
           src={bgImage}
           alt=""

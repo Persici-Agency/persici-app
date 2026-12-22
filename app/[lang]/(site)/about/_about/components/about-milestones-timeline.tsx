@@ -142,7 +142,10 @@ export function AboutMilestonesTimeline({ data, lang }: AboutMilestonesTimelineP
               const rightDirection = isRtl ? 'right' : 'left';
 
               const photoElement = (
-                <div className="relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-black/5 bg-slate-100">
+                <div
+                  data-image-slot={`page:about:milestone:${idx}`}
+                  className="relative w-full aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-black/5 bg-slate-100"
+                >
                   <Image
                     src={item.image}
                     alt={itemTitle}
