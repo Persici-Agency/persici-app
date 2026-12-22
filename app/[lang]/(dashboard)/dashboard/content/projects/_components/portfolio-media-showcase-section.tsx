@@ -31,6 +31,7 @@ import {
   TbGauge,
   TbArrowForwardUp,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
 import {
@@ -1297,7 +1298,7 @@ export function PortfolioMediaShowcaseSection({
           <div className="space-y-3 pt-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
-                <TbStack2 className="w-4 h-4 text-persici-crimson" />
+                <TbStack2 className={UI_TOKENS.crimsonIconSm} />
                 <span>{isRtl ? 'حزم التقنيات المستخدمة (Technology Stack)' : 'Technology Stack Badges'}</span>
               </div>
               <div className="flex items-center gap-2">

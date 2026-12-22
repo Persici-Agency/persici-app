@@ -36,6 +36,7 @@ import {
   TbHome,
   TbTrash,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   MediaItem,
   FolderOption,
@@ -1262,7 +1263,7 @@ export function MediaStorageBrowser({
               }
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold transition-colors cursor-pointer"
             >
-              <TbFolderShare className="w-4 h-4 text-persici-crimson" />
+              <TbFolderShare className={UI_TOKENS.crimsonIconSm} />
               <span>{isRtl ? 'نقل إلى مجلد' : 'Move to Folder'}</span>
             </button>
             <button
@@ -1409,7 +1410,7 @@ export function MediaStorageBrowser({
                               className="p-2 bg-white/95 hover:bg-white text-slate-900 rounded-xl text-xs font-semibold shadow transition-transform hover:scale-105 cursor-pointer"
                               title={isRtl ? 'نقل إلى مجلد' : 'Move to Folder'}
                             >
-                              <TbFolderShare className="w-4 h-4 text-persici-crimson" />
+                              <TbFolderShare className={UI_TOKENS.crimsonIconSm} />
                             </button>
 
                             <button

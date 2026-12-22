@@ -30,6 +30,7 @@ import {
   TbCheck,
   TbCategory,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor, MediaPickerModal } from '@dashboard-shared/components';
 import type {
   InsightDetail,
@@ -651,7 +652,7 @@ export default function InsightsManagerPage() {
   const featuredCount = insights.filter((i) => Boolean(i.featured)).length;
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Toast Notification */}
       {toast && (
         <div className="fixed bottom-6 right-6 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-2xl border border-slate-700 animate-in fade-in slide-in-from-bottom-4">
@@ -667,7 +668,7 @@ export default function InsightsManagerPage() {
             <TbArticle className="w-4 h-4" />
             <span>Blogs &amp; Insights Content Engine</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             Published Insights, Blogs &amp; Detail Page Design Controls
           </h1>
           <p className="text-sm text-slate-500 mt-1 max-w-3xl">
@@ -681,7 +682,7 @@ export default function InsightsManagerPage() {
             onClick={() => setCategoryModalOpen(true)}
             className="flex items-center gap-2 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-semibold transition-colors"
           >
-            <TbCategory className="w-4 h-4 text-persici-crimson" />
+            <TbCategory className={UI_TOKENS.crimsonIconSm} />
             <span>Categories &amp; Filter Tabs</span>
           </button>
 

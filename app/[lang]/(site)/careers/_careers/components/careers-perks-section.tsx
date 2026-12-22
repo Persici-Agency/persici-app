@@ -16,6 +16,7 @@ import {
   TbClock,
   TbCoin,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
@@ -48,7 +49,7 @@ export function CareersPerksSection({ data, lang }: CareersPerksSectionProps) {
     <section className={`bg-[#F9F8F6] ${sectionPaddingY} relative overflow-hidden`}>
       <div className={sectionContainer}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+        <div className={UI_TOKENS.sectionHeaderCenter}>
           <FadeUp delay={100} duration={600}>
             <span className="inline-block font-mono text-[9.5px] sm:text-xs font-semibold uppercase tracking-wider text-persici-crimson bg-persici-crimson/10 px-3.5 py-1 rounded-full mb-3">
               {data.badge[isAr ? 'ar' : 'en']}

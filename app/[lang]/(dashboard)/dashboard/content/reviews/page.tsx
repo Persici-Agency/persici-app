@@ -13,6 +13,7 @@ import {
   TbLanguage,
   TbWorld,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 type LocalizedField = string | { en?: string; ar?: string } | undefined;
 
@@ -224,7 +225,7 @@ export default function ReviewsManagerPage({
   };
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+    <div className={UI_TOKENS.dashboardPageContainer}>
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
         <div>
@@ -232,7 +233,7 @@ export default function ReviewsManagerPage({
             <TbWorld className="w-4 h-4" />
             <span>{isRtl ? 'إدارة التقييمات ثنائية اللغة (عربي / إنجليزي)' : 'Bilingual Social Proof & Credibility (EN / AR)'}</span>
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className={UI_TOKENS.dashboardPageHeading}>
             {isRtl ? 'حائط التقييمات والشهادات' : 'Reviews & Testimonials Wall'}
           </h1>
           <p className="text-sm text-slate-500 mt-1">

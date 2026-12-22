@@ -6,6 +6,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData, CareerProcessStep } from '../data/careers.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 export interface CareersProcessSectionProps {
   data: CareersHubData['process'];
@@ -19,7 +20,7 @@ export function CareersProcessSection({ data, lang }: CareersProcessSectionProps
     <section className={`bg-white ${sectionPaddingY} relative overflow-hidden border-b border-black/5`}>
       <div className={sectionContainer}>
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+        <div className={UI_TOKENS.sectionHeaderCenter}>
           <FadeUp delay={100} duration={600}>
             <span className="inline-block font-mono text-[9.5px] sm:text-xs font-semibold uppercase tracking-wider text-persici-crimson bg-persici-crimson/10 px-3.5 py-1 rounded-full mb-3">
               {data.badge[isAr ? 'ar' : 'en']}

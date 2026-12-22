@@ -7,6 +7,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { TbLayersLinked, TbBrandDocker, TbBolt, TbShieldLock } from 'react-icons/tb';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface DigitalEngineeringTechStackSectionProps {
   pods: TechStackPod[];
@@ -50,19 +51,19 @@ export function DigitalEngineeringTechStackSection({
       <div className={`${sectionContainer} relative z-10`}>
         {/* Section Header */}
         <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 relative z-10">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-persici-crimson block mb-3">
+          <span className={UI_TOKENS.sectionEyebrowCrimson}>
             {badge || (isRtl ? 'المنظومة التقنية والهندسية' : 'Engineering Technology Matrix')}
           </span>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {/<[a-z][\s\S]*>/i.test(subtitle || "") ? (
             <div
-              className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal [&_p]:mb-2 [&_p:last-child]:mb-0"
+              className={UI_TOKENS.sectionSubtitleRich}
               dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className={UI_TOKENS.sectionSubtitleSlate}>
               {subtitle}
             </p>
           )}

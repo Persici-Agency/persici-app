@@ -58,13 +58,13 @@ const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || 'persici_db';
 
 if (!uri) {
-  console.error('\n❌ Error: MONGODB_URI is not set in environment variables.');
+  console.error('\n[ERROR] Error: MONGODB_URI is not set in environment variables.');
   process.exit(1);
 }
 
-console.log('\n🌱 Persici MongoDB Atlas Master Seeding Engine');
+console.log('\n[SEED] Persici MongoDB Atlas Master Seeding Engine');
 console.log('================================================');
-console.log(`📡 Target Cluster: Atlas (${dbName})\n`);
+console.log(`[INFO] Target Cluster: Atlas (${dbName})\n`);
 
 async function seed() {
   const client = new MongoClient(uri, {
@@ -75,12 +75,12 @@ async function seed() {
   try {
     console.log('⏳ Connecting to MongoDB Atlas...');
     await client.connect();
-    console.log('✅ Connected successfully!\n');
+    console.log('[OK] Connected successfully!\n');
 
     const db = client.db(dbName);
 
     // 0. Seed Root Admin User
-    console.log('🔐 Initializing root administrator account in dashboard_users...');
+    console.log('[AUTH] Initializing root administrator account in dashboard_users...');
     const usersCol = db.collection('dashboard_users');
     await usersCol.createIndex({ email: 1 }, { unique: true });
 
@@ -166,7 +166,7 @@ async function seed() {
     } = solutionsCmsModule;
 
     // 1. Seed Page Contents
-    console.log('\n📄 Seeding page_contents collection...');
+    console.log('\n[FILE] Seeding page_contents collection...');
     const pagesCollection = db.collection('page_contents');
     await pagesCollection.createIndex({ page: 1 }, { unique: true });
 
@@ -204,11 +204,11 @@ async function seed() {
         },
         { upsert: true }
       );
-      console.log(`   ✓ Page synchronized: ${p.page}`);
+      console.log(`    Page synchronized: ${p.page}`);
     }
 
     // 1b. Seed Careers Collection (Active Job Postings)
-    console.log('\n💼 Seeding careers collection...');
+    console.log('\n Seeding careers collection...');
     const careersCol = db.collection('careers');
     await careersCol.createIndex({ slug: 1 }, { unique: true });
     for (const job of careerOpenings) {
@@ -224,10 +224,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Verified/Seeded ${careerOpenings.length} career openings.`);
+    console.log(`    Verified/Seeded ${careerOpenings.length} career openings.`);
 
     // 2. Seed Solutions Collection
-    console.log('\n💡 Seeding solutions offerings collection...');
+    console.log('\n[TIP] Seeding solutions offerings collection...');
     const solutionsCol = db.collection('solutions');
     await solutionsCol.createIndex({ slug: 1 }, { unique: true });
     for (const item of solutionsOfferingsList) {
@@ -239,10 +239,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${solutionsOfferingsList.length} solution offerings.`);
+    console.log(`    Seeded ${solutionsOfferingsList.length} solution offerings.`);
 
     // 3. Seed Industries Collection
-    console.log('\n🏭 Seeding industries offerings collection...');
+    console.log('\n Seeding industries offerings collection...');
     const industriesCol = db.collection('industries');
     await industriesCol.createIndex({ slug: 1 }, { unique: true });
     for (const item of industriesOfferingsList) {
@@ -254,10 +254,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${industriesOfferingsList.length} industry offerings.`);
+    console.log(`    Seeded ${industriesOfferingsList.length} industry offerings.`);
 
     // 4. Seed Real Client Stories (projects collection)
-    console.log('\n💼 Seeding real client stories into projects collection...');
+    console.log('\n Seeding real client stories into projects collection...');
     const projectsCol = db.collection('projects');
     await projectsCol.createIndex({ slug: 1 }, { unique: true });
 
@@ -265,7 +265,7 @@ async function seed() {
     const legacyFakeSlugs = ['nordic-living', 'lumina-beauty', 'urban-pulse', 'atelier-chic'];
     const delRes = await projectsCol.deleteMany({ slug: { $in: legacyFakeSlugs } });
     if (delRes.deletedCount > 0) {
-      console.log(`   ✓ Purged ${delRes.deletedCount} legacy placeholder project records.`);
+      console.log(`    Purged ${delRes.deletedCount} legacy placeholder project records.`);
     }
 
     const baseTime = Date.now();
@@ -287,10 +287,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${clientStoriesData.length} real Persici client stories.`);
+    console.log(`    Seeded ${clientStoriesData.length} real Persici client stories.`);
 
     // 5. Seed Services
-    console.log('\n⚙️  Seeding services collection...');
+    console.log('\n  Seeding services collection...');
     const servicesCol = db.collection('services');
     await servicesCol.createIndex({ slug: 1 }, { unique: true });
     for (const item of servicesList) {
@@ -302,10 +302,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${servicesList.length} growth services.`);
+    console.log(`    Seeded ${servicesList.length} growth services.`);
 
     // 6. Seed Insights Articles (Canonical 9 Persici Thought Leadership & Research Articles)
-    console.log('\n📰 Seeding insights articles collection...');
+    console.log('\n Seeding insights articles collection...');
     const insightsCol = db.collection('insights');
     await insightsCol.createIndex({ slug: 1 }, { unique: true });
 
@@ -319,7 +319,7 @@ async function seed() {
       slug: { $in: legacyFakeInsightSlugs },
     });
     if (delInsightsRes.deletedCount > 0) {
-      console.log(`   ✓ Purged ${delInsightsRes.deletedCount} legacy placeholder insight records.`);
+      console.log(`    Purged ${delInsightsRes.deletedCount} legacy placeholder insight records.`);
     }
 
     for (let idx = 0; idx < insightsData.length; idx++) {
@@ -344,10 +344,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${insightsData.length} real Persici insight & research articles.`);
+    console.log(`    Seeded ${insightsData.length} real Persici insight & research articles.`);
 
     // 7. Seed Client Logos (Canonical sequence)
-    console.log('\n🤝 Seeding client_logos collection...');
+    console.log('\n Seeding client_logos collection...');
     const logosCol = db.collection('client_logos');
     for (const item of clientLogos) {
       const { id, ...rest } = item;
@@ -358,7 +358,7 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${clientLogos.length} canonical client logos.`);
+    console.log(`    Seeded ${clientLogos.length} canonical client logos.`);
 
     // 8. Seed Reviews & Testimonials
     console.log('\n⭐ Seeding reviews & testimonials...');
@@ -383,10 +383,10 @@ async function seed() {
         { upsert: true }
       );
     }
-    console.log(`   ✓ Seeded ${reviewsList.length} client reviews and testimonials.`);
+    console.log(`    Seeded ${reviewsList.length} client reviews and testimonials.`);
 
     // 9. Seed Navigation Menus (Header & Footer)
-    console.log('\n🧭 Seeding navigation_menus collection...');
+    console.log('\n Seeding navigation_menus collection...');
     const navCol = db.collection('navigation_menus');
     await navCol.updateOne(
       { type: 'header' },
@@ -428,12 +428,12 @@ async function seed() {
       },
       { upsert: true }
     );
-    console.log('   ✓ Seeded Header and Footer navigation configurations.');
+    console.log('    Seeded Header and Footer navigation configurations.');
 
-    console.log('\n🎉 SUCCESS! MongoDB Atlas is 100% synchronized with all site data.');
-    console.log('🔑 Root Admin: admin@persiciagency.com | Password: PersiciAdmin2026!\n');
+    console.log('\n[DONE] SUCCESS! MongoDB Atlas is 100% synchronized with all site data.');
+    console.log(' Root Admin: admin@persiciagency.com | Password: PersiciAdmin2026!\n');
   } catch (error) {
-    console.error('\n❌ Error during database seeding:', error);
+    console.error('\n[ERROR] Error during database seeding:', error);
     process.exit(1);
   } finally {
     await client.close();

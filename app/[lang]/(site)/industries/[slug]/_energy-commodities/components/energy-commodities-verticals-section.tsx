@@ -12,6 +12,7 @@ import {
   TbLeaf,
   TbSolarPanel,
 } from 'react-icons/tb';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 
 interface EnergyCommoditiesVerticalsSectionProps {
@@ -42,11 +43,11 @@ export function EnergyCommoditiesVerticalsSection({
     <section id="verticals" className="py-20 sm:py-28 lg:py-32 bg-[#F9F8F6] border-y border-black/[0.04] scroll-mt-24">
       <div className={sectionContainer}>
         {/* Section Header */}
-        <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <span className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-persici-crimson block mb-3">
+        <FadeUp delay={0} duration={700} distance={20} className={UI_TOKENS.sectionHeaderCenter}>
+          <span className={UI_TOKENS.sectionEyebrowCrimson}>
             {badge || (isRtl ? 'القطاعات والأسواق المتخصصة' : 'Domain Verticals')}
           </span>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {subtitle.includes('<') && subtitle.includes('>') ? (
@@ -55,7 +56,7 @@ export function EnergyCommoditiesVerticalsSection({
               dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(subtitle) }}
             />
           ) : (
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+            <p className={UI_TOKENS.sectionSubtitleSlate}>
               {subtitle}
             </p>
           )}

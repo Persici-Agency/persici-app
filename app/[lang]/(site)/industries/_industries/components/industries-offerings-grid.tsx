@@ -9,6 +9,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { TbPlayerPause, TbPlayerPlay } from 'react-icons/tb';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface IndustriesOfferingsGridProps {
   offerings: IndustryOfferingItem[];
@@ -36,7 +37,7 @@ export function IndustriesOfferingsGrid({
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-persici-crimson/10 text-persici-crimson text-xs font-semibold uppercase tracking-wider mb-4">
             {badge || (isRtl ? 'القطاعات المتخصصة' : 'Target Industries')}
           </div>
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
           {subtitle.includes('<') && subtitle.includes('>') ? (

@@ -6,6 +6,7 @@ import { sendContactFormNotification } from '@/lib/email';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
 import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
+import { contactLeadSchema } from '@/lib/validation/leads';
 import type { ContactFormData, LeadAttributionInfo } from '@shared/types';
 
 export const runtime = 'nodejs';
@@ -119,24 +120,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = (await request.json().catch(() => null)) as
-      | (ContactFormData & { recaptchaToken?: string; attribution?: unknown })
-      | null;
-
-    if (!body || !body.email || !body.name) {
-      return NextResponse.json(
-        { error: 'Name and email are required fields.' },
-        { status: 400 }
-      );
+    const rawBody = await request.json().catch(() => null);
+    const parsed = contactLeadSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0]?.message || 'Invalid contact inquiry payload.';
+      return NextResponse.json({ error: firstIssue }, { status: 400 });
     }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address.' },
-        { status: 400 }
-      );
-    }
+    const body = parsed.data;
 
     // Fail-closed server-side reCAPTCHA verification when secret is configured
     const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
@@ -181,15 +171,15 @@ export async function POST(request: NextRequest) {
     }
 
     const contactData: ContactFormData = {
-      name: body.name.trim().slice(0, 100),
-      email: body.email.trim().toLowerCase().slice(0, 150),
-      message: (body.message || '').trim().slice(0, 3000),
-      phone: (body.phone || '').trim().slice(0, 50),
-      subject: (body.subject || 'General Inquiry').trim().slice(0, 200),
-      company: (body.company || '').trim().slice(0, 150),
-      country: (body.country || '').trim().slice(0, 100),
-      jobTitle: (body.jobTitle || '').trim().slice(0, 100),
-      reason: (body.reason || '').trim().slice(0, 100),
+      name: body.name,
+      email: body.email.toLowerCase(),
+      message: body.message,
+      phone: body.phone,
+      subject: body.subject || 'General Inquiry',
+      company: body.company,
+      country: body.country,
+      jobTitle: body.jobTitle,
+      reason: body.reason,
       attribution: sanitizeAttribution(body.attribution),
     };
 

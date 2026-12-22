@@ -3,6 +3,7 @@ import type { SolutionBenefitItem } from '@shared/types';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { ShapedImageContainer, FadeUp } from '@shared';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 
 interface SolutionsBenefitsStripProps {
   title: string;
@@ -24,7 +25,7 @@ export function SolutionsBenefitsStrip({
       <div className={sectionContainer}>
         {/* Section Title with FadeUp */}
         <FadeUp delay={0} duration={700} distance={20} className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-slate-900">
+          <h2 className={UI_TOKENS.sectionHeadingSlate}>
             {title}
           </h2>
         </FadeUp>

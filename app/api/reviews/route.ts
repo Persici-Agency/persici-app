@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb, COLLECTIONS } from '@/lib/mongodb';
-import { ObjectId } from 'mongodb';
+import { ObjectId, type Db } from 'mongodb';
 import { getSessionUser } from '@/lib/auth/jwt';
 import { isRoleAllowed } from '@/lib/auth/rbac';
 import { revalidatePageContent } from '@/lib/revalidate';
@@ -61,7 +61,7 @@ function normalizeReviewDoc(doc: Record<string, unknown> | ReviewItem) {
  * Synchronizes the canonical reviews collection with the embedded reviews array in page_contents
  * for the 'home' page. This keeps both storage locations completely identical and in sync.
  */
-async function syncPageContentsReviews(db: any) {
+async function syncPageContentsReviews(db: Db) {
   try {
     const allReviews = await db
       .collection(COLLECTIONS.REVIEWS)
