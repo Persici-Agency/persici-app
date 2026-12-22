@@ -153,6 +153,7 @@ export type SocialProofProps = {
   starsClassName?: string;
   labelClassName?: string;
   size?: AvatarSize;
+  slotPrefix?: string;
 };
 
 export type AvatarSocialProofProps = SocialProofProps;

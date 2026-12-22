@@ -41,6 +41,7 @@ import {
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { MediaPickerModal } from '@dashboard-shared/components';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
 import {
   DEFAULT_COMMUNICATION_CONFIG,
   inferSocialIconKey,
@@ -132,6 +133,7 @@ export default function CommunicationSocialPage() {
   const params = useParams<{ lang?: string }>();
   const lang = params?.lang === 'ar' ? 'ar' : 'en';
   const isRtl = lang === 'ar';
+  const imageDisplay = useImageDisplayAdmin();
 
   const [config, setConfig] = useState<CommunicationSocialConfig>(DEFAULT_COMMUNICATION_CONFIG);
   const [loading, setLoading] = useState(true);
@@ -206,6 +208,16 @@ export default function CommunicationSocialPage() {
       const data = await res.json();
       if (!res.ok || !data?.success) {
         throw new Error(data?.error || `HTTP ${res.status}`);
+      }
+      if (imageDisplay) {
+        const displaySaved = await imageDisplay.savePendingChanges();
+        if (!displaySaved) {
+          throw new Error(
+            isRtl
+              ? 'تم حفظ البيانات لكن تعذر حفظ بعض إعدادات عرض الصور.'
+              : 'Data saved, but some image display settings failed to save.'
+          );
+        }
       }
       if (data.config) {
         setConfig(data.config);

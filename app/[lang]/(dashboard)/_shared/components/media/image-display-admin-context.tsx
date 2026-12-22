@@ -17,29 +17,50 @@ import {
 } from '@/lib/validation/image-display';
 
 export type ImageDisplaySaveStatus = 'idle' | 'saving' | 'saved' | 'error';
+export type ImageDisplayDraftEntry = ImageDisplayConfig | 'RESET';
 
 interface ImageDisplayAdminContextValue {
   loaded: boolean;
+  hasAnyDirty: boolean;
+  dirtyCount: number;
   getConfig: (
     slotKey: string,
     renderMode?: ImageRenderMode,
     imageUrl?: string
   ) => ImageDisplayConfig;
+  isSlotDirty: (slotKey: string) => boolean;
+  hasSavedOverride: (slotKey: string) => boolean;
   updateConfig: (nextConfig: ImageDisplayConfig) => void;
   resetConfig: (slotKey: string, renderMode?: ImageRenderMode) => void;
+  discardDraft: (slotKey: string) => void;
+  discardAllDrafts: () => void;
+  savePendingChanges: (slotKeys?: string[]) => Promise<boolean>;
   getSlotStatus: (slotKey: string) => ImageDisplaySaveStatus;
 }
 
 const ImageDisplayAdminContext = createContext<ImageDisplayAdminContextValue | null>(null);
 
 export function ImageDisplayAdminProvider({ children }: { children: React.ReactNode }) {
-  const [configsBySlot, setConfigsBySlot] = useState<Record<string, ImageDisplayConfig>>({});
+  const [savedConfigsBySlot, setSavedConfigsBySlot] = useState<
+    Record<string, ImageDisplayConfig>
+  >({});
+  const [draftConfigsBySlot, setDraftConfigsBySlot] = useState<
+    Record<string, ImageDisplayDraftEntry>
+  >({});
   const [statusBySlot, setStatusBySlot] = useState<Record<string, ImageDisplaySaveStatus>>({});
   const [loaded, setLoaded] = useState(false);
 
-  const pendingRef = useRef<Map<string, ImageDisplayConfig>>(new Map());
-  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const savedRef = useRef<Record<string, ImageDisplayConfig>>({});
+  const draftsRef = useRef<Record<string, ImageDisplayDraftEntry>>({});
   const mountedRef = useRef(true);
+
+  useEffect(() => {
+    savedRef.current = savedConfigsBySlot;
+  }, [savedConfigsBySlot]);
+
+  useEffect(() => {
+    draftsRef.current = draftConfigsBySlot;
+  }, [draftConfigsBySlot]);
 
   const setSlotStatus = useCallback((slotKey: string, status: ImageDisplaySaveStatus) => {
     if (!mountedRef.current) return;
@@ -54,66 +75,9 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
     }
   }, []);
 
-  const persistSlot = useCallback(
-    (slotKey: string, payload: ImageDisplayConfig) => {
-      const existingTimer = timersRef.current.get(slotKey);
-      if (existingTimer) {
-        clearTimeout(existingTimer);
-        timersRef.current.delete(slotKey);
-      }
-      pendingRef.current.delete(slotKey);
-
-      setSlotStatus(slotKey, 'saving');
-
-      void fetch('/api/image-display', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          slotKey: payload.slotKey,
-          imageUrl: payload.imageUrl || '',
-          renderMode: payload.renderMode,
-          width: payload.width,
-          height: payload.height,
-          aspectRatio: payload.aspectRatio,
-          customRatioW: payload.customRatioW,
-          customRatioH: payload.customRatioH,
-          objectFit: payload.objectFit,
-          backgroundSize: payload.backgroundSize,
-          backgroundRepeat: payload.backgroundRepeat,
-          position: payload.position,
-          positionX: payload.positionX,
-          positionY: payload.positionY,
-          containerFit: payload.containerFit,
-        }),
-        keepalive: true,
-      })
-        .then(async (res) => {
-          if (!res.ok) {
-            setSlotStatus(slotKey, 'error');
-            return;
-          }
-          const data = await res.json().catch(() => null);
-          if (!mountedRef.current) return;
-          if (!data?.isDefault && data?.config && !pendingRef.current.has(slotKey)) {
-            const clean = sanitizeImageDisplayConfig(data.config);
-            if (clean) {
-              setConfigsBySlot((prev) => ({ ...prev, [slotKey]: clean }));
-            }
-          }
-          setSlotStatus(slotKey, 'saved');
-        })
-        .catch(() => {
-          setSlotStatus(slotKey, 'error');
-        });
-    },
-    [setSlotStatus]
-  );
-
   useEffect(() => {
     mountedRef.current = true;
     let ignore = false;
-    const timersMap = timersRef.current;
-    const pendingMap = pendingRef.current;
 
     const loadAll = async () => {
       try {
@@ -129,7 +93,8 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
             nextMap[clean.slotKey] = clean;
           }
         }
-        setConfigsBySlot(nextMap);
+        savedRef.current = nextMap;
+        setSavedConfigsBySlot(nextMap);
       } catch {
         // Non-blocking initial load
       } finally {
@@ -139,42 +104,29 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
 
     void loadAll();
 
+    // Never auto-save drafts on unmount — edits only persist on explicit Save Section / Save & Publish
     return () => {
       ignore = true;
       mountedRef.current = false;
-      timersMap.forEach((timer) => clearTimeout(timer));
-      timersMap.clear();
-      pendingMap.forEach((cfg, key) => {
-        void fetch('/api/image-display', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            slotKey: cfg.slotKey,
-            imageUrl: cfg.imageUrl || '',
-            renderMode: cfg.renderMode,
-            width: cfg.width,
-            height: cfg.height,
-            aspectRatio: cfg.aspectRatio,
-            customRatioW: cfg.customRatioW,
-            customRatioH: cfg.customRatioH,
-            objectFit: cfg.objectFit,
-            backgroundSize: cfg.backgroundSize,
-            backgroundRepeat: cfg.backgroundRepeat,
-            position: cfg.position,
-            positionX: cfg.positionX,
-            positionY: cfg.positionY,
-            containerFit: cfg.containerFit,
-          }),
-          keepalive: true,
-        }).catch(() => {});
-        pendingMap.delete(key);
-      });
     };
   }, []);
 
   const getConfig = useCallback(
     (slotKey: string, renderMode: ImageRenderMode = 'image', imageUrl?: string) => {
-      const existing = configsBySlot[slotKey];
+      const hasDraft = Object.prototype.hasOwnProperty.call(draftConfigsBySlot, slotKey);
+      if (hasDraft) {
+        const draft = draftConfigsBySlot[slotKey];
+        if (draft === 'RESET') {
+          return createDefaultImageDisplayConfig(slotKey, renderMode, imageUrl);
+        }
+        return {
+          ...draft,
+          renderMode,
+          ...(imageUrl ? { imageUrl } : {}),
+        };
+      }
+
+      const existing = savedConfigsBySlot[slotKey];
       if (existing) {
         return {
           ...existing,
@@ -182,56 +134,159 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
           ...(imageUrl ? { imageUrl } : {}),
         };
       }
+
       return createDefaultImageDisplayConfig(slotKey, renderMode, imageUrl);
     },
-    [configsBySlot]
+    [draftConfigsBySlot, savedConfigsBySlot]
   );
 
-  const updateConfig = useCallback(
-    (nextConfig: ImageDisplayConfig) => {
-      const slotKey = nextConfig.slotKey;
-      // Always retain the draft config in client state so selecting a unit before entering a number never snaps back to 'default'
-      setConfigsBySlot((prev) => ({ ...prev, [slotKey]: nextConfig }));
-
-      pendingRef.current.set(slotKey, nextConfig);
-      const prevTimer = timersRef.current.get(slotKey);
-      if (prevTimer) clearTimeout(prevTimer);
-
-      const timer = setTimeout(() => {
-        persistSlot(slotKey, nextConfig);
-      }, 350);
-      timersRef.current.set(slotKey, timer);
-    },
-    [persistSlot]
+  const isSlotDirty = useCallback(
+    (slotKey: string) => Object.prototype.hasOwnProperty.call(draftConfigsBySlot, slotKey),
+    [draftConfigsBySlot]
   );
 
-  const resetConfig = useCallback(
-    (slotKey: string, renderMode: ImageRenderMode = 'image') => {
-      const prevTimer = timersRef.current.get(slotKey);
-      if (prevTimer) {
-        clearTimeout(prevTimer);
-        timersRef.current.delete(slotKey);
+  const hasSavedOverride = useCallback(
+    (slotKey: string) => Boolean(savedConfigsBySlot[slotKey]),
+    [savedConfigsBySlot]
+  );
+
+  const updateConfig = useCallback((nextConfig: ImageDisplayConfig) => {
+    const slotKey = nextConfig.slotKey;
+    const nextDrafts: Record<string, ImageDisplayDraftEntry> = {
+      ...draftsRef.current,
+      [slotKey]: nextConfig,
+    };
+    draftsRef.current = nextDrafts;
+    setDraftConfigsBySlot(nextDrafts);
+  }, []);
+
+  const resetConfig = useCallback((slotKey: string, renderMode: ImageRenderMode = 'image') => {
+    const hasSaved = Boolean(savedRef.current[slotKey]);
+    const nextDrafts = { ...draftsRef.current };
+    if (hasSaved) {
+      nextDrafts[slotKey] = 'RESET';
+    } else {
+      delete nextDrafts[slotKey];
+    }
+    draftsRef.current = nextDrafts;
+    setDraftConfigsBySlot(nextDrafts);
+    void renderMode;
+  }, []);
+
+  const discardDraft = useCallback((slotKey: string) => {
+    if (!Object.prototype.hasOwnProperty.call(draftsRef.current, slotKey)) return;
+    const nextDrafts = { ...draftsRef.current };
+    delete nextDrafts[slotKey];
+    draftsRef.current = nextDrafts;
+    setDraftConfigsBySlot(nextDrafts);
+    setStatusBySlot((prev) => ({ ...prev, [slotKey]: 'idle' }));
+  }, []);
+
+  const discardAllDrafts = useCallback(() => {
+    draftsRef.current = {};
+    setDraftConfigsBySlot({});
+    setStatusBySlot({});
+  }, []);
+
+  const savePendingChanges = useCallback(
+    async (slotKeys?: string[]): Promise<boolean> => {
+      const currentDrafts = draftsRef.current;
+      const targetKeys = (slotKeys && slotKeys.length > 0 ? slotKeys : Object.keys(currentDrafts)).filter(
+        (key) => Object.prototype.hasOwnProperty.call(currentDrafts, key)
+      );
+
+      if (targetKeys.length === 0) {
+        return true;
       }
-      pendingRef.current.delete(slotKey);
 
-      setConfigsBySlot((prev) => {
-        const copy = { ...prev };
-        delete copy[slotKey];
-        return copy;
-      });
-      setSlotStatus(slotKey, 'saving');
+      targetKeys.forEach((key) => setSlotStatus(key, 'saving'));
 
-      void fetch(`/api/image-display?slotKey=${encodeURIComponent(slotKey)}`, {
-        method: 'DELETE',
-        keepalive: true,
-      })
-        .then((res) => {
-          setSlotStatus(slotKey, res.ok ? 'saved' : 'error');
+      const results = await Promise.all(
+        targetKeys.map(async (slotKey) => {
+          const entry = currentDrafts[slotKey];
+          try {
+            if (entry === 'RESET' || isImageDisplayDefault(entry)) {
+              const res = await fetch(`/api/image-display?slotKey=${encodeURIComponent(slotKey)}`, {
+                method: 'DELETE',
+              });
+              if (!res.ok) {
+                setSlotStatus(slotKey, 'error');
+                return false;
+              }
+
+              const nextSaved = { ...savedRef.current };
+              delete nextSaved[slotKey];
+              savedRef.current = nextSaved;
+
+              const nextDrafts = { ...draftsRef.current };
+              delete nextDrafts[slotKey];
+              draftsRef.current = nextDrafts;
+
+              if (mountedRef.current) {
+                setSavedConfigsBySlot(nextSaved);
+                setDraftConfigsBySlot(nextDrafts);
+              }
+              setSlotStatus(slotKey, 'saved');
+              return true;
+            }
+
+            const res = await fetch('/api/image-display', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                slotKey: entry.slotKey,
+                imageUrl: entry.imageUrl || '',
+                renderMode: entry.renderMode,
+                width: entry.width,
+                height: entry.height,
+                aspectRatio: entry.aspectRatio,
+                customRatioW: entry.customRatioW,
+                customRatioH: entry.customRatioH,
+                objectFit: entry.objectFit,
+                backgroundSize: entry.backgroundSize,
+                backgroundRepeat: entry.backgroundRepeat,
+                position: entry.position,
+                positionX: entry.positionX,
+                positionY: entry.positionY,
+                containerFit: entry.containerFit,
+              }),
+            });
+
+            if (!res.ok) {
+              setSlotStatus(slotKey, 'error');
+              return false;
+            }
+
+            const data = await res.json().catch(() => null);
+            const nextSaved = { ...savedRef.current };
+            if (data?.isDefault) {
+              delete nextSaved[slotKey];
+            } else if (data?.config) {
+              const clean = sanitizeImageDisplayConfig(data.config);
+              if (clean) nextSaved[slotKey] = clean;
+            } else {
+              nextSaved[slotKey] = entry;
+            }
+            savedRef.current = nextSaved;
+
+            const nextDrafts = { ...draftsRef.current };
+            delete nextDrafts[slotKey];
+            draftsRef.current = nextDrafts;
+
+            if (mountedRef.current) {
+              setSavedConfigsBySlot(nextSaved);
+              setDraftConfigsBySlot(nextDrafts);
+            }
+            setSlotStatus(slotKey, 'saved');
+            return true;
+          } catch {
+            setSlotStatus(slotKey, 'error');
+            return false;
+          }
         })
-        .catch(() => {
-          setSlotStatus(slotKey, 'error');
-        });
-      void renderMode;
+      );
+
+      return results.every(Boolean);
     },
     [setSlotStatus]
   );
@@ -241,9 +296,24 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
     [statusBySlot]
   );
 
+  const dirtyCount = Object.keys(draftConfigsBySlot).length;
+
   return (
     <ImageDisplayAdminContext.Provider
-      value={{ loaded, getConfig, updateConfig, resetConfig, getSlotStatus }}
+      value={{
+        loaded,
+        hasAnyDirty: dirtyCount > 0,
+        dirtyCount,
+        getConfig,
+        isSlotDirty,
+        hasSavedOverride,
+        updateConfig,
+        resetConfig,
+        discardDraft,
+        discardAllDrafts,
+        savePendingChanges,
+        getSlotStatus,
+      }}
     >
       {children}
     </ImageDisplayAdminContext.Provider>

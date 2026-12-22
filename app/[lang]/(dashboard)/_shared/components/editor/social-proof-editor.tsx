@@ -213,9 +213,14 @@ export function SocialProofEditor({
         </div>
         {(data.avatars || []).length > 0 && (
           <ImageDisplayControls
-            slotKey={`${slotPrefix}:avatars`}
+            slotKey={`${slotPrefix}:avatar:0`}
             imageUrl={data.avatars?.[0] || ''}
-            defaults={{ width: '36px', height: '36px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+            images={(data.avatars || []).map((url, idx) => ({
+              slotKey: `${slotPrefix}:avatar:${idx}`,
+              imageUrl: url,
+              label: `#${idx + 1}`,
+            }))}
+            defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
           />
         )}
       </div>
