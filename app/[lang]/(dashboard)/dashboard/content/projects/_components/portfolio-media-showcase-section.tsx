@@ -871,7 +871,7 @@ export function PortfolioMediaShowcaseSection({
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-3">
                       <div>
                         <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                           {isRtl ? 'رابط ملف الفيديو (MP4 / WebM)' : 'Video File URL (MP4 / WebM)'}
@@ -1236,7 +1236,7 @@ export function PortfolioMediaShowcaseSection({
                   : 'Interactive App Demo Video (Optional)'}
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-3">
               <div>
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                   {isRtl ? 'رابط ملف الفيديو (MP4 / WebM)' : 'Demo Video URL'}
@@ -2018,7 +2018,7 @@ export function PortfolioMediaShowcaseSection({
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 gap-3.5">
             {gallery.map((img, gIdx) => (
               <div
                 key={gIdx}

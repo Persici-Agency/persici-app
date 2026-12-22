@@ -1710,7 +1710,7 @@ export function IndustriesPageCmsEditor({
                   className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl bg-white font-arabic"
                 />
               </div>
-              <div>
+              <div className="md:col-span-3">
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Hero Image Asset (R2)
                 </label>
@@ -2102,7 +2102,7 @@ export function IndustriesPageCmsEditor({
                         className="w-full px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg font-arabic"
                       />
                     </div>
-                    <div>
+                    <div className="sm:col-span-3">
                       <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                         Icon URL
                       </label>
@@ -3329,7 +3329,7 @@ export function IndustriesPageCmsEditor({
                 className="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-xl bg-white"
               />
             </div>
-            <div>
+            <div className="md:col-span-4">
               <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                 Hero Image (R2)
               </label>
@@ -3781,7 +3781,7 @@ export function IndustriesPageCmsEditor({
                       className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-slate-200 rounded-lg"
                     />
                   </div>
-                  <div>
+                  <div className="sm:col-span-2 lg:col-span-4">
                     <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                       Slide Image (R2)
                     </label>
@@ -4470,7 +4470,7 @@ export function IndustriesPageCmsEditor({
                       ))}
                     </select>
                   </div>
-                  <div>
+                  <div className="sm:col-span-2 lg:col-span-4">
                     <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                       Icon Asset (R2)
                     </label>

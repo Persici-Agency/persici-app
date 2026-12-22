@@ -766,12 +766,6 @@ export function TeamMemberEditorModal({
                     </div>
                   </div>
                 </div>
-                <ImageDisplayControls
-                  slotKey={`team:${form.id || 'draft'}:avatar`}
-                  imageUrl={form.avatar}
-                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top' }}
-                />
-
                 {/* Quality Toggle for Avatar */}
                 <div className="flex items-center justify-between gap-2 text-[10px]">
                   <span className="text-slate-500 font-semibold">
@@ -945,6 +939,14 @@ export function TeamMemberEditorModal({
                     className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono focus:bg-white focus:border-persici-crimson outline-none"
                   />
                 </div>
+              </div>
+
+              <div className="lg:col-span-12">
+                <ImageDisplayControls
+                  slotKey={`team:${form.id || 'draft'}:avatar`}
+                  imageUrl={form.avatar}
+                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top' }}
+                />
               </div>
             </div>
           </div>
