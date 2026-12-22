@@ -117,7 +117,7 @@ export function DarkTestimonialCard({
                   current.avatar ||
                   current.photo ||
                   current.image ||
-                  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'
+                  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90'
                 }
                 alt={current.author}
                 fill

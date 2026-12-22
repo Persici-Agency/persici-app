@@ -28,7 +28,7 @@ export function DiscoverySection({ dict }: DiscoverySectionProps) {
             <div className="mt-4 flex items-center gap-3">
               <div className="relative h-9 w-9 overflow-hidden rounded-full">
                 <Image
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=90"
                   alt={dict.discovery.quoteAuthor}
                   fill
                   className="object-cover"

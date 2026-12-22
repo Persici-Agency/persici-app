@@ -16,6 +16,7 @@ import {
   TbArrowsLeftRight,
   TbGauge,
 } from 'react-icons/tb';
+import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { RichTextEditor } from '@dashboard-shared/components';
 import type { MediaItem } from '@dashboard-shared/components/media/types';
@@ -1111,6 +1112,7 @@ export function PortfolioHeroSection({
                 {isRtl ? 'صورة بوستر الفيديو (Poster Image)' : 'Video Poster Image'}
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={story.heroVideoPoster || ''} size="sm" />
                 <input
                   type="text"
                   value={story.heroVideoPoster || ''}

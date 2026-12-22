@@ -114,7 +114,7 @@ export const consumerProductsData: ConsumerProductsData = {
       ar: 'احجز استشارة متخصصة في القطاع',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Direct-to-Consumer (D2C) Storefront & Headless Commerce Architecture',
@@ -149,7 +149,7 @@ export const consumerProductsData: ConsumerProductsData = {
         en: 'Realities of Consumer Products 01',
         ar: 'واقع المنتجات الاستهلاكية 01',
       },
-      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -164,7 +164,7 @@ export const consumerProductsData: ConsumerProductsData = {
         en: 'Realities of Consumer Products 02',
         ar: 'واقع المنتجات الاستهلاكية 02',
       },
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -179,7 +179,7 @@ export const consumerProductsData: ConsumerProductsData = {
         en: 'Realities of Consumer Products 03',
         ar: 'واقع المنتجات الاستهلاكية 03',
       },
-      image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -194,7 +194,7 @@ export const consumerProductsData: ConsumerProductsData = {
         en: 'Realities of Consumer Products 04',
         ar: 'واقع المنتجات الاستهلاكية 04',
       },
-      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -430,7 +430,7 @@ export const consumerProductsData: ConsumerProductsData = {
       en: 'Modern consumers no longer buy products in isolation — they buy trust, convenience, and alignment with their values. In an era where 84% of consumers demand companies understand their unique needs, legacy consumer goods manufacturers face margin compression and distributor disintermediation. Persici helps consumer enterprises build sovereign digital capabilities, uniting back-office supply chain precision with high-converting customer experiences.',
       ar: 'لم يعد المستهلك العصري يشتري منتجاً فحسب، بل يبحث عن الثقة والراحة والتوافق مع قيمه. في وقت يتوقع فيه 84% من المستهلكين أن تفهم الشركات احتياجاتهم الفردية، تواجه شركات السلع التقليدية ضغوطاً متزايدة على الهوامش وتحديات مع الموزعين. تساعد بيرسيشي المؤسسات الاستهلاكية على امتلاك قدرات رقمية سيادية، تجمع بين دقة الإمداد في الكواليس وتجارب الشراء الاستثنائية للعملاء.',
     },
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '84%',
     metric1Label: {
       en: 'Of Consumers Expect Brands to Understand Their Needs',
@@ -448,7 +448,7 @@ export const consumerProductsData: ConsumerProductsData = {
       en: 'Strategic Advantages for Enterprise Consumer Brands',
       ar: 'المزايا الاستراتيجية للعلامات التجارية والمصنعين',
     },
-    image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'D2C Margin Expansion', ar: 'مضاعفة هوامش التجارة المباشرة' },
@@ -659,7 +659,7 @@ export const consumerProductsData: ConsumerProductsData = {
       en: 'A battle-tested 4-phase transformation framework ensuring seamless legacy integration, minimal business risk, and rapid time to value.',
       ar: 'منهجية تحول مجربة من 4 مراحل تضمن الاندماج السلس مع الأنظمة القائمة، وتقليل المخاطر، وتحقيق أسرع عائد على الاستثمار.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -721,7 +721,7 @@ export const consumerProductsData: ConsumerProductsData = {
       },
       slug: 'the-d2c-paradigm-shift-consumer-goods',
       href: '/insights/the-d2c-paradigm-shift-consumer-goods',
-      image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-18',
     },
     {
@@ -740,7 +740,7 @@ export const consumerProductsData: ConsumerProductsData = {
       },
       slug: 'building-autonomous-consumer-supply-chain',
       href: '/insights/building-autonomous-consumer-supply-chain',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-29',
     },
     {
@@ -759,7 +759,7 @@ export const consumerProductsData: ConsumerProductsData = {
       },
       slug: 'digital-product-passports-esg-guide',
       href: '/insights/digital-product-passports-esg-guide',
-      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-14',
     },
   ],

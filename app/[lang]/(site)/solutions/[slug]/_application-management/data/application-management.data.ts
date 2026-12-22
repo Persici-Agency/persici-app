@@ -105,7 +105,7 @@ export const applicationManagementData: ApplicationManagementData = {
       ar: 'احجز استشارة استراتيجية',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Native & Cross-Platform Development (Swift, Kotlin, Flutter, React Native)',
@@ -221,7 +221,7 @@ export const applicationManagementData: ApplicationManagementData = {
       en: 'In today\'s hyper-connected market, your mobile app is where customer trust is won or lost. High latency, clunky interfaces, or frequent crashes directly erode customer lifetime value. Persici architects resilient mobile solutions that unite speed, fluid motion, security, and continuous delivery to outperform market expectations.',
       ar: 'في عالمنا الرقمي المتسارع، يُعد تطبيق الهاتف المساحة الأولى لبناء ثقة عملائك أو خسارتها. البطء في الاستجابة أو تعقيد الواجهات يؤدي فوراً إلى تراجع ولاء العملاء. في بيرسيشي نصمم ونطور تطبيقات تدمج بين السرعة الفائقة، والأمان المؤسسي، وسهولة الاستخدام لتتفوق على تطلعات السوق.',
     },
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '99.98%',
     metric1Label: {
       en: 'Crash-Free Sessions Across Production',
@@ -239,7 +239,7 @@ export const applicationManagementData: ApplicationManagementData = {
       en: 'Architectural Advantages Built for Sustainable Scale',
       ar: 'مزايا معمارية مصممة للنمو المؤسسي المستدام',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -441,7 +441,7 @@ export const applicationManagementData: ApplicationManagementData = {
       en: 'A battle-tested 4-phase agile engineering engine that cuts time-to-market without compromising code quality, security, or stability.',
       ar: 'محرك هندسي متكامل ومجرب من 4 مراحل يقلص الوقت اللازم للوصول إلى السوق دون أي مساومة على جودة الكود أو الأمان.',
     },
-    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -490,7 +490,7 @@ export const applicationManagementData: ApplicationManagementData = {
       },
       date: 'Aug 2026',
       href: '/insights/cross-platform-vs-native-2026',
-      image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=90',
     },
     {
       id: 'offline-first-mobile',
@@ -505,7 +505,7 @@ export const applicationManagementData: ApplicationManagementData = {
       },
       date: 'Jul 2026',
       href: '/insights/offline-first-mobile-architectures',
-      image: 'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=1920&q=90',
     },
     {
       id: 'scaling-push-notifications',
@@ -520,7 +520,7 @@ export const applicationManagementData: ApplicationManagementData = {
       },
       date: 'Jun 2026',
       href: '/insights/scaling-push-notifications',
-      image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 

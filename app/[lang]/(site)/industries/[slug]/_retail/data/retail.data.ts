@@ -110,7 +110,7 @@ export const retailData: RetailData = {
       ar: 'احجز جلسة تحول قطاع التجزئة',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Store of the Future: RFID Clienteling & In-Store Digital Integration',
@@ -145,7 +145,7 @@ export const retailData: RetailData = {
         en: 'Realities of Retail 01',
         ar: 'واقع قطاع التجزئة 01',
       },
-      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -160,7 +160,7 @@ export const retailData: RetailData = {
         en: 'Realities of Retail 02',
         ar: 'واقع قطاع التجزئة 02',
       },
-      image: 'https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -175,7 +175,7 @@ export const retailData: RetailData = {
         en: 'Realities of Retail 03',
         ar: 'واقع قطاع التجزئة 03',
       },
-      image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -190,7 +190,7 @@ export const retailData: RetailData = {
         en: 'Realities of Retail 04',
         ar: 'واقع قطاع التجزئة 04',
       },
-      image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -426,7 +426,7 @@ export const retailData: RetailData = {
       en: 'Retail is undergoing a structural transformation. Treating e-commerce and physical brick-and-mortar stores as separate, competing cost centers results in fragmented shopper data, inconsistent pricing, and costly inventory mismatches. Winning retailers are those that integrate online convenience with the tangible immediacy of the physical store. Persici helps enterprise retailers unify their core architecture, unlocking 360-degree customer identity, automated order fulfillment, and compounding store profitability.',
       ar: 'يشهد قطاع التجزئة تحولاً هيكلياً عميقاً. إن التعامل مع المتاجر الإلكترونية والفروع التقليدية ككيانات منفصلة متنافسة يؤدي إلى تشتت بيانات العملاء، وتضارب الأسعار، وخسائر فادحة في المخزون. تجار التجزئة الناجحون هم من يدمجون سهولة الشراء الرقمي مع متعة وسرعة التجربة في المتجر الفعلي. تمكن بيرسيشي كبرى شركات التجزئة من توحيد بنيتها التقنية، وبناء هوية شاملة للمتسوقين، وأتمتة التوريد لمضاعفة ربحية المتاجر.',
     },
-    image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -434,7 +434,7 @@ export const retailData: RetailData = {
       en: 'Validated Growth Advantages for Modern Retailers',
       ar: 'مكتسبات تجارية مثبتة لرواد تجارة التجزئة',
     },
-    image: 'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Stockout Elimination', ar: 'القضاء على نفاد المخزون' },
@@ -645,7 +645,7 @@ export const retailData: RetailData = {
       en: 'A battle-tested 4-phase transformation process designed for zero retail downtime, seamless ERP integration, and rapid measurable uplift in store sales.',
       ar: 'منهجية تحول مجربة من 4 مراحل تضمن استمرار مبيعات المتاجر دون توقف، والاندماج السلس مع أنظمة ERP، وتحقيق نمو سريع وملموس في الإيرادات.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -707,7 +707,7 @@ export const retailData: RetailData = {
       },
       slug: 'the-death-of-the-siloed-store-unified-commerce',
       href: '/insights/the-death-of-the-siloed-store-unified-commerce',
-      image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-14',
     },
     {
@@ -726,7 +726,7 @@ export const retailData: RetailData = {
       },
       slug: 'distributed-order-management-ship-from-store',
       href: '/insights/distributed-order-management-ship-from-store',
-      image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-24',
     },
     {
@@ -745,7 +745,7 @@ export const retailData: RetailData = {
       },
       slug: 'reverse-logistics-optimization-returns-guide',
       href: '/insights/reverse-logistics-optimization-returns-guide',
-      image: 'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-08',
     },
   ],

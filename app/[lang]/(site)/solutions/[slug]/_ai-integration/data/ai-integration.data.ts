@@ -110,7 +110,7 @@ export const aiIntegrationData: AiIntegrationData = {
       ar: 'احجز تدقيق معمارية الذكاء الاصطناعي',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Enterprise Private LLM Fine-Tuning & Air-Gapped GCC Deployment',
@@ -337,7 +337,7 @@ export const aiIntegrationData: AiIntegrationData = {
       en: 'Most enterprise AI initiatives fail because they treat large language models as standalone chatbots rather than deep system integrations. At Persici, we engineer production AI as an architectural layer — grounding foundation models in your proprietary data pipelines, enforcing deterministic guardrails to eliminate hallucinations, and integrating directly with existing ERPs, CRMs, and core databases. Our solutions prioritize data sovereignty, local GCC cloud compliance (Saudi NDMO and UAE AI ethics), sub-second inference latency, and measurable ROI. Whether automating high-volume document workflows or building autonomous agentic loops, we turn artificial intelligence into a reliable, secure, and compounding growth engine.',
       ar: 'تفشل معظم مبادرات الذكاء الاصطناعي في المؤسسات لأنها تتعامل مع النماذج كأدوات محادثة معزولة بدلاً من دمجها في صميم الأنظمة البرمجية. في بيرسيشي، نهندس الذكاء الاصطناعي كطبقة معمارية حيوية، ونربط النماذج ببيانات مؤسستك الخاصة، ونطبق حواجز حماية صارمة لمنع الهلوسة، مع التكامل المباشر مع قواعد البيانات وأنظمة ERP و CRM. نضع في مقدمة أولوياتنا سيادة البيانات، والامتثال للوائح الخليجية (سدايا وضوابط الإمارات)، مع تحقيق زمن استجابة سريع وعائد استثماري ملموس يضاعف الكفاءة التشغيلية.',
     },
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '85%+',
     metric1Label: {
       en: 'Routine Workflow Automation',
@@ -355,7 +355,7 @@ export const aiIntegrationData: AiIntegrationData = {
       en: 'Strategic Advantages of Persici AI Engineering',
       ar: 'المزايا الاستراتيجية لمعمارية الذكاء الاصطناعي في بيرسيشي',
     },
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -637,7 +637,7 @@ export const aiIntegrationData: AiIntegrationData = {
       en: 'A rigorous four-phase engineering framework designed to eliminate hallucination risk, guarantee sovereign compliance, and deliver rapid measurable ROI.',
       ar: 'إطار عمل هندسي دقيق من أربع مراحل مصمم للقضاء على مخاطر الهلوسة، وضمان السيادة الرقمية، وتحقيق عائد استثماري سريع وملموس.',
     },
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {

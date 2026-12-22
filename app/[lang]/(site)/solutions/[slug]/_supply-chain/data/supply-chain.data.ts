@@ -110,7 +110,7 @@ export const supplyChainData: SupplyChainData = {
       ar: 'احجز تدقيق استراتيجية سلاسل الإمداد',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Multi-Echelon Real-Time Inventory Visibility (ERP & WMS)',
@@ -325,7 +325,7 @@ export const supplyChainData: SupplyChainData = {
       en: 'Modern enterprise supply chains face unprecedented volatility: geopolitical chokepoints, escalating fuel and shipping tariffs, port bottlenecks, and soaring customer expectations for same-day delivery. Organizations operating on siloed legacy spreadsheets and disconnected ERP databases suffer from chronic stockouts, bloated working capital, and missed fulfillment promises. Transforming your supply chain with autonomous AI sensing, distributed order routing, and real-time visibility turns vulnerability into an insurmountable competitive advantage.',
       ar: 'تواجه سلاسل الإمداد المؤسسية اليوم تقلبات غير مسبوقة: اختناقات المضائق الجيوسياسية، وارتفاع أجور الشحن والوقود، وازدحام الموانئ، وتوقعات العملاء المتصاعدة بالتوصيل في نفس اليوم. إن الشركات التي لا تزال تعتمد على جداول البيانات المعزولة وقواعد البيانات المفككة تعاني من نفاد المخزون، وتضخم رأس المال العامل، والإخفاق في الوفاء بوعود التسليم. إن تحويل سلسلة إمدادك عبر الذكاء الاصطناعي والتوجيه الموزع للطلبات والرؤية اللحظية يحول التحديات إلى ميزة تنافسية كبرى.',
     },
-    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '99.4%',
     metric1Label: {
       en: 'On-Time In-Full (OTIF) Fulfillment Rate',
@@ -343,7 +343,7 @@ export const supplyChainData: SupplyChainData = {
       en: 'Strategic Supply Chain Outcomes That Protect Margins & Deliver Velocity',
       ar: 'نتائج استراتيجية ملموسة تحمي هوامش الربح وتضاعف سرعة التوصيل',
     },
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -635,7 +635,7 @@ export const supplyChainData: SupplyChainData = {
       en: 'A pragmatic engineering methodology that connects software, robotics, and operational field execution into an adaptive, resilient value engine.',
       ar: 'منهجية هندسية وتشغيلية راسخة تربط البرمجيات المتقدمة والروبوتات بالعمل الميداني لبناء محرك قيمة مرن وقابل للتكيف المستمر.',
     },
-    image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -699,7 +699,7 @@ export const supplyChainData: SupplyChainData = {
       },
       date: '2026-03-05',
       readTime: '8 min read',
-      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/autonomous-supply-chain-control-towers',
     },
     {
@@ -720,7 +720,7 @@ export const supplyChainData: SupplyChainData = {
       },
       date: '2026-02-22',
       readTime: '7 min read',
-      image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/micro-fulfillment-dark-stores-blueprint',
     },
   ],

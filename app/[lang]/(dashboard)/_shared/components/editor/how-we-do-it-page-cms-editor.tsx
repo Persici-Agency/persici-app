@@ -17,6 +17,7 @@ import {
   TbStar,
   TbLayersSubtract,
 } from 'react-icons/tb';
+import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   extractHowWeDoItFeatureSlug,
@@ -1416,6 +1417,7 @@ export function HowWeDoItPageCmsEditor({
                   Hero Image Asset (R2)
                 </label>
                 <div className="flex gap-2">
+                  <ImagePreviewThumb src={hubData.heroImage || ''} size="sm" />
                   <input
                     type="text"
                     value={hubData.heroImage || ''}
@@ -2022,6 +2024,7 @@ export function HowWeDoItPageCmsEditor({
                 Delivery Illustration Image Asset (R2)
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={hubData.deliveryImage || ''} size="sm" />
                 <input
                   type="text"
                   value={hubData.deliveryImage || ''}
@@ -2674,6 +2677,7 @@ export function HowWeDoItPageCmsEditor({
               Hero Image Asset (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.hero.image || ''} size="sm" />
               <input
                 type="text"
                 value={featData.hero.image || ''}
@@ -3197,6 +3201,7 @@ export function HowWeDoItPageCmsEditor({
               Side Illustration Asset (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.whyItMatters.image || ''} size="sm" />
               <input
                 type="text"
                 value={featData.whyItMatters.image || ''}
@@ -3301,6 +3306,7 @@ export function HowWeDoItPageCmsEditor({
               Banner Illustration Asset (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.benefitsStrip.image || ''} size="sm" />
               <input
                 type="text"
                 value={featData.benefitsStrip.image || ''}

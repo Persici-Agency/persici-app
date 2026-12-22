@@ -124,7 +124,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
       ar: 'احجز جلسة تدقيق استراتيجية',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Certified Enterprise Platforms: Shopify Plus, Salla, Zid & Headless',
@@ -448,7 +448,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
       en: 'At Persici, we go beyond building online stores. We create fully integrated digital commerce experiences that combine strategy, technology, creative execution, performance marketing, and data under one powerful growth ecosystem. From platform development and seamless user experience to paid media, analytics, and conversion optimization, we manage every stage of the customer journey. Our expertise across Shopify Plus, Salla, Zid, WordPress, Google, Meta, TikTok, and Snapchat enables us to build scalable solutions tailored to each brand’s market and business goals. By connecting technology, creativity, and performance, we help brands attract the right customers, increase conversions, reduce acquisition costs, and achieve sustainable revenue growth. Persici turns digital commerce into a scalable, continuously optimized engine for long-term business success.',
       ar: 'في بيرسيشي، نتجاوز مجرد بناء متجر إلكتروني تقليدي. نحن نبتكر تجارب تجارة رقمية متكاملة تماماً تجمع بين الاستراتيجية، والتقنية المتقدمة، والتنفيذ الإبداعي، والتسويق بالأداء، والبيانات تحت مظلة منظومة نمو موحدة. من تطوير المنصات وتجربة المستخدم السلسة إلى الحملات الإعلانية، والتحليلات، وتحسين معدلات التحويل، ندير كل مرحلة من رحلة العميل. تمكننا خبراتنا عبر شوبيفاي بلس، وسلة، وزد، وووردبريس، وجوجل، وميتا، وتيك توك، وسناب شات من بناء حلول قابلة للتوسع مصممة خصيصاً لكل سوق وأهداف كل علامة تجارية.',
     },
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '+340%',
     metric1Label: {
       en: 'Average GMV Scaling in 12 Months',
@@ -466,7 +466,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
       en: 'Strategic Benefits of Persici Commerce Architecture',
       ar: 'المزايا الاستراتيجية لمعمارية التجارة الرقمية في بيرسيشي',
     },
-    image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -777,7 +777,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
       en: 'A battle-tested 4-phase retail acceleration engine that unites strategy, storefront speed, performance acquisition, and automated retention loops.',
       ar: 'محرك تسريع تجاري متكامل ومجرب من 4 مراحل يربط بين الاستراتيجية، وسرعة المتجر، وإعلانات الأداء، ومسارات الاستبقاء المؤتمتة.',
     },
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -840,7 +840,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
         en: 'Why modern retail brands in Saudi Arabia and the UAE are abandoning heavy monolithic templates in favor of sub-second headless storefronts and modular API architectures.',
         ar: 'لماذا تتخلى كبرى العلامات التجارية في السعودية والإمارات عن القوالب التقليدية لصالح المتاجر الهجينة فائقة السرعة وواجهات برمجة التطبيقات المعيارية.',
       },
-      image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/gcc-headless-commerce-shift',
       systemType: 'insight',
     },
@@ -861,7 +861,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
         en: 'A step-by-step breakdown of how localized friction-free mobile checkout flows decrease cart abandonment rates by up to 42% for GCC e-commerce brands.',
         ar: 'دليل عملي مفصل يوضح كيف تساهم مسارات الدفع الميسرة والموطنة في تقليص نسب السلات المتروكة بما يصل إلى 42% للمتاجر الخليجية.',
       },
-      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/sub-second-checkouts-bnpl-mada',
       systemType: 'insight',
     },
@@ -882,7 +882,7 @@ export const ecommerceGrowthData: EcommerceGrowthData = {
         en: 'With rising ad auction costs across Meta and Google, discover how automated WhatsApp and email retention loops protect your contribution margins.',
         ar: 'مع ارتفاع تكاليف المزادات الإعلانية عبر ميتا وجوجل، اكتشف كيف تحمي مسارات الواتساب والبريد المؤتمتة هوامش ربحيتك الصافية.',
       },
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/retention-first-profitability-loops',
       systemType: 'insight',
     },

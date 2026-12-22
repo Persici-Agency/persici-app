@@ -110,7 +110,7 @@ export const uxProductDesignData: UxProductDesignData = {
       ar: 'احجز تدقيق تجربة المستخدم',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Product Strategy & Discovery Roadmaps',
@@ -337,7 +337,7 @@ export const uxProductDesignData: UxProductDesignData = {
       en: 'Digital products rarely fail due to backend technology; they fail because users experience cognitive overload, unintuitive workflows, and compounding friction. Persici’s product design methodology replaces subjective guesswork with behavioral telemetry and rigorous validation. We align customer intent directly with commercial objectives, delivering digital products that command market adoption, reduce customer acquisition costs, and build enduring enterprise loyalty.',
       ar: 'نادراً ما تفشل المنتجات الرقمية بسبب البنية التقنية، بل تفشل بسبب الإرهاق المعرفي، والمسارات غير البديهية، والاحتكاك التفاعلي. تستبدل منهجية بيرسيشي في تصميم المنتجات التخمين بالبيانات السلوكية والتحقق الميداني الصارم. نحن نوائم دوافع المستخدمين مع الأهداف التجارية للمؤسسة، لنبتكر تجارب تعزز معدلات التحويل، وتخفض تكلفة الاستحواذ، وتبني ولاءً راسخاً للعلامة.',
     },
-    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '+280%',
     metric1Label: {
       en: 'Task Completion Rate Lift',
@@ -355,7 +355,7 @@ export const uxProductDesignData: UxProductDesignData = {
       en: 'The Persici Product Design Advantage',
       ar: 'المزايا الاستراتيجية لتصميم المنتجات مع بيرسيشي',
     },
-    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -633,7 +633,7 @@ export const uxProductDesignData: UxProductDesignData = {
       en: 'A rigorous four-phase design-to-production framework engineered to validate ideas early, eliminate rework, and accelerate time-to-market.',
       ar: 'منظومة عمل متكاملة في أربع مراحل استراتيجية تضمن التحقق المبكر من الفرضيات، والقضاء على الهدر وإطلاق المنتج في زمن قياسي.',
     },
-    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -696,7 +696,7 @@ export const uxProductDesignData: UxProductDesignData = {
         en: 'How leading engineering teams eliminate visual drift, automate dark mode, and accelerate multi-platform frontend delivery by 65% through tokenized design architectures.',
         ar: 'كيف تقضي الفرق الهندسية الرائدة على التباين البصري وتؤتمت السمات الداكنة وتسرع إطلاق الواجهات بنسبة 65% عبر رموز التصميم المعيارية.',
       },
-      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/design-tokens-enterprise-scale',
     },
     {
@@ -716,7 +716,7 @@ export const uxProductDesignData: UxProductDesignData = {
         en: 'Accessibility is not an afterthought; it is a competitive advantage. Discover practical UX guidelines for contrast ratios, keyboard navigation, and screen-reader tree architecture.',
         ar: 'إمكانية الوصول ليست خياراً ثانوياً، بل ميزة تنافسية حاسمة. اكتشف إرشادات عملية للتباين، والتنقل بلوحة المفاتيح وقارئات الشاشة.',
       },
-      image: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/wcag-accessibility-modern-saas',
     },
     {
@@ -736,7 +736,7 @@ export const uxProductDesignData: UxProductDesignData = {
         en: 'How visual hierarchy, progressive disclosure, and contextual data visualization transform intimidating financial interfaces into trust-inspiring customer journeys.',
         ar: 'كيف يساهم التسلسل البصري الذكي والكشف التدريجي عن المعلومات في تحويل الشاشات المالية المعقدة إلى تجارب تبني ثقة المستثمر.',
       },
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/cognitive-load-reduction-fintech',
     },
     {
@@ -756,7 +756,7 @@ export const uxProductDesignData: UxProductDesignData = {
         en: 'Subtle tactile feedback, animated validation states, and instant progress markers turn anxiety-inducing purchase moments into effortless, rewarding conversions.',
         ar: 'الاستجابة اللمسية الدقيقة، وحركات التحقق الفوري، ومؤشرات التقدم الواضحة تحول لحظات الشراء المقلقة إلى عمليات سلسة وممتعة.',
       },
-      image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/micro-interactions-checkout-conversion',
     },
   ],

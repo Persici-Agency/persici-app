@@ -167,7 +167,7 @@ export function FloatingAppointmentWidget({ lang, dict }: FloatingAppointmentWid
               {/* Advisor Avatar with Online Status */}
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-xs">
                 <Image
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90"
                   alt={dict.floatingAppointment?.advisorName || 'Aaron'}
                   fill
                   className="object-cover"
