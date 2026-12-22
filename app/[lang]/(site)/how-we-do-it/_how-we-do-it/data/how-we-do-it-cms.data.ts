@@ -212,7 +212,7 @@ export const DEFAULT_HOW_WE_DO_IT_CLIENT_STORIES: FeaturedClientStoryItem[] = [
       { id: 'm3', value: '4.9★', label: { en: 'Store Rating', ar: 'تقييم التطبيق' } },
     ],
     image:
-      'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1920&q=90',
     ctaText: { en: 'View Case Study', ar: 'استكشف القصة' },
     ctaHref: '/client-stories/hala-food-mobile-app-development',
   },
@@ -234,7 +234,7 @@ export const DEFAULT_HOW_WE_DO_IT_CLIENT_STORIES: FeaturedClientStoryItem[] = [
       { id: 'm2', value: '99.99%', label: { en: 'Vault Uptime', ar: 'جاهزية المنظومة' } },
     ],
     image:
-      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=90',
     ctaText: { en: 'View Case Study', ar: 'استكشف القصة' },
     ctaHref: '/client-stories/chopon-sourcing-engine-for-luxury-timepieces',
   },
@@ -256,7 +256,7 @@ export const DEFAULT_HOW_WE_DO_IT_CLIENT_STORIES: FeaturedClientStoryItem[] = [
       { id: 'm2', value: '2.8x', label: { en: 'Mobile Conversion', ar: 'تحويل الجوال' } },
     ],
     image:
-      'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1920&q=90',
     ctaText: { en: 'View Case Study', ar: 'استكشف القصة' },
     ctaHref: '/client-stories/protes-sports-technical-restoration',
   },
@@ -274,7 +274,7 @@ export const DEFAULT_HOW_WE_DO_IT_INSIGHTS: ContentCardItem[] = [
     date: { en: 'September 02, 2026', ar: '٢ سبتمبر ٢٠٢٦' },
     href: '/insights/can-gen-ai-help-agile-teams-improve-delivery-clarity',
     image:
-      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=90',
   },
   {
     id: 'insight-2',
@@ -287,7 +287,7 @@ export const DEFAULT_HOW_WE_DO_IT_INSIGHTS: ContentCardItem[] = [
     date: { en: 'August 18, 2026', ar: '١٨ أغسطس ٢٠٢٦' },
     href: '/insights/what-star-formation-taught-me-about-solving-business-problems',
     image:
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=90',
   },
   {
     id: 'insight-3',
@@ -300,7 +300,7 @@ export const DEFAULT_HOW_WE_DO_IT_INSIGHTS: ContentCardItem[] = [
     date: { en: 'July 14, 2026', ar: '١٤ يوليو ٢٠٢٦' },
     href: '/insights',
     image:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90',
   },
 ];
 

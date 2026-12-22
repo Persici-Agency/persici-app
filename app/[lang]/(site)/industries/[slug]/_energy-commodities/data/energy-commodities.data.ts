@@ -110,7 +110,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       ar: 'استشر خبراء الطاقة وتجارة السلع',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Energy Trading & Quantitative Risk Management (ETRM) Pipelines',
@@ -145,7 +145,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
         en: 'Realities of Energy 01',
         ar: 'واقع قطاع الطاقة 01',
       },
-      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -160,7 +160,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
         en: 'Realities of Energy 02',
         ar: 'واقع قطاع الطاقة 02',
       },
-      image: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -175,7 +175,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
         en: 'Realities of Energy 03',
         ar: 'واقع قطاع الطاقة 03',
       },
-      image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1920&q=90',
     },
     {
       title: {
@@ -190,7 +190,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
         en: 'Realities of Energy 04',
         ar: 'واقع قطاع الطاقة 04',
       },
-      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=90',
     },
   ],
 
@@ -426,7 +426,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       en: 'The global energy and commodities landscape is undergoing the most monumental transition since the Industrial Revolution. Energy producers and trading houses must balance two equally urgent imperatives: ensuring uninterrupted, affordable energy security while aggressively decarbonizing operations to meet net-zero targets. Fragmented legacy SCADA silos, manual spreadsheet trading workflows, and disconnected supply chains leave enterprises vulnerable to extreme market shocks. Persici delivers sovereign digital architectures that unite field telemetry with quantitative trading intelligence, ensuring long-term profitability and global climate resilience.',
       ar: 'يشهد قطاع الطاقة والسلع العالمي أهم مرحلة تحول منذ الثورة الصناعية. يتعين على منتجي الطاقة ومجموعات تجارة السلع تحقيق توازن دقيق بين أمرين متساويين في الأهمية: ضمان أمن الإمدادات بتكاليف تنافسية، وتسريع إزالة الكربون للوصول إلى الحياد الصفري. إن أنظمة SCADA المنعزلة، وإدارة الصفقات اليدوية، وسلاسل الإمداد المتباعدة تجعل الشركات عرضة لصدمات الأسواق الحادة. تقدم بيرسيشي معماريات رقمية سيادية تربط مستشعرات الحقول بمحركات التداول الكمي الذكية، مما يضمن الربحية المستدامة والصمود في مشهد الطاقة المتجدد.',
     },
-    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -434,7 +434,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       en: 'Strategic Advantages for Energy & Commodity Enterprises',
       ar: 'المكتسبات الاستراتيجية لكبرى شركات الطاقة والسلع',
     },
-    image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: { en: 'Grid Stability & Peak Shaving', ar: 'استقرار الشبكة وحلاقة ذروة الأحمال' },
@@ -645,7 +645,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       en: 'A rigorous industrial delivery framework engineered to safeguard continuous physical operations, ensure grid safety, and accelerate commercial returns.',
       ar: 'منهجية تنفيذ صناعية صارمة مصممة لحماية استمرار العمليات التشغيلية، وضمان سلامة الشبكات، وتحقيق أسرع عائد تجاري ملموس.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -707,7 +707,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       },
       slug: 'autonomous-smart-grid-solar-wind-management',
       href: '/insights/autonomous-smart-grid-solar-wind-management',
-      image: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1920&q=90',
       date: '2026-02-16',
     },
     {
@@ -726,7 +726,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       },
       slug: 'quantitative-commodity-trading-ais-etrm',
       href: '/insights/quantitative-commodity-trading-ais-etrm',
-      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-26',
     },
     {
@@ -745,7 +745,7 @@ export const energyCommoditiesData: EnergyCommoditiesData = {
       },
       slug: 'scope-1-3-carbon-ledgering-guide',
       href: '/insights/scope-1-3-carbon-ledgering-guide',
-      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1920&q=90',
       date: '2026-01-09',
     },
   ],

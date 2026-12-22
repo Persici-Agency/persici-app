@@ -23,6 +23,7 @@ import {
   TbCpu,
   TbWorld,
 } from 'react-icons/tb';
+import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import { SectionAccordion } from './section-accordion';
 import { RichTextEditor } from './rich-text-editor';
@@ -1450,6 +1451,7 @@ export function IndustriesPageCmsEditor({
                       Card Image URL
                     </label>
                     <div className="flex gap-2">
+                      <ImagePreviewThumb src={cardImg} size="sm" />
                       <input
                         type="text"
                         value={cardImg}
@@ -1706,6 +1708,7 @@ export function IndustriesPageCmsEditor({
                   Hero Image Asset (R2)
                 </label>
                 <div className="flex gap-2">
+                  <ImagePreviewThumb src={hubData.heroImage || ''} size="sm" />
                   <input
                     type="text"
                     value={hubData.heroImage || ''}
@@ -2092,6 +2095,7 @@ export function IndustriesPageCmsEditor({
                         Icon URL
                       </label>
                       <div className="flex gap-1.5">
+                        <ImagePreviewThumb src={item.icon || ''} size="sm" />
                         <input
                           type="text"
                           value={item.icon || ''}
@@ -2231,6 +2235,7 @@ export function IndustriesPageCmsEditor({
                 Section Visual Image (R2)
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={hubData.whyItMattersImage} size="sm" />
                 <input
                   type="text"
                   value={hubData.whyItMattersImage}
@@ -2401,6 +2406,7 @@ export function IndustriesPageCmsEditor({
                 Wide Banner Image (R2)
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={hubData.benefitsImage} size="sm" />
                 <input
                   type="text"
                   value={hubData.benefitsImage}
@@ -2626,6 +2632,7 @@ export function IndustriesPageCmsEditor({
                 Delivery Image (R2)
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={hubData.deliveryImage} size="sm" />
                 <input
                   type="text"
                   value={hubData.deliveryImage}
@@ -3294,6 +3301,7 @@ export function IndustriesPageCmsEditor({
                 Hero Image (R2)
               </label>
               <div className="flex gap-1.5">
+                <ImagePreviewThumb src={featData.hero.image} size="sm" />
                 <input
                   type="text"
                   value={featData.hero.image}
@@ -3740,6 +3748,7 @@ export function IndustriesPageCmsEditor({
                       Slide Image (R2)
                     </label>
                     <div className="flex gap-1.5">
+                      <ImagePreviewThumb src={slide.image} size="sm" />
                       <input
                         type="text"
                         value={slide.image}
@@ -4422,6 +4431,7 @@ export function IndustriesPageCmsEditor({
                       Icon Asset (R2)
                     </label>
                     <div className="flex gap-1.5">
+                      <ImagePreviewThumb src={card.icon} size="sm" />
                       <input
                         type="text"
                         value={card.icon}
@@ -4655,6 +4665,7 @@ export function IndustriesPageCmsEditor({
               Section Image (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.whyItMatters.image} size="sm" />
               <input
                 type="text"
                 value={featData.whyItMatters.image}
@@ -4854,6 +4865,7 @@ export function IndustriesPageCmsEditor({
               Banner Image (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.benefitsStrip.image} size="sm" />
               <input
                 type="text"
                 value={featData.benefitsStrip.image}
@@ -5774,6 +5786,7 @@ export function IndustriesPageCmsEditor({
               Delivery Image (R2)
             </label>
             <div className="flex gap-2">
+              <ImagePreviewThumb src={featData.delivery.image} size="sm" />
               <input
                 type="text"
                 value={featData.delivery.image}

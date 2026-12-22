@@ -23,7 +23,7 @@ export const productManagementData = {
       en: 'Living Products',
       ar: 'المنتجات الحية',
     },
-    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1920&q=90',
     ctaText: {
       en: 'Explore Product Thinking',
       ar: 'استكشف منهجية المنتج',
@@ -112,7 +112,7 @@ export const productManagementData = {
       en: 'Traditional project management stops when software goes live. But true digital value starts at launch. By shifting to a product mindset, organizations continuously inspect telemetry, refine customer experiences, and unlock incremental revenue every single week.',
       ar: 'تنتهي إدارة المشاريع التقليدية بمجرد إطلاق النظام. لكن القيمة الرقمية الحقيقية تبدأ لحظة الإطلاق. عبر التحول إلى عقلية المنتجات الحية، تستمر المؤسسات في تحليل البيانات وتحسين التجارب ومضاعفة الإيرادات أسبوعاً بعد أسبوع.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
   },
 
   benefitsStrip: {
@@ -120,7 +120,7 @@ export const productManagementData = {
       en: 'Measurable Product Management Impact',
       ar: 'أثر ملموس لإدارة المنتجات الذكية',
     },
-    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1400&q=85',
+    image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {

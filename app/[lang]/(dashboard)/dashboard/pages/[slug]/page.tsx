@@ -10,6 +10,7 @@ import {
   ClientLogosEditor,
   normalizeLogosList,
 } from '@dashboard-shared/components/editor/client-logos-editor';
+import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import {
   TbDeviceFloppy,
@@ -1786,6 +1787,7 @@ export default function UniversalPageCmsEditor() {
                 <div>
                   <label className="block text-[11px] font-semibold text-slate-600 mb-1">Video Cover Poster (R2)</label>
                   <div className="flex gap-2">
+                    <ImagePreviewThumb src={pageData.partnerShowcaseCover || pageData.partnerShowcase?.videoCoverImage || ''} size="sm" />
                     <input
                       type="text"
                       value={pageData.partnerShowcaseCover || pageData.partnerShowcase?.videoCoverImage || ''}
@@ -2136,6 +2138,7 @@ export default function UniversalPageCmsEditor() {
                     <div key={idx} className="space-y-1.5 p-3 bg-slate-50 border border-slate-200 rounded-xl">
                       <label className="block text-[11px] font-semibold text-slate-600">Photo #{idx + 1} ({idx === 0 ? 'Top Wide' : idx === 1 ? 'Bottom Left' : 'Bottom Right'})</label>
                       <div className="flex gap-2">
+                        <ImagePreviewThumb src={item.src} size="sm" />
                         <input
                           type="text"
                           value={item.src}
@@ -2956,6 +2959,7 @@ export default function UniversalPageCmsEditor() {
                         Poster Thumbnail Image
                       </label>
                       <div className="flex gap-2">
+                        <ImagePreviewThumb src={item.posterUrl || item.image || ''} size="sm" />
                         <input
                           type="text"
                           value={item.posterUrl || item.image || ''}
@@ -3048,6 +3052,7 @@ export default function UniversalPageCmsEditor() {
                 Squad Featured Photo
               </label>
               <div className="flex gap-2">
+                <ImagePreviewThumb src={pageData.approachTeamImage || pageData.approach?.teamImage || ''} size="sm" />
                 <input
                   type="text"
                   value={pageData.approachTeamImage || pageData.approach?.teamImage || ''}
@@ -3528,6 +3533,7 @@ export default function UniversalPageCmsEditor() {
                     </div>
 
                     <div className="sm:col-span-2 flex items-center gap-2">
+                      <ImagePreviewThumb src={rev.avatar || ''} size="sm" />
                       <input
                         type="text"
                         placeholder="Avatar URL (Optional)"
@@ -9149,6 +9155,7 @@ export default function UniversalPageCmsEditor() {
                         Image URL (R2 or External)
                       </label>
                       <div className="flex gap-2">
+                        <ImagePreviewThumb src={photo.image || ''} size="sm" />
                         <input
                           type="text"
                           value={photo.image || ''}
@@ -12661,6 +12668,7 @@ export default function UniversalPageCmsEditor() {
                         Media Asset URL (R2)
                       </label>
                       <div className="flex gap-2">
+                        <ImagePreviewThumb src={sec.mediaUrl || ''} size="sm" />
                         <input
                           type="text"
                           value={sec.mediaUrl || ''}

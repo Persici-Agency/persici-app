@@ -110,7 +110,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       ar: 'احجز تدقيق المعمارية البرمجية والهندسية',
     },
     ctaHref: '#contact',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
     highlights: [
       {
         en: 'Cloud-Native Distributed Microservices & Event Meshes',
@@ -325,7 +325,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       en: 'In an era where digital services drive enterprise valuation, technical debt and fragile monolithic architectures represent existential risks. Cloud sprawl, tightly coupled codebases, and manual deployment cycles stifle innovation, introduce catastrophic outages, and drain IT budgets. Digital engineering is the foundation that transforms technology from an operational bottleneck into a compounding competitive advantage.',
       ar: 'في عصر تقود فيه الخدمات الرقمية القيمة السوقية للمؤسسات، يشكل التراكم التقني والأنظمة المتجانسة الهشة خطراً وجودياً حقيقياً. إن تشتت الموارد السحابية، والشيفرات البرمجية المتشابكة، ودورات النشر اليدوية تعيق الابتكار، وتسبب انقطاعات مكلفة، وتستنزف الميزانيات. الهندسة الرقمية هي الأساس الذي يحول التقنية من عائق تشغيلي إلى ميزة تنافسية مضاعفة ومستدامة.',
     },
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90',
     metric1Val: '99.999%',
     metric1Label: {
       en: 'Target High-Availability Uptime',
@@ -343,7 +343,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       en: 'Engineering Outcomes That Drive Enterprise Velocity & Resilience',
       ar: 'نتائج هندسية ملموسة تعزز سرعة المؤسسة وصمودها الرقمي',
     },
-    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=85',
+    image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=90',
     benefits: [
       {
         title: {
@@ -635,7 +635,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       en: 'A battle-tested software engineering discipline that moves from tactical problem-solving to robust, maintainable architecture built to scale.',
       ar: 'منهجية هندسية راسخة تنتقل من الحلول الترقيعية المؤقتة إلى معمارية برمجية متينة ومستدامة صُممت للتوسع اللامحدود.',
     },
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=90',
     pillars: [
       {
         title: {
@@ -699,7 +699,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       },
       date: '2026-03-01',
       readTime: '9 min read',
-      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/deconstructing-the-monolith-strangler-fig',
     },
     {
@@ -720,7 +720,7 @@ export const digitalEngineeringData: DigitalEngineeringData = {
       },
       date: '2026-02-18',
       readTime: '8 min read',
-      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=90',
       href: '/insights/event-driven-microservices-kafka-flink',
     },
   ],

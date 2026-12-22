@@ -153,7 +153,7 @@ export const contactPageData: ContactPageData = {
         ar: 'الإثنين – الجمعة، 9:00 ص – 5:00 م',
       },
       timezone: 'UTC+3',
-      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=90',
       mapsUrl: 'https://maps.google.com/?q=Dubai+Internet+City',
       isHQ: true,
       directionsLabel: {
@@ -186,7 +186,7 @@ export const contactPageData: ContactPageData = {
         ar: 'الأحد – الخميس، 9:00 ص – 5:00 م',
       },
       timezone: 'UTC+3',
-      image: 'https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&w=1920&q=90',
       mapsUrl: 'https://maps.google.com/?q=King+Fahd+Road+Riyadh',
       isHQ: false,
       directionsLabel: {
@@ -219,7 +219,7 @@ export const contactPageData: ContactPageData = {
         ar: 'الأحد – الخميس، 9:00 ص – 5:00 م',
       },
       timezone: 'UTC+3',
-      image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85',
+      image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=90',
       mapsUrl: 'https://maps.google.com/?q=King+Hussein+Business+Park+Amman',
       isHQ: false,
       directionsLabel: {

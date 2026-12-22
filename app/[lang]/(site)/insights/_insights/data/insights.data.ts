@@ -69,7 +69,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Strategic Agile Specialist & AI Delivery Lead',
         ar: 'أخصائية استراتيجيات أجايل وقائدة تسليم الذكاء الاصطناعي',
       },
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -273,7 +273,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Chief Data Architect',
         ar: 'كبير مهندسي معمارية البيانات',
       },
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -379,7 +379,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Principal Innovation Architect',
         ar: 'كبير مهندسي الابتكار المؤسسي',
       },
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -483,7 +483,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Director of Enterprise Research',
         ar: 'مدير أبحاث التحول المؤسسي',
       },
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -587,7 +587,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Senior Research Analyst',
         ar: 'محللة أبحاث أولى في الاقتصاد الرقمي',
       },
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -691,7 +691,7 @@ export const insightsData: InsightDetail[] = [
         en: 'VP of Cloud Infrastructure & SRE',
         ar: 'نائب الرئيس للبنية التحتية السحابية وموثوقية النظم',
       },
-      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -795,7 +795,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Partner, Financial Services Practice',
         ar: 'شريك قطاع الخدمات المالية والتقنيات المصرفية',
       },
-      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -899,7 +899,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Principal Banking Architect',
         ar: 'كبيرة مهندسي النظم المصرفية المتقدمة',
       },
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -1003,7 +1003,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Managing Director, Brand & Performance',
         ar: 'المدير التنفيذي لقطاع العلامات التجارية والأداء',
       },
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -1107,7 +1107,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Head of Behavioral Science & CRO',
         ar: 'رئيسة علوم السلوك وتحسين معدلات التحويل',
       },
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -1213,7 +1213,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Senior Energy & Infrastructure Advisor',
         ar: 'مستشار أول لقطاع الطاقة والبنية التحتية',
       },
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -1317,7 +1317,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Director of Commerce Experience',
         ar: 'مديرة تجارب التجارة الرقمية والنمو',
       },
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {
@@ -1421,7 +1421,7 @@ export const insightsData: InsightDetail[] = [
         en: 'Director of Telecom & Data Science',
         ar: 'مدير قطاع حلول الاتصالات وعلم البيانات',
       },
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&q=80',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1920&q=90',
     },
     tableOfContents: [
       {

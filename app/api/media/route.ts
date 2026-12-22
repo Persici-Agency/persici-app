@@ -1004,6 +1004,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     let key = '';
+    let keys: string[] = [];
     const { searchParams } = new URL(request.url);
     const keyParam = searchParams.get('key');
 
@@ -1011,19 +1012,65 @@ export async function DELETE(request: NextRequest) {
       key = keyParam;
     } else {
       const body = await request.json().catch(() => ({}));
-      key = body.key || '';
+      if (Array.isArray(body.keys)) {
+        keys = body.keys.filter((k: unknown): k is string => typeof k === 'string' && k.trim().length > 0);
+      }
+      if (typeof body.key === 'string') {
+        key = body.key;
+      }
     }
 
-    if (!key) {
+    const targetKeys = Array.from(
+      new Set((keys.length > 0 ? keys : key ? [key] : []).map((k) => k.trim()).filter(Boolean))
+    );
+
+    if (targetKeys.length === 0) {
       return NextResponse.json(
-        { error: 'Missing file key to delete.' },
+        { error: 'Missing file key(s) to delete.' },
         { status: 400 }
       );
     }
 
-    const result = await deleteFileFromR2(key);
+    if (targetKeys.length > 100) {
+      return NextResponse.json(
+        { error: 'Maximum 100 files can be deleted in a single batch.' },
+        { status: 400 }
+      );
+    }
 
     const db = await getDb();
+
+    if (keys.length > 0) {
+      const deletedKeys: string[] = [];
+      const failedKeys: Array<{ key: string; error: string }> = [];
+
+      for (const k of targetKeys) {
+        try {
+          const result = await deleteFileFromR2(k);
+          if (db) {
+            await db.collection(COLLECTIONS.MEDIA).deleteOne({ key: result.key });
+          }
+          deletedKeys.push(result.key);
+        } catch (err) {
+          console.error('[API /api/media DELETE batch] Error for key:', k, err);
+          failedKeys.push({ key: k, error: 'Delete failed' });
+        }
+      }
+
+      return NextResponse.json(
+        {
+          success: deletedKeys.length > 0,
+          message: `Deleted ${deletedKeys.length} file(s) from Cloudflare R2.`,
+          key: deletedKeys[0] || '',
+          deletedKeys,
+          failedKeys,
+          totalDeleted: deletedKeys.length,
+        },
+        { status: deletedKeys.length > 0 ? 200 : 500 }
+      );
+    }
+
+    const result = await deleteFileFromR2(targetKeys[0]);
     if (db) {
       await db.collection(COLLECTIONS.MEDIA).deleteOne({ key: result.key });
     }
@@ -1032,6 +1079,9 @@ export async function DELETE(request: NextRequest) {
       success: true,
       message: 'File deleted successfully from Cloudflare R2.',
       key: result.key,
+      deletedKeys: [result.key],
+      failedKeys: [],
+      totalDeleted: 1,
     });
   } catch (error) {
     console.error('[API /api/media DELETE] Error:', error);

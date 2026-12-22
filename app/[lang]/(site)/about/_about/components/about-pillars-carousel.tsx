@@ -20,7 +20,7 @@ export function AboutPillarsCarousel({ data, lang }: AboutPillarsCarouselProps) 
       id: item.id,
       image:
         item.image ||
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=90',
       title: item.title,
       description: item.summary,
       badge: item.category,
