@@ -1413,7 +1413,7 @@ export function HowWeDoItPageCmsEditor({
                   className="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl bg-white font-arabic"
                 />
               </div>
-              <div>
+              <div className="md:col-span-3">
                 <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Hero Image Asset (R2)
                 </label>

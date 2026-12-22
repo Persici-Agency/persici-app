@@ -461,13 +461,13 @@ export function PortfolioHeroSection({
                 ? 'يفضل استخدام صيغة WebP بأبعاد 1920x1080 لضمان السرعة وتفادي بطء التحميل.'
                 : 'Recommended: WebP format at 1920x1080 (q85, effort 6) for optimal Core Web Vitals.'}
             </p>
-            <ImageDisplayControls
-              slotKey={`project:${story.slug || story.id || 'draft'}:heroImage`}
-              imageUrl={story.heroImage || ''}
-              defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
-            />
           </div>
         </div>
+        <ImageDisplayControls
+          slotKey={`project:${story.slug || story.id || 'draft'}:heroImage`}
+          imageUrl={story.heroImage || ''}
+          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+        />
 
         {/* 4B. Feature Image Slider Toggle & Settings */}
         <div className="mt-4 pt-4 border-t border-slate-200/80 space-y-4">
@@ -885,7 +885,7 @@ export function PortfolioHeroSection({
                     </p>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3">
                     {slider.images.map((img, sIdx) => (
                       <div
                         key={sIdx}
@@ -1095,7 +1095,7 @@ export function PortfolioHeroSection({
           {isRtl ? 'فيديو واجهة المشروع (Hero Video Reel - Optional)' : 'Hero Video Reel (Optional)'}
         </label>
         <div className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="space-y-3">
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                 {isRtl ? 'رابط الفيديو (MP4 / WebM)' : 'Video URL (MP4 / WebM)'}

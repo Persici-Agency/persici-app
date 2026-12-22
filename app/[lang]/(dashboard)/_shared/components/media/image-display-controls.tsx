@@ -206,7 +206,7 @@ export function ImageDisplayControls({
 
   return (
     <div
-      className={`mt-2 rounded-xl border border-slate-200/80 bg-slate-50/80 overflow-hidden ${className}`}
+      className={`@container w-full mt-2 rounded-xl border border-slate-200/80 bg-slate-50/80 overflow-hidden ${className}`}
     >
       {/* Compact Header / Toggle Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5">
@@ -382,9 +382,9 @@ export function ImageDisplayControls({
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+          <div className="grid grid-cols-1 @[640px]:grid-cols-12 gap-3 items-start">
             {/* Interactive Live Mini-Preview */}
-            <div className="lg:col-span-4 space-y-1.5">
+            <div className="@[640px]:col-span-4 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className={UI_TOKENS.imgControlLabel}>
                   {isRtl ? 'معاينة الإطار' : 'Live Frame Preview'}
@@ -465,7 +465,7 @@ export function ImageDisplayControls({
             </div>
 
             {/* Structured Controls Grid */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="@[640px]:col-span-8 grid grid-cols-1 @[420px]:grid-cols-2 gap-2.5">
               {/* Aspect Ratio */}
               <div>
                 <label className={UI_TOKENS.imgControlLabel}>
@@ -741,7 +741,7 @@ export function ImageDisplayControls({
 
               {/* Custom X / Y coordinates */}
               {config.position === 'custom' && (
-                <div className="sm:col-span-2 grid grid-cols-2 gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                <div className="@[420px]:col-span-2 grid grid-cols-2 gap-2 p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                   <div>
                     <label className={UI_TOKENS.imgControlLabel}>
                       {isRtl ? 'الموضع الأفقي (X)' : 'Horizontal Position (X)'}
