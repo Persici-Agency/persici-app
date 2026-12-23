@@ -82,6 +82,19 @@ export const CONTAINER_FIT_OPTIONS = [
 ] as const;
 export type ContainerFitOption = (typeof CONTAINER_FIT_OPTIONS)[number];
 
+export const IMAGE_RESOLUTION_PRESETS = [
+  'default',
+  '384',
+  '640',
+  '828',
+  '1080',
+  '1440',
+  '1920',
+  '2560',
+  'original',
+] as const;
+export type ImageResolutionPreset = (typeof IMAGE_RESOLUTION_PRESETS)[number];
+
 export const SLOT_KEY_REGEX = /^[a-zA-Z0-9:._/-]{2,180}$/;
 
 export interface ImageDimensionValue<U extends string = string> {
@@ -110,6 +123,7 @@ export interface ImageDisplayConfig {
   positionX: ImagePositionCoord;
   positionY: ImagePositionCoord;
   containerFit: ContainerFitOption;
+  resolution: ImageResolutionPreset;
   updatedAt?: string;
 }
 
@@ -127,6 +141,7 @@ export const DEFAULT_IMAGE_DISPLAY_VALUES: Omit<ImageDisplayConfig, 'slotKey'> =
   positionX: { value: 50, unit: '%' },
   positionY: { value: 50, unit: '%' },
   containerFit: 'default',
+  resolution: 'default',
 };
 
 export function createDefaultImageDisplayConfig(
@@ -184,6 +199,7 @@ export const imageDisplayUpsertSchema = z
     positionX: positionCoordSchema,
     positionY: positionCoordSchema,
     containerFit: z.enum(CONTAINER_FIT_OPTIONS),
+    resolution: z.enum(IMAGE_RESOLUTION_PRESETS).default('default'),
   })
   .strict();
 
@@ -213,6 +229,7 @@ export function sanitizeImageDisplayConfig(raw: unknown): ImageDisplayConfig | n
   const posXParsed = positionCoordSchema.safeParse(candidate.positionX);
   const posYParsed = positionCoordSchema.safeParse(candidate.positionY);
   const containerFitParsed = z.enum(CONTAINER_FIT_OPTIONS).safeParse(candidate.containerFit);
+  const resolutionParsed = z.enum(IMAGE_RESOLUTION_PRESETS).safeParse(candidate.resolution);
 
   const imageUrl =
     typeof candidate.imageUrl === 'string' && candidate.imageUrl.trim().length <= 2000
@@ -242,6 +259,7 @@ export function sanitizeImageDisplayConfig(raw: unknown): ImageDisplayConfig | n
     positionX: posXParsed.success ? posXParsed.data : { ...DEFAULT_IMAGE_DISPLAY_VALUES.positionX },
     positionY: posYParsed.success ? posYParsed.data : { ...DEFAULT_IMAGE_DISPLAY_VALUES.positionY },
     containerFit: containerFitParsed.success ? containerFitParsed.data : 'default',
+    resolution: resolutionParsed.success ? resolutionParsed.data : 'default',
     ...(updatedAt ? { updatedAt } : {}),
   };
 }
@@ -269,7 +287,8 @@ export function isImageDisplayDefault(config: ImageDisplayConfig): boolean {
     config.backgroundSize === 'default' &&
     config.backgroundRepeat === 'default' &&
     config.position === 'default' &&
-    config.containerFit === 'default'
+    config.containerFit === 'default' &&
+    config.resolution === 'default'
   );
 }
 
@@ -341,4 +360,16 @@ export const CONTAINER_FIT_OPTIONS_META: SelectOptionMeta<ContainerFitOption>[] 
   { value: 'default', labelEn: 'Default Frame', labelAr: 'الإطار الافتراضي' },
   { value: 'fit-image', labelEn: 'Fit Container to Image', labelAr: 'الإطار على مقاس الصورة' },
   { value: 'fill-section', labelEn: 'Fill Section Width', labelAr: 'ملء عرض السكشن' },
+];
+
+export const RESOLUTION_OPTIONS_META: SelectOptionMeta<ImageResolutionPreset>[] = [
+  { value: 'default', labelEn: 'Default (Auto)', labelAr: 'الافتراضي (تلقائي)' },
+  { value: '384', labelEn: '384px — Compact Thumbnail (q75)', labelAr: '384px — مصغّرة خفيفة (q75)' },
+  { value: '640', labelEn: '640px — Small Card (q80)', labelAr: '640px — كارت صغير (q80)' },
+  { value: '828', labelEn: '828px — Medium Grid Card (q80)', labelAr: '828px — كارت متوسط (q80)' },
+  { value: '1080', labelEn: '1080px — Standard HD (q85)', labelAr: '1080px — جودة عالية HD (q85)' },
+  { value: '1440', labelEn: '1440px — High Detail 2K (q85)', labelAr: '1440px — دقة عالية 2K (q85)' },
+  { value: '1920', labelEn: '1920px — Full HD Wide (q90)', labelAr: '1920px — شاشة كاملة Full HD (q90)' },
+  { value: '2560', labelEn: '2560px — Ultra Sharp 2.5K (q90)', labelAr: '2560px — فائق الوضوح 2.5K (q90)' },
+  { value: 'original', labelEn: 'Original — Full Raw Quality', labelAr: 'الأصلي — الجودة الكاملة بدون ضغط' },
 ];

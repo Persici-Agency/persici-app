@@ -6,6 +6,7 @@ import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants'
 import { FadeUp, CountUp } from '@shared';
 import type { AboutPurposeData } from '../data/about.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface AboutPurposeSectionProps {
   data: AboutPurposeData;
@@ -75,9 +76,11 @@ export function AboutPurposeSection({ data, lang }: AboutPurposeSectionProps) {
               src={data.image}
               alt={title}
               fill
+              preload
+              quality={85}
+              unoptimized={!isOptimizableImageUrl(data.image)}
               className="object-cover"
               sizes="(max-width: 1280px) 100vw, 1280px"
-              priority
             />
             {/* Subtle bottom gradient tint */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />

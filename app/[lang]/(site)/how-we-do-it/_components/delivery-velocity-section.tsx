@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import type { SolutionExecutionPillar } from '@shared/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 interface DeliveryVelocitySectionProps {
   title: string;
@@ -102,7 +103,10 @@ export function DeliveryVelocitySection({
                 src={image}
                 alt="Agile Engineering Velocity"
                 fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                loading="lazy"
+                quality={85}
+                unoptimized={!isOptimizableImageUrl(image)}
+                sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

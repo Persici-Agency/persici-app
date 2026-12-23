@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import {
   TbEdit,
   TbTrash,
@@ -117,8 +118,11 @@ export function PortfolioCard({
               src={cardStory.heroImage}
               alt={title}
               fill
+              loading="lazy"
+              quality={75}
+              unoptimized={!isOptimizableImageUrl(cardStory.heroImage)}
               className="object-cover group-hover:scale-102 transition-transform duration-500"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 440px"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-slate-500">

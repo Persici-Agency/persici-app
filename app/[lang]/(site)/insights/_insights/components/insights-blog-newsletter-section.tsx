@@ -8,6 +8,7 @@ import { TbCheck, TbLoader2, TbArrowRight, TbArrowLeft } from 'react-icons/tb';
 import type { InsightsHubPageData } from '../types';
 import { insightsHubPageData } from '../data/insights.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface InsightsBlogNewsletterSectionProps {
   lang: string;
@@ -175,8 +176,11 @@ export function InsightsBlogNewsletterSection({
                   src={imageSrc}
                   alt={imageAlt}
                   fill
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(imageSrc)}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 380px"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
               </div>

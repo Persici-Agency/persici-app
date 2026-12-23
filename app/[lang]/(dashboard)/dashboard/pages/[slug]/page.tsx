@@ -12,6 +12,7 @@ import {
 } from '@dashboard-shared/components/editor/client-logos-editor';
 import { ImagePreviewThumb } from '@/app/[lang]/(dashboard)/_shared/components/media/image-preview-thumb';
 import { ImageDisplayControls } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-controls';
+import { buildOptimizedThumbUrl } from '@/lib/media/image-display';
 import { useImageDisplayAdmin } from '@/app/[lang]/(dashboard)/_shared/components/media/image-display-admin-context';
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import {
@@ -1816,7 +1817,7 @@ export default function UniversalPageCmsEditor() {
                   <ImageDisplayControls
                     slotKey={`page:home:partnerShowcaseCover`}
                     imageUrl={pageData.partnerShowcaseCover || pageData.partnerShowcase?.videoCoverImage || ''}
-                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                   />
                 </div>
 
@@ -1933,8 +1934,10 @@ export default function UniversalPageCmsEditor() {
                         <div className="flex items-center gap-2">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={t.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'}
+                            src={buildOptimizedThumbUrl(t.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80', 128, 70)}
                             alt={t.author || 'Avatar'}
+                            loading="lazy"
+                            decoding="async"
                             className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
                           />
                           <input
@@ -1994,7 +1997,7 @@ export default function UniversalPageCmsEditor() {
                         <ImageDisplayControls
                           slotKey={`page:home:partnerTestimonial:${idx}`}
                           imageUrl={t.avatar || ''}
-                          defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                          defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
                         />
                       </div>
                     </div>
@@ -2199,7 +2202,7 @@ export default function UniversalPageCmsEditor() {
                       imageUrl: heritageCollageItems[idx]?.src || '',
                       label: idx === 0 ? '#1 Top Wide' : idx === 1 ? '#2 Bottom Left' : '#3 Bottom Right',
                     }))}
-                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                    defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '828px' }}
                   />
                 </div>
               );
@@ -2324,8 +2327,10 @@ export default function UniversalPageCmsEditor() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={src}
+                      src={buildOptimizedThumbUrl(src, 128, 70)}
                       alt={`Avatar ${aIdx + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-9 h-9 rounded-full object-cover border border-white shadow-xs shrink-0"
                     />
                     <div className="flex items-center gap-0.5">
@@ -2412,7 +2417,7 @@ export default function UniversalPageCmsEditor() {
                     imageUrl: url,
                     label: `#${idx + 1}`,
                   }))}
-                  defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                  defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
                 />
               )}
             </div>
@@ -3037,7 +3042,7 @@ export default function UniversalPageCmsEditor() {
                         slotKey={`page:home:videoTestimonial:${idx}`}
                         imageUrl={item.posterUrl || item.image || ''}
                         compact
-                        defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                        defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center', resolution: '828px' }}
                       />
                     </div>
                   </div>
@@ -3125,7 +3130,7 @@ export default function UniversalPageCmsEditor() {
               <ImageDisplayControls
                 slotKey={`page:home:approachTeamImage`}
                 imageUrl={pageData.approachTeamImage || pageData.approach?.teamImage || ''}
-                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
 
@@ -3624,7 +3629,7 @@ export default function UniversalPageCmsEditor() {
                         slotKey={`page:home:review:${idx}`}
                         imageUrl={rev.avatar || ''}
                         compact
-                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
                       />
                     </div>
                   </div>
@@ -4150,8 +4155,10 @@ export default function UniversalPageCmsEditor() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                 {(pageData.purpose?.image || aboutPageData.purpose.image) && (
                   <img
-                    src={pageData.purpose?.image || aboutPageData.purpose.image}
+                    src={buildOptimizedThumbUrl(pageData.purpose?.image || aboutPageData.purpose.image, 256, 70)}
                     alt="Purpose preview"
+                    loading="lazy"
+                    decoding="async"
                     className="w-28 h-16 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-100"
                   />
                 )}
@@ -4187,7 +4194,7 @@ export default function UniversalPageCmsEditor() {
               <ImageDisplayControls
                 slotKey={`page:about:purpose`}
                 imageUrl={pageData.purpose?.image || aboutPageData.purpose.image || ''}
-                defaults={{ aspectRatio: '21:9', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '21:9', fit: 'cover', position: 'center', resolution: '1440px' }}
               />
             </div>
 
@@ -4553,8 +4560,10 @@ export default function UniversalPageCmsEditor() {
                 <div className="flex items-center gap-3">
                   {(pageData.heritage?.image || aboutPageData.heritage.image) && (
                     <img
-                      src={pageData.heritage?.image || aboutPageData.heritage.image}
+                      src={buildOptimizedThumbUrl(pageData.heritage?.image || aboutPageData.heritage.image, 256, 70)}
                       alt="Heritage portrait"
+                      loading="lazy"
+                      decoding="async"
                       className="w-16 h-20 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-100"
                     />
                   )}
@@ -4590,7 +4599,7 @@ export default function UniversalPageCmsEditor() {
                 <ImageDisplayControls
                   slotKey={`page:about:heritage:image`}
                   imageUrl={pageData.heritage?.image || aboutPageData.heritage.image || ''}
-                  defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '4:5', fit: 'cover', position: 'center', resolution: '828px' }}
                 />
               </div>
 
@@ -4601,8 +4610,10 @@ export default function UniversalPageCmsEditor() {
                 <div className="flex items-center gap-3">
                   {(pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || '/about/heritage-bg.jpg') && (
                     <img
-                      src={pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || '/about/heritage-bg.jpg'}
+                      src={buildOptimizedThumbUrl(pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || '/about/heritage-bg.jpg', 256, 70)}
                       alt="Heritage background"
+                      loading="lazy"
+                      decoding="async"
                       className="w-24 h-16 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-100"
                     />
                   )}
@@ -4639,7 +4650,7 @@ export default function UniversalPageCmsEditor() {
                   slotKey={`page:about:heritage:bg`}
                   imageUrl={pageData.heritage?.bgImage || aboutPageData.heritage.bgImage || ''}
                   renderMode="background"
-                  defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center' }}
+                  defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center', resolution: '1920px' }}
                 />
               </div>
             </div>
@@ -5054,8 +5065,10 @@ export default function UniversalPageCmsEditor() {
                 <div className="flex items-center gap-3">
                   {(pageData.partnership?.image || aboutPageData.partnership.image) && (
                     <img
-                      src={pageData.partnership?.image || aboutPageData.partnership.image}
+                      src={buildOptimizedThumbUrl(pageData.partnership?.image || aboutPageData.partnership.image, 256, 70)}
                       alt="Partnership preview"
+                      loading="lazy"
+                      decoding="async"
                       className="w-24 h-18 object-cover rounded-lg border border-slate-200 shrink-0 bg-slate-100"
                     />
                   )}
@@ -5091,7 +5104,7 @@ export default function UniversalPageCmsEditor() {
                 <ImageDisplayControls
                   slotKey={`page:about:partnership`}
                   imageUrl={pageData.partnership?.image || aboutPageData.partnership.image || ''}
-                  defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
                 />
               </div>
 
@@ -5458,8 +5471,10 @@ export default function UniversalPageCmsEditor() {
                         <div className="flex items-center gap-3">
                           {m.image && (
                             <img
-                              src={m.image}
+                              src={buildOptimizedThumbUrl(m.image, 256, 70)}
                               alt={m.title?.en || m.year}
+                              loading="lazy"
+                              decoding="async"
                               className="w-20 h-14 object-cover rounded-lg border border-slate-200 shrink-0 bg-white"
                             />
                           )}
@@ -5500,7 +5515,7 @@ export default function UniversalPageCmsEditor() {
                           slotKey={`page:about:milestone:${idx}`}
                           imageUrl={m.image || ''}
                           compact
-                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
                         />
                       </div>
 
@@ -5698,8 +5713,10 @@ export default function UniversalPageCmsEditor() {
               <div className="flex items-center gap-3">
                 {(pageData.quote?.avatar ?? aboutPageData.quote.avatar) && (
                   <img
-                    src={pageData.quote?.avatar ?? aboutPageData.quote.avatar}
+                    src={buildOptimizedThumbUrl(pageData.quote?.avatar ?? aboutPageData.quote.avatar, 128, 70)}
                     alt="Executive avatar"
+                    loading="lazy"
+                    decoding="async"
                     className="w-14 h-14 object-cover rounded-full border-2 border-persici-crimson/30 shrink-0 bg-slate-100"
                   />
                 )}
@@ -5735,7 +5752,7 @@ export default function UniversalPageCmsEditor() {
               <ImageDisplayControls
                 slotKey={`page:about:quoteAvatar`}
                 imageUrl={pageData.quote?.avatar || aboutPageData.quote.avatar || ''}
-                defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
               />
             </div>
           </SectionAccordion>
@@ -5878,8 +5895,10 @@ export default function UniversalPageCmsEditor() {
                     <div className="flex items-center gap-3">
                       {photo.image && (
                         <img
-                          src={photo.image}
+                          src={buildOptimizedThumbUrl(photo.image, 256, 70)}
                           alt={photo.title?.en || `Culture ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           className="w-20 h-16 object-cover rounded-lg border border-slate-200 shrink-0 bg-white"
                         />
                       )}
@@ -5918,7 +5937,7 @@ export default function UniversalPageCmsEditor() {
                       slotKey={`page:about:culture:${idx}`}
                       imageUrl={photo.image || ''}
                       compact
-                      defaults={{ fit: 'cover', position: 'center' }}
+                      defaults={{ fit: 'cover', position: 'center', resolution: '828px' }}
                     />
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -6299,8 +6318,10 @@ export default function UniversalPageCmsEditor() {
                         <div className="flex items-center gap-3">
                           {pillar.image && (
                             <img
-                              src={pillar.image}
+                              src={buildOptimizedThumbUrl(pillar.image, 256, 70)}
                               alt={pillar.title?.en || ''}
+                              loading="lazy"
+                              decoding="async"
                               className="w-24 h-14 object-cover rounded-lg border border-slate-200 shrink-0 bg-white"
                             />
                           )}
@@ -6341,7 +6362,7 @@ export default function UniversalPageCmsEditor() {
                           slotKey={`page:about:pillar:${idx}`}
                           imageUrl={pillar.image || ''}
                           compact
-                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                          defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
                         />
                       </div>
 
@@ -9302,7 +9323,7 @@ export default function UniversalPageCmsEditor() {
                         slotKey={`page:careers:culture:${idx}`}
                         imageUrl={photo.image || ''}
                         compact
-                        defaults={{ fit: 'cover', position: 'center' }}
+                        defaults={{ fit: 'cover', position: 'center', resolution: '828px' }}
                       />
                     </div>
 
@@ -11594,8 +11615,10 @@ export default function UniversalPageCmsEditor() {
                   {(pageData.hero?.heroImage || insightsHubPageData.hero.heroImage) && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={pageData.hero?.heroImage || insightsHubPageData.hero.heroImage}
+                      src={buildOptimizedThumbUrl(pageData.hero?.heroImage || insightsHubPageData.hero.heroImage, 256, 70)}
                       alt={pageData.hero?.heroImageAlt?.en || 'Hero Award preview'}
+                      loading="lazy"
+                      decoding="async"
                       className="w-20 h-24 object-cover rounded-xl border border-slate-200 shrink-0 bg-slate-900"
                     />
                   )}
@@ -11634,7 +11657,7 @@ export default function UniversalPageCmsEditor() {
                 <ImageDisplayControls
                   slotKey={`page:insights:hero`}
                   imageUrl={pageData.hero?.heroImage || insightsHubPageData.hero.heroImage || ''}
-                  defaults={{ width: '340px', height: '430px', fit: 'cover', position: 'center' }}
+                  defaults={{ width: '340px', height: '430px', fit: 'cover', position: 'center', resolution: '828px' }}
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
@@ -12494,8 +12517,10 @@ export default function UniversalPageCmsEditor() {
                   {(pageData.newsletterSection?.image || insightsHubPageData.newsletterSection.image) && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={pageData.newsletterSection?.image || insightsHubPageData.newsletterSection.image}
+                      src={buildOptimizedThumbUrl(pageData.newsletterSection?.image || insightsHubPageData.newsletterSection.image, 256, 70)}
                       alt={pageData.newsletterSection?.imageAlt?.en || 'Newsletter feature preview'}
+                      loading="lazy"
+                      decoding="async"
                       className="w-20 h-20 object-cover rounded-xl border border-slate-200 shrink-0 bg-slate-900"
                     />
                   )}
@@ -12542,7 +12567,7 @@ export default function UniversalPageCmsEditor() {
                 <ImageDisplayControls
                   slotKey="page:insights:newsletter"
                   imageUrl={pageData.newsletterSection?.image || ''}
-                  defaults={{ width: '380px', height: '380px', fit: 'cover', position: 'center' }}
+                  defaults={{ width: '380px', height: '380px', fit: 'cover', position: 'center', resolution: '828px' }}
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -12824,7 +12849,7 @@ export default function UniversalPageCmsEditor() {
                         slotKey={`page:${slug}:customSection:${idx}`}
                         imageUrl={sec.mediaUrl || ''}
                         compact
-                        defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                        defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                       />
                     </div>
                   </div>

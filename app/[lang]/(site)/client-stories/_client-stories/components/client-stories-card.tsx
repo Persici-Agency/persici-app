@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { resolveBilingualText, type ClientStoryDetail } from '../types';
 import { TbArrowRight, TbArrowLeft, TbTrendingUp } from 'react-icons/tb';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface ClientStoriesCardProps {
   story: ClientStoryDetail;
@@ -33,7 +34,10 @@ export function ClientStoriesCard({ story, lang, className = '' }: ClientStories
           src={story.heroImage}
           alt={title}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
+          quality={80}
+          unoptimized={!isOptimizableImageUrl(story.heroImage)}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         {/* Soft overlay */}

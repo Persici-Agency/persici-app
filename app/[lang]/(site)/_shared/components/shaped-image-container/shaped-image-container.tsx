@@ -2,6 +2,7 @@
 
 import React, { useId } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export type ShapeVariant =
   | 'sapient-tab-tl'
@@ -59,7 +60,7 @@ export function ShapedImageContainer({
   alt,
   fill = true,
   priority = false,
-  sizes = '(max-width: 1024px) 100vw, 50vw',
+  sizes = '(max-width: 1024px) 100vw, 640px',
   aspectRatio = 'aspect-4/3',
   className = '',
   imageClassName = '',
@@ -103,7 +104,10 @@ export function ShapedImageContainer({
           src={src}
           alt={alt}
           fill={fill}
-          priority={priority}
+          preload={priority}
+          loading={priority ? undefined : 'lazy'}
+          quality={85}
+          unoptimized={!isOptimizableImageUrl(src)}
           sizes={sizes}
           className={`object-cover transition-transform duration-700 group-hover/shaped:scale-103 ${imageClassName}`}
         />

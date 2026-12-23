@@ -6,6 +6,7 @@ import { sectionContainer } from '@shared/constants';
 import { FadeUp, HomeButton } from '@shared';
 import type { AboutHeritageData } from '../data/about.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface AboutHeritageCardProps {
   data: AboutHeritageData;
@@ -35,8 +36,11 @@ export function AboutHeritageCard({ data, lang }: AboutHeritageCardProps) {
           src={bgImage}
           alt="Architectural background"
           fill
+          loading="lazy"
+          quality={80}
+          sizes="100vw"
+          unoptimized={!isOptimizableImageUrl(bgImage)}
           className="object-cover object-center"
-          priority
         />
       </div>
 
@@ -109,8 +113,11 @@ export function AboutHeritageCard({ data, lang }: AboutHeritageCardProps) {
                     src={data.image}
                     alt={title}
                     fill
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(data.image)}
                     className="object-cover transition-transform duration-700 hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    sizes="(max-width: 1024px) 100vw, 540px"
                   />
                 </div>
               </div>

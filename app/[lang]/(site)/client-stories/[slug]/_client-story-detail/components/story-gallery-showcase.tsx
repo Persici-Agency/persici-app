@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import {
   TbMaximize,
   TbX,
@@ -434,8 +435,10 @@ export function StoryGalleryShowcase({
                   src={img.src}
                   alt={alt}
                   fill
-                  unoptimized
-                  sizes="(max-width: 640px) 100vw, 50vw"
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(img.src)}
+                  sizes="(max-width: 640px) 100vw, 640px"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -481,8 +484,10 @@ export function StoryGalleryShowcase({
                     src={img.src}
                     alt={alt}
                     fill
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                    quality={80}
+                    unoptimized={!isOptimizableImageUrl(img.src)}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -593,9 +598,11 @@ export function StoryGalleryShowcase({
                     src={img.src}
                     alt={alt}
                     fill
-                    unoptimized
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(img.src)}
                     draggable={false}
-                    sizes="(max-width: 768px) 90vw, 60vw"
+                    sizes="(max-width: 768px) 90vw, 780px"
                     className="object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute top-3.5 end-3.5 w-9 h-9 rounded-full bg-black/50 backdrop-blur-xs text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -656,8 +663,10 @@ export function StoryGalleryShowcase({
                     alt={alt}
                     width={img.width || 1200}
                     height={img.height || 900}
-                    unoptimized
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    loading="lazy"
+                    quality={80}
+                    unoptimized={!isOptimizableImageUrl(img.src)}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
                     className="w-full h-auto block group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -699,8 +708,10 @@ export function StoryGalleryShowcase({
               src={activeSpotlight.src}
               alt={getAlt(activeSpotlight, safeSpotlightIdx)}
               fill
-              unoptimized
-              sizes="100vw"
+              loading="lazy"
+              quality={85}
+              unoptimized={!isOptimizableImageUrl(activeSpotlight.src)}
+              sizes="(max-width: 1280px) 100vw, 1280px"
               style={{ transitionDuration: `${activeCarouselCfg.speedMs}ms` }}
               className="object-contain transition-all group-hover:scale-102"
             />
@@ -782,7 +793,9 @@ export function StoryGalleryShowcase({
                       src={img.src}
                       alt={getAlt(img, idx)}
                       fill
-                      unoptimized
+                      loading="lazy"
+                      quality={70}
+                      unoptimized={!isOptimizableImageUrl(img.src)}
                       sizes="140px"
                       className="object-cover"
                     />
@@ -813,8 +826,10 @@ export function StoryGalleryShowcase({
                     src={group.lead.img.src}
                     alt={leadAlt}
                     fill
-                    unoptimized
-                    sizes="100vw"
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(group.lead.img.src)}
+                    sizes="(max-width: 1280px) 100vw, 1280px"
                     className="object-cover group-hover:scale-103 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -865,8 +880,10 @@ export function StoryGalleryShowcase({
                             src={entry.img.src}
                             alt={alt}
                             fill
-                            unoptimized
-                            sizes="(max-width: 1024px) 100vw, 55vw"
+                            loading="lazy"
+                            quality={85}
+                            unoptimized={!isOptimizableImageUrl(entry.img.src)}
+                            sizes="(max-width: 1024px) 100vw, 720px"
                             className="object-cover group-hover:scale-104 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/25 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -914,8 +931,10 @@ export function StoryGalleryShowcase({
                   src={img.src}
                   alt={alt}
                   fill
-                  unoptimized
-                  sizes="100vw"
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(img.src)}
+                  sizes="(max-width: 1280px) 100vw, 1280px"
                   style={{
                     objectFit: rowsCfg.objectFit,
                     objectPosition: `${rowsCfg.horizontalPosition} ${rowsCfg.verticalPosition}`,

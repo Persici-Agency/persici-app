@@ -10,6 +10,7 @@ import {
   type StoryVideoItem,
 } from '../../../_client-stories/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { VideoPlayer } from '@shared/components/video-player';
 import { StoryGalleryShowcase } from './story-gallery-showcase';
 import {
@@ -276,7 +277,10 @@ export function StoryMediaShowcase({
                           src={vid.posterUrl || story.heroImage}
                           alt={vidTitle}
                           fill
-                          sizes="(max-width: 640px) 100vw, 25vw"
+                          loading="lazy"
+                          quality={75}
+                          unoptimized={!isOptimizableImageUrl(vid.posterUrl || story.heroImage)}
+                          sizes="(max-width: 640px) 100vw, 320px"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
@@ -447,9 +451,11 @@ export function StoryMediaShowcase({
                         alt={activeMockupTitle}
                         width={1400}
                         height={3200}
+                        loading="lazy"
+                        quality={85}
+                        unoptimized={!isOptimizableImageUrl(activeMockup.image)}
                         sizes="(max-width: 1024px) 100vw, 1200px"
                         className="w-full h-auto block"
-                        priority
                       />
                     </div>
                   </div>
@@ -475,9 +481,11 @@ export function StoryMediaShowcase({
                         alt={activeMockupTitle}
                         width={1000}
                         height={2800}
-                        sizes="(max-width: 768px) 100vw, 640px"
+                        loading="lazy"
+                        quality={85}
+                        unoptimized={!isOptimizableImageUrl(activeMockup.image)}
+                        sizes="(max-width: 768px) 100vw, 680px"
                         className="w-full h-auto block"
-                        priority
                       />
                     </div>
                   </div>
@@ -510,9 +518,11 @@ export function StoryMediaShowcase({
                         alt={activeMockupTitle}
                         width={600}
                         height={2600}
-                        sizes="(max-width: 640px) 100vw, 360px"
+                        loading="lazy"
+                        quality={85}
+                        unoptimized={!isOptimizableImageUrl(activeMockup.image)}
+                        sizes="(max-width: 640px) 100vw, 380px"
                         className="w-full h-auto block"
-                        priority
                       />
                     </div>
                   </div>
@@ -688,8 +698,10 @@ export function StoryMediaShowcase({
                             src={asset.image}
                             alt={tabTitle}
                             fill
-                            sizes="28px"
-                            unoptimized={isGif}
+                            loading="lazy"
+                            quality={70}
+                            sizes="48px"
+                            unoptimized={isGif || !isOptimizableImageUrl(asset.image)}
                             className="object-cover"
                           />
                           {isVideo && (
@@ -795,10 +807,11 @@ export function StoryMediaShowcase({
                               }
                               width={500}
                               height={1100}
-                              sizes="(max-width: 640px) 100vw, 360px"
-                              unoptimized={activeMobileAsset.mediaType === 'gif' || activeMobileAsset.image.endsWith('.gif')}
+                              loading="lazy"
+                              quality={85}
+                              sizes="(max-width: 640px) 100vw, 380px"
+                              unoptimized={activeMobileAsset.mediaType === 'gif' || activeMobileAsset.image.endsWith('.gif') || !isOptimizableImageUrl(activeMobileAsset.image)}
                               className="w-full h-auto block"
-                              priority
                             />
                           </div>
                         </div>
@@ -850,10 +863,11 @@ export function StoryMediaShowcase({
                               }
                               width={1000}
                               height={2200}
-                              sizes="(max-width: 768px) 100vw, 640px"
-                              unoptimized={activeMobileAsset.mediaType === 'gif' || activeMobileAsset.image.endsWith('.gif')}
+                              loading="lazy"
+                              quality={85}
+                              sizes="(max-width: 768px) 100vw, 680px"
+                              unoptimized={activeMobileAsset.mediaType === 'gif' || activeMobileAsset.image.endsWith('.gif') || !isOptimizableImageUrl(activeMobileAsset.image)}
                               className="w-full h-auto block"
-                              priority
                             />
                           </div>
                         </div>

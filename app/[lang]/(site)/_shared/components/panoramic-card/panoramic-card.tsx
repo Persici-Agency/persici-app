@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { cn } from '@shared/utils';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface PanoramicCardProps {
   image: string;
@@ -44,6 +45,9 @@ export function PanoramicCard({
         src={image}
         alt={title}
         fill
+        loading="lazy"
+        quality={85}
+        unoptimized={!isOptimizableImageUrl(image)}
         sizes="(max-width: 768px) 95vw, (max-width: 1280px) 70vw, 850px"
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />

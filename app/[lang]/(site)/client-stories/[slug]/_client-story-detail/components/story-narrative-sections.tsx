@@ -7,6 +7,7 @@ import {
   type StorySectionImage,
 } from '../../../_client-stories/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { buildResolutionImageUrl } from '@/lib/media/image-display';
 import { TbCheck, TbQuote } from 'react-icons/tb';
 import { CodeShowcaseBlock } from '@/app/[lang]/_shared/components/code-showcase-block';
 
@@ -81,13 +82,14 @@ export function StoryNarrativeSections({
             <div className="rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-50 shadow-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={section.image.src}
+                src={buildResolutionImageUrl(section.image.src, '1440')}
                 alt={
                   section.image.alt?.[lang as 'en' | 'ar'] ||
                   section.image.alt?.en ||
                   title
                 }
                 loading="lazy"
+                decoding="async"
                 style={{
                   maxHeight:
                     section.image.maxHeight && section.image.maxHeight > 0

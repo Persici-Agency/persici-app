@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { TbPhoto, TbVideo } from 'react-icons/tb';
+import { buildOptimizedThumbUrl } from '@/lib/media/image-display';
 
 export interface ImagePreviewThumbProps {
   src?: string | null;
@@ -69,9 +70,10 @@ export function ImagePreviewThumb({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={cleanSrc}
+        src={buildOptimizedThumbUrl(cleanSrc, size === 'lg' ? 256 : 128, 70)}
         alt={alt}
         loading="lazy"
+        decoding="async"
         onError={() => setFailedSrc(cleanSrc)}
         className="w-full h-full object-cover"
       />

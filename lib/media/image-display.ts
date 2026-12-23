@@ -4,6 +4,7 @@ import {
   isImageDisplayDefault,
   type ImageDimensionValue,
   type ImageDisplayConfig,
+  type ImageResolutionPreset,
 } from '@/lib/validation/image-display';
 
 export function escapeCssAttrValue(value: string): string {
@@ -449,4 +450,110 @@ export function normalizeUrlForSlotLookup(raw: string): string {
   if (!trimmed) return '';
   const queryIdx = trimmed.search(/[?#]/);
   return queryIdx >= 0 ? trimmed.slice(0, queryIdx) : trimmed;
+}
+
+const OPTIMIZABLE_EXACT_HOSTS = new Set([
+  'images.unsplash.com',
+  'pub-e908bcd9e763481eb2c8ac2e24869f18.r2.dev',
+]);
+
+const NON_OPTIMIZABLE_EXT_REGEX = /\.(?:svg|gif|ico)$/i;
+
+export const RESOLUTION_QUALITY_MAP: Record<
+  Exclude<ImageResolutionPreset, 'default' | 'original'>,
+  number
+> = {
+  '384': 75,
+  '640': 80,
+  '828': 80,
+  '1080': 85,
+  '1440': 85,
+  '1920': 90,
+  '2560': 90,
+};
+
+/**
+ * Unwraps a Next.js /_next/image optimizer URL back to its original source URL.
+ */
+export function extractOriginalImageUrl(rawUrl: string): string {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/_next/image?') || trimmed.includes('/_next/image?')) {
+    try {
+      const parsed = new URL(trimmed, 'http://localhost');
+      if (parsed.pathname === '/_next/image') {
+        const inner = parsed.searchParams.get('url');
+        if (inner) return inner.trim();
+      }
+    } catch {
+      return trimmed;
+    }
+  }
+  return trimmed;
+}
+
+/**
+ * Checks whether a URL is safe and allowlisted for Next.js /_next/image Sharp optimization.
+ * Rejects SVG/GIF/ICO, data/blob URLs, and arbitrary external hostnames not in remotePatterns.
+ */
+export function isOptimizableImageUrl(rawUrl: string | null | undefined): boolean {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  const trimmed = extractOriginalImageUrl(rawUrl);
+  if (!trimmed) return false;
+  if (
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:') ||
+    trimmed.startsWith('//') ||
+    trimmed.startsWith('/_next/image')
+  ) {
+    return false;
+  }
+
+  if (trimmed.startsWith('/')) {
+    const cleanPath = normalizeUrlForSlotLookup(trimmed);
+    return !NON_OPTIMIZABLE_EXT_REGEX.test(cleanPath);
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    const isAllowedHost = OPTIMIZABLE_EXACT_HOSTS.has(host) || host.endsWith('.r2.dev');
+    if (!isAllowedHost) return false;
+    return !NON_OPTIMIZABLE_EXT_REGEX.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Builds a lightweight /_next/image URL for compact dashboard thumbnails and grids.
+ */
+export function buildOptimizedThumbUrl(
+  rawUrl: string,
+  width: 128 | 256 | 384 | 480 = 256,
+  quality: 70 | 75 | 80 = 75
+): string {
+  const clean = extractOriginalImageUrl(rawUrl);
+  if (!clean || !isOptimizableImageUrl(clean)) return clean;
+  return `/_next/image?url=${encodeURIComponent(clean)}&w=${width}&q=${quality}`;
+}
+
+/**
+ * Builds a resolution-capped URL for a saved ImageDisplayConfig resolution override.
+ */
+export function buildResolutionImageUrl(
+  rawUrl: string,
+  resolution: ImageResolutionPreset
+): string {
+  const original = extractOriginalImageUrl(rawUrl);
+  if (!original || resolution === 'default' || resolution === 'original') {
+    return original;
+  }
+  if (!isOptimizableImageUrl(original)) {
+    return original;
+  }
+  const quality = RESOLUTION_QUALITY_MAP[resolution];
+  return `/_next/image?url=${encodeURIComponent(original)}&w=${resolution}&q=${quality}`;
 }

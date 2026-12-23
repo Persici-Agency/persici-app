@@ -9,6 +9,7 @@ import type { Dictionary } from '@dictionaries';
 import type { InsightsHubPageData } from '../types';
 import { insightsHubPageData } from '../data/insights.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface InsightsHeroSectionProps {
   lang: string;
@@ -145,9 +146,11 @@ export function InsightsHeroSection({ lang, hero }: InsightsHeroSectionProps) {
                     src={heroImageSrc}
                     alt={heroImageAlt}
                     fill
-                    priority
+                    preload
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(heroImageSrc)}
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 300px, 400px"
+                    sizes="(max-width: 640px) 280px, 340px"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 </div>
