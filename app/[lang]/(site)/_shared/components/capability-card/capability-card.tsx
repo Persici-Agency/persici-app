@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { SolutionsVectorDiagram } from '@/app/[lang]/(site)/solutions/_solutions/components/solutions-vector-diagram';
 import type { SolutionDiagramType } from '@shared/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface CapabilityCardProps {
   title: string;
@@ -50,8 +51,10 @@ export function CapabilityCard({
                   alt={title}
                   width={28}
                   height={28}
+                  loading="lazy"
+                  quality={80}
                   className="w-7 h-7 object-contain"
-                  unoptimized={icon.endsWith('.svg')}
+                  unoptimized={!isOptimizableImageUrl(icon)}
                 />
               ) : (
                 <span className="text-base" aria-hidden="true">

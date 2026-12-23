@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { TbChevronLeft, TbChevronRight } from 'react-icons/tb';
 
 export interface StoryHeroSlideItem {
@@ -227,9 +228,10 @@ export function StoryHeroImageSlider({
                 src={slide.src}
                 alt={slide.alt}
                 fill
-                loading={idx <= 2 ? 'eager' : 'lazy'}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                unoptimized={isGif}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                quality={85}
+                sizes="(max-width: 1024px) 100vw, 680px"
+                unoptimized={isGif || !isOptimizableImageUrl(slide.src)}
                 draggable={false}
                 className="object-cover pointer-events-none"
               />

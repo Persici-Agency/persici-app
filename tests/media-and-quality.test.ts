@@ -13,8 +13,66 @@ function walkSiteFiles(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-test('next.config serves unoptimized original-quality images', () => {
-  assert.equal(nextConfig.images?.unoptimized, true);
+test('next.config enables responsive Sharp optimization with full resolution ladder', () => {
+  assert.notEqual(nextConfig.images?.unoptimized, true);
+  assert.ok(nextConfig.images?.qualities?.includes(70));
+  assert.ok(nextConfig.images?.qualities?.includes(80));
+  assert.ok(nextConfig.images?.qualities?.includes(85));
+  assert.ok(nextConfig.images?.qualities?.includes(90));
+  assert.ok(nextConfig.images?.deviceSizes?.includes(828));
+  assert.ok(nextConfig.images?.deviceSizes?.includes(1080));
+  assert.ok(nextConfig.images?.deviceSizes?.includes(1440));
+  assert.ok(nextConfig.images?.deviceSizes?.includes(1920));
+  assert.ok(nextConfig.images?.imageSizes?.includes(256));
+  assert.ok(nextConfig.images?.imageSizes?.includes(384));
+});
+
+test('media library thumbnails use lazy medium resolution while full preview stays original', () => {
+  const mediaDir = path.join(
+    process.cwd(),
+    'app',
+    '[lang]',
+    '(dashboard)',
+    '_shared',
+    'components',
+    'media'
+  );
+  const browserSrc = fs.readFileSync(path.join(mediaDir, 'media-storage-browser.tsx'), 'utf8');
+  const previewSrc = fs.readFileSync(path.join(mediaDir, 'media-preview-modal.tsx'), 'utf8');
+  const thumbSrc = fs.readFileSync(path.join(mediaDir, 'image-preview-thumb.tsx'), 'utf8');
+
+  assert.ok(browserSrc.includes('quality={70}'));
+  assert.ok(browserSrc.includes('loading="lazy"'));
+  assert.ok(browserSrc.includes('unoptimized={!isOptimizableImageUrl(item.url)}'));
+  assert.ok(previewSrc.includes('unoptimized'));
+  assert.ok(thumbSrc.includes('buildOptimizedThumbUrl'));
+  assert.ok(thumbSrc.includes('loading="lazy"'));
+});
+
+test('below-the-fold sections use lazy loading and avatars declare explicit sizes', () => {
+  const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+
+  for (const rel of [
+    'app/[lang]/(site)/_home/components/home-contact-section.tsx',
+    'app/[lang]/(site)/about/_about/components/about-heritage-card.tsx',
+    'app/[lang]/(site)/about/_about/components/about-milestones-timeline.tsx',
+    'app/[lang]/(site)/client-stories/[slug]/_client-story-detail/components/story-media-showcase.tsx',
+  ]) {
+    const src = read(rel);
+    assert.equal(/\bpriority\b/.test(src), false, `${rel} should not use priority below the fold`);
+    assert.ok(src.includes('loading="lazy"'), `${rel} should set loading="lazy"`);
+  }
+
+  for (const rel of [
+    'app/[lang]/(site)/_shared/components/avatar-social-proof/avatar-social-proof.tsx',
+    'app/[lang]/(site)/_home/components/dark-testimonial-card.tsx',
+    'app/[lang]/(site)/_home/components/discovery-section.tsx',
+    'app/[lang]/(site)/_shared/components/floating-appointment-widget/floating-appointment-widget.tsx',
+  ]) {
+    const src = read(rel);
+    assert.ok(/sizes="\d+px"/.test(src), `${rel} should define explicit small pixel sizes`);
+    assert.ok(src.includes('loading="lazy"'), `${rel} should set loading="lazy"`);
+  }
 });
 
 test('all site Unsplash URLs request at least 1920px width', () => {

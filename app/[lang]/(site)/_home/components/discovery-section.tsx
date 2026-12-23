@@ -31,6 +31,9 @@ export function DiscoverySection({ dict }: DiscoverySectionProps) {
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=90"
                   alt={dict.discovery.quoteAuthor}
                   fill
+                  loading="lazy"
+                  quality={80}
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>

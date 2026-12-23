@@ -1482,7 +1482,7 @@ export function IndustriesPageCmsEditor({
                       slotKey={`page:${slug}:storyCard:${idx}`}
                       imageUrl={cardImg}
                       compact
-                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center' }}
+                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center', resolution: '1080px' }}
                     />
                   </div>
                 </div>
@@ -1736,7 +1736,7 @@ export function IndustriesPageCmsEditor({
                 <ImageDisplayControls
                   slotKey={`page:${slug}:heroImage`}
                   imageUrl={hubData.heroImage || ''}
-                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                 />
               </div>
             </div>
@@ -2136,7 +2136,7 @@ export function IndustriesPageCmsEditor({
                         slotKey={`page:${slug}:offeringIcon:${idx}`}
                         imageUrl={item.icon || ''}
                         compact
-                        defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                        defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center', resolution: '256px' }}
                       />
                     </div>
                   </div>
@@ -2277,7 +2277,7 @@ export function IndustriesPageCmsEditor({
               <ImageDisplayControls
                 slotKey={`page:${slug}:whyItMatters`}
                 imageUrl={hubData.whyItMattersImage}
-                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
 
@@ -2450,7 +2450,7 @@ export function IndustriesPageCmsEditor({
               <ImageDisplayControls
                 slotKey={`page:${slug}:benefitsImage`}
                 imageUrl={hubData.benefitsImage}
-                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
 
@@ -2681,7 +2681,7 @@ export function IndustriesPageCmsEditor({
               <ImageDisplayControls
                 slotKey={`page:${slug}:deliveryImage`}
                 imageUrl={hubData.deliveryImage}
-                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
 
@@ -3364,7 +3364,7 @@ export function IndustriesPageCmsEditor({
               <ImageDisplayControls
                 slotKey={`page:${slug}:heroImage`}
                 imageUrl={featData.hero.image}
-                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
           </div>
@@ -3815,7 +3815,7 @@ export function IndustriesPageCmsEditor({
                       slotKey={`page:${slug}:futureStrip:${idx}`}
                       imageUrl={slide.image}
                       compact
-                      defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                      defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
                     />
                   </div>
                 </div>
@@ -4504,7 +4504,7 @@ export function IndustriesPageCmsEditor({
                       slotKey={`page:${slug}:offeringIcon:${idx}`}
                       imageUrl={card.icon}
                       compact
-                      defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center' }}
+                      defaults={{ aspectRatio: '1:1', fit: 'contain', position: 'center', resolution: '256px' }}
                     />
                   </div>
                 </div>
@@ -4746,7 +4746,7 @@ export function IndustriesPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:whyItMatters`}
               imageUrl={featData.whyItMatters.image}
-              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
 
@@ -4954,7 +4954,7 @@ export function IndustriesPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:benefitsStrip`}
               imageUrl={featData.benefitsStrip.image}
-              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
 
@@ -5877,7 +5877,7 @@ export function IndustriesPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:deliveryImage`}
               imageUrl={featData.delivery.image}
-              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
 

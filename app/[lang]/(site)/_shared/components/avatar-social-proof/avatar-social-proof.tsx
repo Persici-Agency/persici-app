@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { SocialProofProps, AvatarSize } from '@shared/types';
 import { socialProofAvatars } from '@shared/data';
 import { cn } from '@shared/utils';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 const sizeClasses: Record<Extract<AvatarSize, string>, string> = {
   xs: 'h-6 w-6',
@@ -63,6 +64,10 @@ export function AvatarSocialProof({
                   src={src}
                   alt={alt}
                   fill
+                  loading="lazy"
+                  quality={80}
+                  sizes="48px"
+                  unoptimized={!isOptimizableImageUrl(src)}
                   className="object-cover"
                 />
               </div>

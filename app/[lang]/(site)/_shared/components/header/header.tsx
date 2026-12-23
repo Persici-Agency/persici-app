@@ -15,6 +15,7 @@ import {
   resolveNavLabel,
 } from '@/lib/navigation-utils';
 import { NavDropdownCard, solutionIconMap, iconMap } from './nav-dropdown-card';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 /**
  * Checks whether a single DOM element represents a visually dark background.
@@ -740,6 +741,8 @@ export function Header({ lang, dict, navData }: HeaderProps) {
                                     alt=""
                                     width={16}
                                     height={16}
+                                    loading="lazy"
+                                    unoptimized={!isOptimizableImageUrl(solutionIcon)}
                                     className="h-4 w-4 shrink-0 object-contain brightness-0 opacity-75"
                                     style={{ filter: 'brightness(0)' }}
                                     aria-hidden="true"

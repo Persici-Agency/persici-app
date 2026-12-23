@@ -20,7 +20,14 @@ const nextConfig: NextConfig = {
     'exceljs',
   ],
   images: {
-    unoptimized: true,
+    formats: ['image/webp'],
+    qualities: [60, 70, 75, 80, 85, 90, 95],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 2560, 3840],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480],
+    minimumCacheTTL: 2678400,
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'inline',
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: 'https',
