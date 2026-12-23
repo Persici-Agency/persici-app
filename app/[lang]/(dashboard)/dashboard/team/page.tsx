@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { useParams } from 'next/navigation';
 import {
   TbIdBadge2,
@@ -563,8 +564,10 @@ export default function TeamMembersDashboardPage() {
                           alt={fullName}
                           width={96}
                           height={96}
+                          loading="lazy"
+                          quality={75}
                           draggable={false}
-                          unoptimized
+                          unoptimized={!isOptimizableImageUrl(member.avatar)}
                           className="w-full h-full object-cover pointer-events-none select-none"
                         />
                       ) : (
@@ -696,8 +699,10 @@ export default function TeamMembersDashboardPage() {
                         alt={fullName}
                         width={48}
                         height={48}
+                        loading="lazy"
+                        quality={75}
                         draggable={false}
-                        unoptimized
+                        unoptimized={!isOptimizableImageUrl(member.avatar)}
                         className="w-full h-full object-cover pointer-events-none select-none"
                       />
                     ) : (

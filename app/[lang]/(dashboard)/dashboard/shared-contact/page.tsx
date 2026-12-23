@@ -11,6 +11,7 @@ import {
 import { MediaPickerModal } from '@dashboard-shared/components/media/media-picker-modal';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
+import { buildOptimizedThumbUrl } from '@/lib/media/image-display';
 import {
   TbDeviceFloppy,
   TbExternalLink,
@@ -585,8 +586,10 @@ export default function SharedContactManagerPage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={formData.bgImage || '/images/footer/footer.gif'}
+                src={buildOptimizedThumbUrl(formData.bgImage || '/images/footer/footer.gif', 256, 70)}
                 alt="Backdrop Preview"
+                loading="lazy"
+                decoding="async"
                 className="w-24 h-16 object-cover rounded-lg border border-slate-300 bg-black shrink-0"
               />
               <div className="flex-1 w-full flex items-center gap-2">
@@ -617,7 +620,7 @@ export default function SharedContactManagerPage() {
               slotKey="page:shared-contact:bgImage"
               imageUrl={formData.bgImage || '/images/footer/footer.gif'}
               renderMode="background"
-              defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center' }}
+              defaults={{ width: '100%', height: '100%', fit: 'cover', position: 'center', resolution: '1920px' }}
             />
           </div>
 

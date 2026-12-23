@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import Link from 'next/link';
 import {
   TbX,
@@ -725,7 +726,9 @@ export function TeamMemberEditorModal({
                       alt={form.firstName.en || 'Avatar'}
                       width={72}
                       height={72}
-                      unoptimized
+                      loading="lazy"
+                      quality={75}
+                      unoptimized={!isOptimizableImageUrl(form.avatar)}
                       className="w-18 h-18 rounded-2xl object-cover border border-slate-200 shrink-0"
                     />
                   ) : (
@@ -945,7 +948,7 @@ export function TeamMemberEditorModal({
                 <ImageDisplayControls
                   slotKey={`team:${form.id || 'draft'}:avatar`}
                   imageUrl={form.avatar}
-                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top' }}
+                  defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'top', resolution: '256px' }}
                 />
               </div>
             </div>

@@ -8,6 +8,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { getMemberFullName, type TeamMemberDetail } from '@/lib/team-types';
 import type { HomeTeamSectionContent } from '@shared/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface HomeTeamCarouselSectionProps {
   lang: string;
@@ -265,9 +266,11 @@ export function HomeTeamCarouselSection({
                       src={member.avatar}
                       alt={`${fullName} — ${roleTitle}`}
                       fill
+                      loading="lazy"
+                      quality={80}
                       draggable={false}
-                      sizes="(max-width: 640px) 76vw, (max-width: 1024px) 46vw, 24vw"
-                      unoptimized
+                      sizes="(max-width: 640px) 76vw, (max-width: 1024px) 46vw, 340px"
+                      unoptimized={!isOptimizableImageUrl(member.avatar)}
                       className="object-cover object-center pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (

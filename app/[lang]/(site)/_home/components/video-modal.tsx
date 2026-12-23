@@ -5,6 +5,7 @@ import Image from 'next/image';
 import type { Dictionary } from '@dictionaries';
 import { getHomePartnerShowcase } from '../services';
 import type { PartnerShowcaseData } from '@shared/types';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export function VideoPreviewModal({
   dict,
@@ -73,7 +74,10 @@ export function VideoPreviewModal({
           src={coverImage}
           alt={title || 'Persici Growth Strategy Session'}
           fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
+          loading="lazy"
+          quality={85}
+          unoptimized={!isOptimizableImageUrl(coverImage)}
+          sizes="(max-width: 1024px) 100vw, 660px"
           className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -85,6 +89,10 @@ export function VideoPreviewModal({
               src={speakerAvatar}
               alt={speakerName}
               fill
+              loading="lazy"
+              quality={80}
+              sizes="48px"
+              unoptimized={!isOptimizableImageUrl(speakerAvatar)}
               className="object-cover"
             />
           </div>
@@ -143,6 +151,10 @@ export function VideoPreviewModal({
                     src={coverImage}
                     alt="Growth Preview"
                     fill
+                    loading="lazy"
+                    quality={85}
+                    sizes="(max-width: 1024px) 100vw, 960px"
+                    unoptimized={!isOptimizableImageUrl(coverImage)}
                     className="object-cover opacity-60"
                   />
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">

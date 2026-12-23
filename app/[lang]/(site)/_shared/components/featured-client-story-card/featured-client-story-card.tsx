@@ -7,6 +7,7 @@ import type { SolutionsPageContent, FeaturedClientStoryItem, StoryMetricItem } f
 import { FadeUp, CountUp } from '@shared';
 import { extractStoryMetrics } from '../featured-client-stories';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface FeaturedClientStoryCardProps {
   /**
@@ -201,7 +202,10 @@ export function FeaturedClientStoryCard({
               src={storyImage}
               alt={typeof itemTitle === 'string' ? itemTitle : ''}
               fill
-              sizes="(max-width: 1024px) 100vw, 65vw"
+              loading="lazy"
+              quality={85}
+              unoptimized={!isOptimizableImageUrl(storyImage)}
+              sizes="(max-width: 1024px) 100vw, 820px"
               className="object-cover object-center lg:object-right"
             />
             {/* Seamless gradient mask / overlay fading into white on the left (or right in RTL) */}

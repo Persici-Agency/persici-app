@@ -1439,7 +1439,7 @@ export function HowWeDoItPageCmsEditor({
                 <ImageDisplayControls
                   slotKey={`page:${slug}:heroImage`}
                   imageUrl={hubData.heroImage || ''}
-                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                 />
               </div>
             </div>
@@ -2051,7 +2051,7 @@ export function HowWeDoItPageCmsEditor({
               <ImageDisplayControls
                 slotKey={`page:${slug}:deliveryImage`}
                 imageUrl={hubData.deliveryImage || ''}
-                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
 
@@ -2714,7 +2714,7 @@ export function HowWeDoItPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:heroImage`}
               imageUrl={featData.hero.image || ''}
-              defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
 
@@ -3248,7 +3248,7 @@ export function HowWeDoItPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:whyItMatters`}
               imageUrl={featData.whyItMatters.image || ''}
-              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
         </div>
@@ -3358,7 +3358,7 @@ export function HowWeDoItPageCmsEditor({
             <ImageDisplayControls
               slotKey={`page:${slug}:benefitsStrip`}
               imageUrl={featData.benefitsStrip.image || ''}
-              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center' }}
+              defaults={{ aspectRatio: '4:3', fit: 'cover', position: 'center', resolution: '1080px' }}
             />
           </div>
 

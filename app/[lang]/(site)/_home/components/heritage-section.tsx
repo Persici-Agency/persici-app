@@ -3,6 +3,7 @@ import type { Dictionary } from '@dictionaries';
 import { sectionContainer, sectionPaddingY, HomeButton, FadeUp, sectionHeading } from '@shared';
 import { getHomeHeritageCollage } from '../services';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export type HeritageSectionProps = {
   lang: string;
@@ -133,7 +134,10 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
                   src={collage[0].src}
                   alt={collage[0].alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(collage[0].src)}
+                  sizes="(max-width: 1024px) 100vw, 660px"
                   className="object-cover"
                 />
               </div>
@@ -150,7 +154,10 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  loading="lazy"
+                  quality={80}
+                  unoptimized={!isOptimizableImageUrl(item.src)}
+                  sizes="(max-width: 1024px) 50vw, 340px"
                   className="object-cover"
                 />
               </div>
@@ -166,6 +173,8 @@ export function HeritageSection({ lang, dict, content }: HeritageSectionProps) {
                 alt=""
                 width={88}
                 height={88}
+                loading="lazy"
+                quality={85}
                 className="h-full w-full object-contain select-none"
               />
             </div>

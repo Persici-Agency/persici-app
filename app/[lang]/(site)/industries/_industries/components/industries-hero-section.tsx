@@ -4,6 +4,7 @@ import type { IndustriesPageContent } from '@shared/types';
 import { sectionContainer } from '@shared/constants';
 import { HomeButton } from '@shared';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface IndustriesHeroSectionProps {
   content?: IndustriesPageContent;
@@ -96,7 +97,9 @@ export function IndustriesHeroSection({
             src={heroImageSrc}
             alt={heroTitle}
             fill
-            priority
+            preload
+            quality={85}
+            unoptimized={!isOptimizableImageUrl(heroImageSrc)}
             sizes="(max-width: 1024px) 100vw, 55vw"
             className={`object-cover ${
               isRtl ? 'object-center lg:object-left' : 'object-center lg:object-right'

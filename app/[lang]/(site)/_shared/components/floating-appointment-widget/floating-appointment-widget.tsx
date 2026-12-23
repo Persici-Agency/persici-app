@@ -170,6 +170,9 @@ export function FloatingAppointmentWidget({ lang, dict }: FloatingAppointmentWid
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90"
                   alt={dict.floatingAppointment?.advisorName || 'Aaron'}
                   fill
+                  loading="lazy"
+                  quality={80}
+                  sizes="48px"
                   className="object-cover"
                 />
                 <span className="absolute bottom-0 end-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />

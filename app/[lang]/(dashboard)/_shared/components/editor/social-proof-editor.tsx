@@ -3,6 +3,7 @@
 import React from 'react';
 import { TbStar, TbTrash, TbPlus, TbPhoto, TbArrowLeft, TbArrowRight } from 'react-icons/tb';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
+import { buildOptimizedThumbUrl } from '@/lib/media/image-display';
 
 export interface SocialProofConfig {
   stars?: number;
@@ -165,7 +166,13 @@ export function SocialProofEditor({
               className="group relative flex items-center gap-1.5 p-1 bg-slate-50 border border-slate-200 rounded-xl hover:border-slate-300 transition-all shadow-2xs"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="Client avatar" className="w-8 h-8 rounded-full object-cover border border-white shadow-xs" />
+              <img
+                src={buildOptimizedThumbUrl(src, 128, 70)}
+                alt="Client avatar"
+                loading="lazy"
+                decoding="async"
+                className="w-8 h-8 rounded-full object-cover border border-white shadow-xs"
+              />
               
               <div className="flex items-center gap-0.5">
                 <button
@@ -220,7 +227,7 @@ export function SocialProofEditor({
               imageUrl: url,
               label: `#${idx + 1}`,
             }))}
-            defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+            defaults={{ width: '48px', height: '48px', aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
           />
         )}
       </div>

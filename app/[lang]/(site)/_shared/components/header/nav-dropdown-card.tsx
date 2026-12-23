@@ -6,6 +6,7 @@ import Image from 'next/image';
 import type { NavLink } from '@shared/types';
 import type { Dictionary } from '@dictionaries';
 import { localizeNavHref, resolveNavLabel } from '@/lib/navigation-utils';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { HiArrowNarrowRight, HiArrowNarrowLeft } from 'react-icons/hi';
 import {
   TbDeviceLaptop,
@@ -214,6 +215,8 @@ export function NavDropdownCard({
                         alt=""
                         width={16}
                         height={16}
+                        loading="lazy"
+                        unoptimized={!isOptimizableImageUrl(solutionIcon)}
                         className="h-4 w-4 shrink-0 object-contain brightness-0 opacity-75 transition-opacity group-hover:opacity-100"
                         style={{ filter: 'brightness(0)' }}
                         aria-hidden="true"
@@ -266,6 +269,8 @@ export function NavDropdownCard({
                         alt=""
                         width={16}
                         height={16}
+                        loading="lazy"
+                        unoptimized={!isOptimizableImageUrl(solutionIcon)}
                         className="h-4 w-4 shrink-0 object-contain brightness-0 opacity-75 transition-opacity group-hover:opacity-100"
                         style={{ filter: 'brightness(0)' }}
                         aria-hidden="true"
