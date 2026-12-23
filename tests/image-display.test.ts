@@ -10,7 +10,11 @@ import {
 import {
   buildSlotCssRules,
   buildAllImageDisplayCss,
+  buildOptimizedThumbUrl,
+  buildResolutionImageUrl,
+  extractOriginalImageUrl,
   formatPositionCss,
+  isOptimizableImageUrl,
   resolvePreviewStyles,
 } from '@/lib/media/image-display';
 
@@ -38,6 +42,7 @@ describe('Image display validation & CSS generation', () => {
       positionX: { value: 30, unit: '%' as const },
       positionY: { value: 75, unit: '%' as const },
       containerFit: 'fit-image' as const,
+      resolution: 'default' as const,
     };
 
     const parsed = imageDisplayUpsertSchema.safeParse(payload);
@@ -203,5 +208,39 @@ describe('Image display validation & CSS generation', () => {
     const controlsSource = fs.readFileSync(controlsPath, 'utf8');
     assert.ok(controlsSource.includes('const isMultiImage = validImages.length > 1;'));
     assert.ok(controlsSource.includes('{isMultiImage && ('));
+  });
+
+  it('validates resolution presets and builds safe optimized/override URLs', () => {
+    const base = createDefaultImageDisplayConfig('page:home:approachTeamImage', 'image');
+    const customRes = { ...base, resolution: '1080' as const };
+    assert.equal(isImageDisplayDefault(customRes), false);
+    assert.equal(imageDisplayUpsertSchema.safeParse(customRes).success, true);
+    assert.equal(
+      imageDisplayUpsertSchema.safeParse({ ...base, resolution: '9999' }).success,
+      false
+    );
+
+    const r2Url = 'https://pub-e908bcd9e763481eb2c8ac2e24869f18.r2.dev/projects/demo.webp';
+    assert.equal(isOptimizableImageUrl(r2Url), true);
+    assert.equal(isOptimizableImageUrl('https://images.unsplash.com/photo-1?w=1920'), true);
+    assert.equal(isOptimizableImageUrl('/images/hero.webp'), true);
+    assert.equal(isOptimizableImageUrl('/icons/badge.svg'), false);
+    assert.equal(isOptimizableImageUrl('/images/footer/footer.gif'), false);
+    assert.equal(isOptimizableImageUrl('https://evil.example.com/a.jpg'), false);
+
+    const resUrl = buildResolutionImageUrl(r2Url, '1080');
+    assert.ok(resUrl.startsWith('/_next/image?url='));
+    assert.ok(resUrl.includes('&w=1080&q=85'));
+    assert.equal(extractOriginalImageUrl(resUrl), r2Url);
+    assert.equal(buildResolutionImageUrl(resUrl, 'original'), r2Url);
+    assert.equal(buildResolutionImageUrl(resUrl, 'default'), r2Url);
+    assert.equal(
+      buildResolutionImageUrl('https://evil.example.com/a.jpg', '640'),
+      'https://evil.example.com/a.jpg'
+    );
+
+    const thumbUrl = buildOptimizedThumbUrl(r2Url, 256, 70);
+    assert.ok(thumbUrl.startsWith('/_next/image?url='));
+    assert.ok(thumbUrl.includes('&w=256&q=70'));
   });
 });

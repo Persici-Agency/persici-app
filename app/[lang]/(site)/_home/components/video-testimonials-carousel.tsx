@@ -7,6 +7,7 @@ import { FadeUp, VideoPlayer } from '@shared/components';
 import { getHomeVideoTestimonials } from '../services';
 import type { VideoTestimonialItem } from '@shared/types';
 import { sectionHeading } from '../../_shared';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface VideoTestimonialsCarouselProps {
   dict: Dictionary;
@@ -221,7 +222,10 @@ export function VideoTestimonialsCarousel({
                   src={item.image}
                   alt={item.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  loading="lazy"
+                  quality={80}
+                  unoptimized={!isOptimizableImageUrl(item.image)}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 440px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
 
@@ -356,6 +360,10 @@ export function VideoTestimonialsCarousel({
                     src={activeModalItem.image}
                     alt={activeModalItem.name}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    sizes="48px"
+                    unoptimized={!isOptimizableImageUrl(activeModalItem.image)}
                     className="object-cover"
                   />
                 </div>

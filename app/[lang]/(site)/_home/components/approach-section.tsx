@@ -4,6 +4,7 @@ import type { Dictionary } from '@dictionaries';
 import type { ApproachSectionContent, LocalizedString } from '@shared/types';
 import { sectionContainer, sectionPaddingY, HomeButton, FadeUp } from '@shared';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 type BilingualField = string | LocalizedString | { en?: string; ar?: string };
 
@@ -114,7 +115,10 @@ export function ApproachSection({
               src={teamImage}
               alt="Persici eCommerce growth team"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="lazy"
+              quality={85}
+              unoptimized={!isOptimizableImageUrl(teamImage)}
+              sizes="(max-width: 1024px) 100vw, 660px"
               className="object-cover"
             />
           </div>

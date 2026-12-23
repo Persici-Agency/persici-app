@@ -6,6 +6,7 @@ import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants'
 import { FadeUp } from '@shared';
 import type { ContactOfficeItem, LocalizedString } from '../data/contact.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface ContactOfficesSectionProps {
   offices: ContactOfficeItem[];
@@ -99,7 +100,10 @@ export function ContactOfficesSection({
                       src={image}
                       alt={`${city}, ${country}`}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      loading="lazy"
+                      quality={80}
+                      unoptimized={!isOptimizableImageUrl(image)}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 440px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />

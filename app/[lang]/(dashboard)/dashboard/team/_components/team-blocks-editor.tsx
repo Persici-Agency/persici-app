@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import {
   TbAlignLeft,
   TbPhoto,
@@ -330,7 +331,9 @@ export function TeamBlocksEditor({
                       alt={block.imageAlt?.en || 'Block preview'}
                       width={120}
                       height={80}
-                      unoptimized
+                      loading="lazy"
+                      quality={75}
+                      unoptimized={!isOptimizableImageUrl(block.imageUrl)}
                       className="w-28 h-20 object-cover rounded-xl border border-slate-200 shrink-0"
                     />
                   ) : (
@@ -403,7 +406,7 @@ export function TeamBlocksEditor({
                 <ImageDisplayControls
                   slotKey={`team:block:${block.id || idx}`}
                   imageUrl={block.imageUrl || ''}
-                  defaults={{ width: '85%', aspectRatio: 'auto', fit: 'cover', position: 'center' }}
+                  defaults={{ width: '85%', aspectRatio: 'auto', fit: 'cover', position: 'center', resolution: '828px' }}
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

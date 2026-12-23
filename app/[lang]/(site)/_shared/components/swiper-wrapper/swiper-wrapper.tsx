@@ -12,6 +12,7 @@ import type {
   SwiperWrapperProps,
 } from '@shared/types';
 import { cn } from '@shared/utils';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export type {
   SwiperDirection,
@@ -404,6 +405,9 @@ export function SwiperWrapper<T = unknown>({
             alt={client.name}
             width={currentSizeConfig?.width || 200}
             height={typeof effectiveLogoHeight === 'number' ? effectiveLogoHeight : (currentSizeConfig?.height || 45)}
+            loading="lazy"
+            quality={85}
+            unoptimized={!isOptimizableImageUrl(client.src)}
             className={cn(
               'object-contain transition-all duration-300 w-auto max-w-none',
               logoWhiteAndBlackColor
@@ -564,6 +568,9 @@ export function SwiperWrapper<T = unknown>({
                     alt={client.name}
                     width={currentSizeConfig?.width || 190}
                     height={typeof effectiveLogoHeight === 'number' ? effectiveLogoHeight : (currentSizeConfig?.height || 70)}
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(client.src)}
                     className={cn(
                       'object-contain transition-all duration-300 w-auto max-w-none',
                       logoWhiteAndBlackColor

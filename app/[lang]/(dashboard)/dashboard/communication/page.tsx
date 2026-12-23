@@ -39,6 +39,7 @@ import {
   TbStarFilled,
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { MediaPickerModal } from '@dashboard-shared/components';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
 import { useImageDisplayAdmin } from '@dashboard-shared/components/media/image-display-admin-context';
@@ -1282,7 +1283,9 @@ export default function CommunicationSocialPage() {
                           alt={office.city.en || 'Office'}
                           width={96}
                           height={64}
-                          unoptimized
+                          loading="lazy"
+                          quality={75}
+                          unoptimized={!isOptimizableImageUrl(office.image)}
                           className="w-24 h-16 object-cover rounded-lg border border-slate-200 shrink-0"
                         />
                       ) : (
@@ -1316,7 +1319,7 @@ export default function CommunicationSocialPage() {
                     <ImageDisplayControls
                       slotKey={`communication:office:${idx}`}
                       imageUrl={office.image}
-                      defaults={{ width: '100%', height: '224px', fit: 'cover', position: 'center' }}
+                      defaults={{ width: '100%', height: '224px', fit: 'cover', position: 'center', resolution: '828px' }}
                     />
                     </div>
                   </div>

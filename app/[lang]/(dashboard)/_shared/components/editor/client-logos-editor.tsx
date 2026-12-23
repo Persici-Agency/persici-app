@@ -365,6 +365,8 @@ export function ClientLogosEditor({
                 <img
                   src={logo.src}
                   alt={logo.name}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-9 max-w-full object-contain transition-transform group-hover/img:scale-105"
                 />
                 <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-1 text-[10px] font-semibold text-white">

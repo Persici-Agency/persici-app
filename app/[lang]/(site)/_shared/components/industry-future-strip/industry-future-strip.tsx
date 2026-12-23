@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { IndustryFutureTrendItem } from '@shared/types';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface IndustryFutureStripProps {
   title: string;
@@ -65,7 +66,10 @@ export function IndustryFutureStrip({
                     src={item.image}
                     alt={cardTitle}
                     fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(item.image)}
+                    sizes="(max-width: 768px) 100vw, 640px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 

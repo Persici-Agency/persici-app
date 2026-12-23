@@ -21,6 +21,7 @@ import {
   OBJECT_FIT_OPTIONS_META,
   POSITION_OPTIONS_META,
   POSITION_UNITS,
+  RESOLUTION_OPTIONS_META,
   WIDTH_UNITS,
   createDefaultImageDisplayConfig,
   isImageDisplayDefault,
@@ -31,12 +32,14 @@ import {
   type HeightUnit,
   type ImageDisplayConfig,
   type ImageRenderMode,
+  type ImageResolutionPreset,
   type ObjectFitOption,
   type PositionPreset,
   type PositionUnit,
   type WidthUnit,
 } from '@/lib/validation/image-display';
 import {
+  buildOptimizedThumbUrl,
   formatAspectRatioCss,
   formatDimensionCss,
   formatPositionCss,
@@ -50,6 +53,7 @@ export interface ImageDisplayDefaultsHint {
   aspectRatio?: string;
   fit?: string;
   position?: string;
+  resolution?: string;
 }
 
 export interface ImageDisplaySlotOption {
@@ -116,7 +120,8 @@ export function ImageDisplayControls({
     !isDefault ||
     config.width.unit !== 'default' ||
     config.height.unit !== 'default' ||
-    config.aspectRatio !== 'default';
+    config.aspectRatio !== 'default' ||
+    Boolean(config.resolution && config.resolution !== 'default');
 
   const commit = (patch: Partial<ImageDisplayConfig>) => {
     if (!ctx) return;
@@ -160,6 +165,17 @@ export function ImageDisplayControls({
   } else if (config.containerFit === 'fill-section') {
     activeChips.push(isRtl ? 'ملء السكشن' : 'Fill section');
   }
+  if (config.resolution && config.resolution !== 'default') {
+    activeChips.push(
+      config.resolution === 'original'
+        ? isRtl
+          ? 'الدقة: الأصلي'
+          : 'Res: Original'
+        : isRtl
+        ? `الدقة: ${config.resolution}px`
+        : `Res: ${config.resolution}px`
+    );
+  }
 
   const defaultSummaryParts = [
     defaults?.aspectRatio || null,
@@ -167,6 +183,7 @@ export function ImageDisplayControls({
     defaults?.height ? `H:${defaults.height}` : null,
     defaults?.fit || 'cover',
     defaults?.position || 'center',
+    defaults?.resolution || null,
   ].filter(Boolean);
 
   const cleanUrl = typeof activeImageUrl === 'string' ? activeImageUrl.trim() : '';
@@ -343,8 +360,10 @@ export function ImageDisplayControls({
                       {imgOpt.imageUrl ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
-                          src={imgOpt.imageUrl}
+                          src={buildOptimizedThumbUrl(imgOpt.imageUrl, 128, 70)}
                           alt={imgOpt.label || `Image ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           className="w-8 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
                         />
                       ) : (
@@ -432,6 +451,8 @@ export function ImageDisplayControls({
                       <img
                         src={cleanUrl}
                         alt="Frame preview"
+                        loading="lazy"
+                        decoding="async"
                         onLoad={handleImageNaturalLoad}
                         style={preview.mediaStyle}
                       />
@@ -738,6 +759,40 @@ export function ImageDisplayControls({
                   </select>
                 </div>
               ) : null}
+
+              {/* Image Resolution / Delivery Quality */}
+              <div className="@[420px]:col-span-2">
+                <label className={UI_TOKENS.imgControlLabel}>
+                  {isRtl ? 'دقة الصورة (Resolution)' : 'Image Resolution'}
+                </label>
+                <select
+                  value={config.resolution || 'default'}
+                  onChange={(e) =>
+                    commit({ resolution: e.target.value as ImageResolutionPreset })
+                  }
+                  className={UI_TOKENS.imgControlInput}
+                >
+                  <option value="default">
+                    {defaults?.resolution
+                      ? isRtl
+                        ? `الافتراضي (${defaults.resolution})`
+                        : `Default (${defaults.resolution})`
+                      : isRtl
+                      ? 'الافتراضي (تلقائي)'
+                      : 'Default (Auto)'}
+                  </option>
+                  {RESOLUTION_OPTIONS_META.filter((opt) => opt.value !== 'default').map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {isRtl ? opt.labelAr : opt.labelEn}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  {isRtl
+                    ? 'تحكم في الدقة الفعالة للموقع (ارفعها للوضوح أو خفّضها لتسريع التحميل). المعاينة الكاملة تعرض الأصل دائماً.'
+                    : 'Override live delivery resolution (raise for sharpness or lower for speed). Full Preview always shows original.'}
+                </p>
+              </div>
 
               {/* Custom X / Y coordinates */}
               {config.position === 'custom' && (

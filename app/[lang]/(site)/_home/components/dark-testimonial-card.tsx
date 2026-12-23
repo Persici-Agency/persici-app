@@ -7,6 +7,7 @@ import { cn } from '@shared/utils';
 import type { TestimonialItem, DarkTestimonialCardProps } from '@shared/types';
 import { getHomeDefaultTestimonials } from '../services';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export type { TestimonialItem, DarkTestimonialCardProps };
 
@@ -121,6 +122,17 @@ export function DarkTestimonialCard({
                 }
                 alt={current.author}
                 fill
+                loading="lazy"
+                quality={80}
+                sizes="48px"
+                unoptimized={
+                  !isOptimizableImageUrl(
+                    current.avatar ||
+                      current.photo ||
+                      current.image ||
+                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=90'
+                  )
+                }
                 className="object-cover transition-opacity duration-300"
               />
             </div>

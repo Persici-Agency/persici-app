@@ -187,6 +187,7 @@ export function MediaPreviewModal({
                 src={item.url}
                 alt={item.alt || item.filename}
                 fill
+                unoptimized
                 className="object-contain"
                 sizes="(max-width: 1200px) 100vw, 1200px"
               />

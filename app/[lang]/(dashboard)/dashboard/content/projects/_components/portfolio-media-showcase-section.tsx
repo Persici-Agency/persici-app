@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import {
   TbPlus,
   TbTrash,
@@ -929,7 +930,7 @@ export function PortfolioMediaShowcaseSection({
                           slotKey={`project:${story.slug || story.id || 'draft'}:videoPoster:${vIdx}`}
                           imageUrl={vid.posterUrl || ''}
                           compact
-                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                         />
                       </div>
                     </div>
@@ -1182,7 +1183,7 @@ export function PortfolioMediaShowcaseSection({
                         slotKey={`project:${story.slug || story.id || 'draft'}:mockup:${mIdx}`}
                         imageUrl={mockup.image}
                         compact
-                        defaults={{ fit: 'cover', position: 'center' }}
+                        defaults={{ fit: 'cover', position: 'center', resolution: '1440px' }}
                       />
                     </div>
 
@@ -1311,7 +1312,7 @@ export function PortfolioMediaShowcaseSection({
                   slotKey={`project:${story.slug || story.id || 'draft'}:demoPoster`}
                   imageUrl={showcase.demoVideoPoster || ''}
                   compact
-                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                 />
               </div>
             </div>
@@ -2089,7 +2090,9 @@ export function PortfolioMediaShowcaseSection({
                         src={img.src}
                         alt={img.alt?.en || 'Gallery preview'}
                         fill
-                        unoptimized
+                        loading="lazy"
+                        quality={70}
+                        unoptimized={!isOptimizableImageUrl(img.src)}
                         className="object-cover"
                         sizes="48px"
                       />
@@ -2122,7 +2125,7 @@ export function PortfolioMediaShowcaseSection({
                   slotKey={`project:${story.slug || story.id || 'draft'}:gallery:${gIdx}`}
                   imageUrl={img.src}
                   compact
-                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                  defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

@@ -14,6 +14,7 @@ import {
 } from '@shared';
 import { defaultSharedContactData, clientLogos as defaultClientLogos } from '@shared/data';
 import { getStoredAttribution, trackLeadConversion } from '@/lib/tracking-events';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export type HomeContactSectionProps = {
   lang: string;
@@ -251,8 +252,10 @@ export function HomeContactSection({ lang, dict, content }: HomeContactSectionPr
           src={bgImage}
           alt=""
           fill
-          unoptimized
-          priority
+          loading="lazy"
+          quality={80}
+          sizes="100vw"
+          unoptimized={!isOptimizableImageUrl(bgImage)}
           className="absolute inset-0 h-full w-full object-cover"
         />
         {/* Subtle Ambient Overlay for Depth & Contrast */}
