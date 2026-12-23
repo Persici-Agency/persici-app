@@ -9,6 +9,7 @@ import {
   type ClientStoryDetailSpacingConfig,
 } from '../../../_client-stories/types';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { sectionContainer } from '@shared/constants';
 import { CountUp } from '@shared/components/count-up';
 import { StoryHeroImageSlider, type StoryHeroSlideItem } from './story-hero-image-slider';
@@ -228,7 +229,9 @@ export function StorySummaryStatsSection({
                     alt={baseTitle}
                     fill
                     preload
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(story.heroImage)}
+                    sizes="(max-width: 1024px) 100vw, 680px"
                     className="object-cover"
                   />
                 </div>

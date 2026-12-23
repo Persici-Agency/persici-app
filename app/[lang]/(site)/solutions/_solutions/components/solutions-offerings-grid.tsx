@@ -9,6 +9,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 interface SolutionsOfferingsGridProps {
   offerings: SolutionOfferingItem[];
@@ -81,6 +82,9 @@ export function SolutionsOfferingsGrid({
                                 src={item.icon}
                                 alt={itemTitle}
                                 fill
+                                loading="lazy"
+                                quality={80}
+                                unoptimized={!isOptimizableImageUrl(item.icon)}
                                 sizes="24px"
                                 className="object-contain"
                               />

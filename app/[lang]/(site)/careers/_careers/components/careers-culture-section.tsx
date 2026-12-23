@@ -7,6 +7,7 @@ import { sectionContainer, sectionPaddingY } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { CareersHubData } from '../data/careers.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface CareersCultureSectionProps {
   data: CareersHubData['culture'];
@@ -59,7 +60,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
                   src={photos[0].image}
                   alt={photos[0].title[isAr ? 'ar' : 'en']}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(photos[0].image)}
+                  sizes="(max-width: 1024px) 100vw, 540px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
@@ -88,7 +92,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
                       src={photos[1].image}
                       alt={photos[1].title[isAr ? 'ar' : 'en']}
                       fill
-                      sizes="(max-width: 640px) 100vw, 30vw"
+                      loading="lazy"
+                      quality={80}
+                      unoptimized={!isOptimizableImageUrl(photos[1].image)}
+                      sizes="(max-width: 640px) 100vw, 380px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -113,7 +120,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
                       src={photos[2].image}
                       alt={photos[2].title[isAr ? 'ar' : 'en']}
                       fill
-                      sizes="(max-width: 640px) 100vw, 30vw"
+                      loading="lazy"
+                      quality={80}
+                      unoptimized={!isOptimizableImageUrl(photos[2].image)}
+                      sizes="(max-width: 640px) 100vw, 380px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -140,7 +150,10 @@ export function CareersCultureSection({ data, lang }: CareersCultureSectionProps
                     src={photos[3].image}
                     alt={photos[3].title[isAr ? 'ar' : 'en']}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(photos[3].image)}
+                    sizes="(max-width: 1024px) 100vw, 780px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />

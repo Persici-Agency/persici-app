@@ -37,6 +37,7 @@ import {
   TbTrash,
   TbLink,
 } from 'react-icons/tb';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   DEFAULT_MEDIA_PREFERENCES,
@@ -752,8 +753,21 @@ export function MediaStorageBrowser({
     }
   };
 
-  // Thumbnail render helper
-  const renderThumbnail = (item: MediaItem, aspectClass = 'aspect-square') => {
+  // Thumbnail render helper (medium grid-appropriate resolution + strict lazy loading)
+  const renderThumbnail = (
+    item: MediaItem,
+    aspectClass = 'aspect-square',
+    thumbVariant: 'grid' | 'list' = 'grid'
+  ) => {
+    const thumbSizes =
+      thumbVariant === 'list'
+        ? '96px'
+        : gridCols >= 5
+        ? '(max-width: 768px) 50vw, 240px'
+        : gridCols >= 4
+        ? '(max-width: 768px) 50vw, 320px'
+        : '(max-width: 768px) 100vw, 440px';
+
     if (item.mediaType === 'image') {
       return (
         <div className={`${aspectClass} bg-slate-100 relative overflow-hidden flex items-center justify-center`}>
@@ -761,9 +775,11 @@ export function MediaStorageBrowser({
             src={item.url}
             alt={item.alt || item.filename}
             fill
-            unoptimized
+            loading="lazy"
+            quality={70}
+            unoptimized={!isOptimizableImageUrl(item.url)}
             className="object-cover group-hover:scale-105 transition-transform duration-300"
-            sizes="(max-width: 768px) 50vw, 25vw"
+            sizes={thumbSizes}
           />
         </div>
       );
@@ -777,9 +793,11 @@ export function MediaStorageBrowser({
               src={item.thumbnailUrl}
               alt={item.key}
               fill
-              unoptimized
+              loading="lazy"
+              quality={70}
+              unoptimized={!isOptimizableImageUrl(item.thumbnailUrl)}
               className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
-              sizes="(max-width: 768px) 50vw, 25vw"
+              sizes={thumbSizes}
             />
           ) : (
             <div className="absolute inset-0 bg-slate-900 flex items-center justify-center">
@@ -1919,7 +1937,7 @@ export function MediaStorageBrowser({
                               </td>
                               <td className="px-4 py-3 w-20">
                                 <div className="w-12 h-12 rounded-xl overflow-hidden relative border border-slate-200 shrink-0 bg-slate-100">
-                                  {renderThumbnail(item, 'w-full h-full')}
+                                  {renderThumbnail(item, 'w-full h-full', 'list')}
                                 </div>
                               </td>
                               <td className="px-4 py-3 min-w-[240px]">

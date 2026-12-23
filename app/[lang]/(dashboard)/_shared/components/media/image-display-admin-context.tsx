@@ -249,6 +249,7 @@ export function ImageDisplayAdminProvider({ children }: { children: React.ReactN
                 positionX: entry.positionX,
                 positionY: entry.positionY,
                 containerFit: entry.containerFit,
+                resolution: entry.resolution,
               }),
             });
 

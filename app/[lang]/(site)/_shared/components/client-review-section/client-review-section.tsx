@@ -7,6 +7,7 @@ import { sectionContainer } from '@shared/constants';
 import { reviewsList } from '@shared/data';
 import { FadeUp } from '@shared';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface ClientReviewSectionProps {
   content?: SolutionsPageContent;
@@ -263,8 +264,11 @@ export function ClientReviewSection({
                     src={avatar}
                     alt={author || 'Author'}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    unoptimized={!isOptimizableImageUrl(avatar)}
                     className={`object-cover ${avatarImageClassName || ''}`}
-                    sizes="(max-width: 640px) 72px, 96px"
+                    sizes="64px"
                   />
                 </div>
               )}

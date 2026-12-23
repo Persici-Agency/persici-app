@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import type {
   InsightAuthor,
   InsightTocItem,
@@ -130,6 +131,9 @@ export function InsightStickyRailNav({
                       src={author.avatar}
                       alt={author.name}
                       fill
+                      loading="lazy"
+                      quality={80}
+                      unoptimized={!isOptimizableImageUrl(author.avatar)}
                       className="object-cover"
                       sizes="48px"
                     />

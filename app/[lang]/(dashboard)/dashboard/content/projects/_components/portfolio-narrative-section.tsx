@@ -627,7 +627,7 @@ export function PortfolioNarrativeSection({
             <ImageDisplayControls
               slotKey={`project:${id}:narrative:${sectionRole}`}
               imageUrl={sectionImage.src || ''}
-              defaults={{ width: `${sectionImage.widthPercent ?? 100}%`, aspectRatio: 'auto', fit: 'cover', position: 'center' }}
+              defaults={{ width: `${sectionImage.widthPercent ?? 100}%`, aspectRatio: 'auto', fit: 'cover', position: 'center', resolution: '1440px' }}
             />
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 p-3 bg-white rounded-xl border border-slate-200">
               {/* Width Presets & Slider */}

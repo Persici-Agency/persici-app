@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import {
   TbPhoto,
   TbVideo,
@@ -427,6 +428,9 @@ export function PortfolioHeroSection({
                 src={story.heroImage}
                 alt="Hero Cover"
                 fill
+                loading="lazy"
+                quality={75}
+                unoptimized={!isOptimizableImageUrl(story.heroImage)}
                 className="object-cover"
                 sizes="192px"
               />
@@ -466,7 +470,7 @@ export function PortfolioHeroSection({
         <ImageDisplayControls
           slotKey={`project:${story.slug || story.id || 'draft'}:heroImage`}
           imageUrl={story.heroImage || ''}
-          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
         />
 
         {/* 4B. Feature Image Slider Toggle & Settings */}
@@ -844,7 +848,9 @@ export function PortfolioHeroSection({
                         src={story.heroImage}
                         alt="Main Feature Slide #1"
                         fill
-                        unoptimized
+                        loading="lazy"
+                        quality={70}
+                        unoptimized={!isOptimizableImageUrl(story.heroImage)}
                         className="object-cover"
                         sizes="56px"
                       />
@@ -932,7 +938,9 @@ export function PortfolioHeroSection({
                                 src={img.src}
                                 alt={img.alt?.en || `Slide ${sIdx + 2}`}
                                 fill
-                                unoptimized
+                                loading="lazy"
+                                quality={70}
+                                unoptimized={!isOptimizableImageUrl(img.src)}
                                 className="object-cover"
                                 sizes="48px"
                               />
@@ -967,7 +975,7 @@ export function PortfolioHeroSection({
                           slotKey={`project:${story.slug || story.id || 'draft'}:heroSlider:${sIdx}`}
                           imageUrl={img.src}
                           compact
-                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                          defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
                         />
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1145,7 +1153,7 @@ export function PortfolioHeroSection({
                 slotKey={`project:${story.slug || story.id || 'draft'}:heroVideoPoster`}
                 imageUrl={story.heroVideoPoster || ''}
                 compact
-                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center' }}
+                defaults={{ aspectRatio: '16:9', fit: 'cover', position: 'center', resolution: '1080px' }}
               />
             </div>
           </div>

@@ -76,6 +76,7 @@ export async function upsertImageDisplayConfigInDb(
         positionX: sanitized.positionX,
         positionY: sanitized.positionY,
         containerFit: sanitized.containerFit,
+        resolution: sanitized.resolution,
         updatedBy,
         updatedAt: now,
       },

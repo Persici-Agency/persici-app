@@ -19,6 +19,7 @@ import {
   TbFolderPlus,
   TbLink,
 } from 'react-icons/tb';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
 import {
   MediaItem,
@@ -341,9 +342,11 @@ export function MediaDetailsInspector({
               src={item.url}
               alt={item.alt || item.filename}
               fill
-              unoptimized
+              loading="lazy"
+              quality={80}
+              unoptimized={!isOptimizableImageUrl(item.url)}
               className="object-contain group-hover:scale-102 transition-transform duration-300"
-              sizes="(max-width: 768px) 100vw, 400px"
+              sizes="(max-width: 768px) 100vw, 420px"
             />
           ) : item.mediaType === 'video' ? (
             <div className="w-full h-full relative bg-slate-950 flex items-center justify-center">
@@ -352,7 +355,10 @@ export function MediaDetailsInspector({
                   src={item.thumbnailUrl}
                   alt={item.key}
                   fill
-                  unoptimized
+                  loading="lazy"
+                  quality={80}
+                  unoptimized={!isOptimizableImageUrl(item.thumbnailUrl)}
+                  sizes="(max-width: 768px) 100vw, 420px"
                   className="object-cover opacity-80 group-hover:scale-105 transition-transform"
                 />
               ) : null}

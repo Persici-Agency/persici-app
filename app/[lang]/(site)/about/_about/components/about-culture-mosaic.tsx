@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { sectionContainer } from '@shared/constants';
 import { FadeUp } from '@shared';
 import type { AboutCultureData } from '../data/about.data';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface AboutCultureMosaicProps {
   data: AboutCultureData;
@@ -34,7 +35,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
                 src={photo1.image}
                 alt={photo1.title ? (photo1.title[isAr ? 'ar' : 'en'] || photo1.title.en) : 'Persici workspace'}
                 fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
+                loading="lazy"
+                quality={85}
+                unoptimized={!isOptimizableImageUrl(photo1.image)}
+                sizes="(max-width: 1024px) 100vw, 540px"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
             </div>
@@ -52,7 +56,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
                     src={photo2.image}
                     alt={photo2.title ? (photo2.title[isAr ? 'ar' : 'en'] || photo2.title.en) : 'Persici co-workers'}
                     fill
-                    sizes="(max-width: 640px) 100vw, 35vw"
+                    loading="lazy"
+                    quality={80}
+                    unoptimized={!isOptimizableImageUrl(photo2.image)}
+                    sizes="(max-width: 640px) 100vw, 440px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
@@ -66,7 +73,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
                     src={photo3.image}
                     alt={photo3.title ? (photo3.title[isAr ? 'ar' : 'en'] || photo3.title.en) : 'Persici engineering'}
                     fill
-                    sizes="(max-width: 640px) 100vw, 25vw"
+                    loading="lazy"
+                    quality={80}
+                    unoptimized={!isOptimizableImageUrl(photo3.image)}
+                    sizes="(max-width: 640px) 100vw, 340px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
@@ -81,7 +91,10 @@ export function AboutCultureMosaic({ data, lang }: AboutCultureMosaicProps) {
                   src={photo4.image}
                   alt={photo4.title ? (photo4.title[isAr ? 'ar' : 'en'] || photo4.title.en) : 'Persici community hub'}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  loading="lazy"
+                  quality={85}
+                  unoptimized={!isOptimizableImageUrl(photo4.image)}
+                  sizes="(max-width: 1024px) 100vw, 780px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>

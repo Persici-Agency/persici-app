@@ -10,6 +10,7 @@ import { FadeUp } from '@shared';
 import { TbPlayerPause, TbPlayerPlay } from 'react-icons/tb';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 interface IndustriesOfferingsGridProps {
   offerings: IndustryOfferingItem[];
@@ -87,6 +88,9 @@ export function IndustriesOfferingsGrid({
                                 src={item.icon}
                                 alt={itemTitle}
                                 fill
+                                loading="lazy"
+                                quality={80}
+                                unoptimized={!isOptimizableImageUrl(item.icon)}
                                 sizes="28px"
                                 className="object-contain"
                               />

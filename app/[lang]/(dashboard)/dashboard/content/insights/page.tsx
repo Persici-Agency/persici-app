@@ -31,6 +31,7 @@ import {
   TbCategory,
 } from 'react-icons/tb';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import { buildOptimizedThumbUrl } from '@/lib/media/image-display';
 import { RichTextEditor, MediaPickerModal } from '@dashboard-shared/components';
 import { ImagePreviewThumb } from '@dashboard-shared/components/media/image-preview-thumb';
 import { ImageDisplayControls } from '@dashboard-shared/components/media/image-display-controls';
@@ -872,8 +873,10 @@ export default function InsightsManagerPage() {
                   {article.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={article.coverImage}
+                      src={buildOptimizedThumbUrl(article.coverImage, 480, 75)}
                       alt={article.title?.en || ''}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
@@ -956,13 +959,17 @@ export default function InsightsManagerPage() {
                     <div className="flex items-center gap-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={
+                        src={buildOptimizedThumbUrl(
                           article.author?.avatar &&
-                          article.author.avatar !== '/images/insights/author-1.webp'
+                            article.author.avatar !== '/images/insights/author-1.webp'
                             ? article.author.avatar
-                            : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80'
-                        }
+                            : 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80',
+                          128,
+                          70
+                        )}
                         alt={article.author?.name || ''}
+                        loading="lazy"
+                        decoding="async"
                         className="w-5 h-5 rounded-full object-cover border border-white/40"
                       />
                       <span className="font-semibold truncate max-w-[140px]">
@@ -1410,7 +1417,7 @@ export default function InsightsManagerPage() {
                     <ImageDisplayControls
                       slotKey={`insight:${editingInsight.slug || editingInsight.id || 'draft'}:coverImage`}
                       imageUrl={editingInsight.coverImage || ''}
-                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center' }}
+                      defaults={{ aspectRatio: '16:10', fit: 'cover', position: 'center', resolution: '1080px' }}
                     />
                   </div>
                 </div>
@@ -1554,7 +1561,7 @@ export default function InsightsManagerPage() {
                       <ImageDisplayControls
                         slotKey={`insight:${editingInsight.slug || editingInsight.id || 'draft'}:authorAvatar`}
                         imageUrl={editingInsight.author?.avatar || ''}
-                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center' }}
+                        defaults={{ aspectRatio: '1:1', fit: 'cover', position: 'center', resolution: '256px' }}
                       />
                     </div>
                   </div>

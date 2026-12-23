@@ -6,6 +6,7 @@ import { sectionContainer, sectionPaddingY, badgePill } from '@shared/constants'
 import { FadeUp } from '@shared';
 import type { AboutMilestonesData } from '../data/about.data';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 export interface AboutMilestonesTimelineProps {
   data: AboutMilestonesData;
@@ -150,9 +151,11 @@ export function AboutMilestonesTimeline({ data, lang }: AboutMilestonesTimelineP
                     src={item.image}
                     alt={itemTitle}
                     fill
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(item.image)}
                     className="object-cover transition-transform duration-700 hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    priority={idx < 2}
+                    sizes="(max-width: 768px) 100vw, 640px"
                   />
                   <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl sm:rounded-3xl pointer-events-none" />
                 </div>

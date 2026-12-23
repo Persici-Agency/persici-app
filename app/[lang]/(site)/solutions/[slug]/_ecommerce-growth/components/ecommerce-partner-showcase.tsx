@@ -7,6 +7,7 @@ import { FadeUp } from '@shared';
 import { VideoPlayer } from '@shared/components/video-player';
 import { sanitizeCmsHtml } from '@/lib/security/sanitize-html';
 import { UI_TOKENS } from '@/lib/styles/ui-tokens';
+import { isOptimizableImageUrl } from '@/lib/media/image-display';
 
 interface EcommercePartnerItem {
   name: string;
@@ -101,6 +102,9 @@ export function EcommercePartnerShowcase({
                     alt={partner.name}
                     width={260}
                     height={156}
+                    loading="lazy"
+                    quality={85}
+                    unoptimized={!isOptimizableImageUrl(partner.logo)}
                     className="max-h-full w-auto max-w-[85%] object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-80 group-hover:opacity-100 group-hover:scale-105"
                   />
                 </div>
